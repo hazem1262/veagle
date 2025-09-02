@@ -1,0 +1,22 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:veagle/presentation/auth/auth/auth_screen.dart';
+import 'package:veagle/presentation/auth/login/login_screen.dart';
+import 'package:veagle/presentation/auth/signup/signup_screen.dart';
+
+part 'app_router.gr.dart';
+
+final appRouter = AppRouter();
+
+@AutoRouterConfig(
+  replaceInRouteName: 'Screen|Page,Route',
+  // Shorten auto-generated route names from e.g. BookListPageRoute to BookListRoute using the replaceInRouteName argument.
+)
+class AppRouter extends RootStackRouter {
+
+  @override
+  List<AutoRoute> get routes => [
+    AutoRoute(page: AuthRoute.page, initial: true),
+    AutoRoute(page: LoginRoute.page),
+    AutoRoute(page: SignupRoute.page),
+  ];
+}
