@@ -1,16 +1,22 @@
-# veagle
+# Veagle
 
 A new Flutter project.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Build APP
+dart run build_runner build --delete-conflicting-outputs
 
-A few resources to get you started if this is your first Flutter project:
+### Create easy_localization auto-generated classes
+run the following command from the project directory:
+flutter pub run easy_localization:generate -S ./assets/translations -f keys -o locale_keys.g.dart
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Flutter Launcher Icons
+dart run flutter_launcher_icons:generate -> to generate the config file
+dart run flutter_launcher_icons -> to generate the icons
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+App Depends on the following packages:
+
+# auto_route
+
