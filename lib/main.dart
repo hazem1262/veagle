@@ -1,18 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/utils/app_initialization.dart';
+import 'package:veagle/utils/logging/provider_logger.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/translations/translations.dart';
 
 void main() async {
   await AppInitialization.initializeApp();
   runApp(
-      EasyLocalization(
-        path: 'assets/translations',
-        supportedLocales: AppTranslations.localeList,
-        fallbackLocale: AppTranslations.fallbackLocale,
-        useOnlyLangCode: true,
-        child: const MyApp()
+      ProviderScope(
+        observers: [ProviderLogger()],
+        child: EasyLocalization(
+          path: 'assets/translations',
+          supportedLocales: AppTranslations.localeList,
+          fallbackLocale: AppTranslations.fallbackLocale,
+          useOnlyLangCode: true,
+          child: const MyApp()
+        ),
       )
   );
 }
