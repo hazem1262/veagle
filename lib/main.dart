@@ -1,8 +1,20 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:veagle/utils/translations/translations.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+  runApp(
+      EasyLocalization(
+        path: 'assets/translations',
+        supportedLocales: AppTranslations.localeList,
+        fallbackLocale: AppTranslations.fallbackLocale,
+        useOnlyLangCode: true,
+        child: const MyApp()
+      )
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -15,9 +27,9 @@ class MyApp extends StatelessWidget {
       title: 'Veagle',
       routerDelegate: appRouter.delegate(),
       routeInformationParser: appRouter.defaultRouteParser(),
-      // locale: context.locale,// TODO("localization support")
-      // supportedLocales: context.supportedLocales,
-      // localizationsDelegates: context.localizationDelegates,
+      locale: context.locale,
+      supportedLocales: context.supportedLocales,
+      localizationsDelegates: context.localizationDelegates,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
