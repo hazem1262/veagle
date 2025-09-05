@@ -1,4 +1,6 @@
 {
   "veagle": "VEAGLE",
-  "onboardingMsg": "Record your performance and share with friends."
+  "onboardingMsg": "Record your performance and share with friends.",
+  "login": "Login",
+  "signUp": "Sign up"
 }

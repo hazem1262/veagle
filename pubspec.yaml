@@ -106,6 +106,10 @@ flutter:
       fonts:
         - asset: assets/fonts/Coolvetica_Regular.otf
           weight: 400
+    - family: DMSansMedium
+      fonts:
+        - asset: assets/fonts/DMSans_Medium.ttf
+          weight: 500
   # fonts:
   #   - family: Schyler
   #     fonts:

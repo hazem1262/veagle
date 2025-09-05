@@ -1,0 +1,10 @@
+import 'package:flutter/material.dart';
+
+abstract class AppColors {
+  static const Color globe = Color(0xff1C1B20);
+  static const Color island = Color(0xff24232A);
+  static const Color onIsland = Color(0xff313038);
+  static const Color onIslandHover = Color(0xff3B3A42);
+  static const Color coloured = Color(0xff775CDF);
+  static const Color textButtonDark = globe;
+}

@@ -8,6 +8,8 @@ import 'package:veagle/presentation/auth/auth/auth_viewmodel.dart';
 import 'package:veagle/presentation/auth/auth/state/auth_state.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_outlined_button.dart';
 
 @RoutePage()
 class AuthScreen extends ConsumerStatefulWidget {
@@ -60,9 +62,35 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   const Expanded(child: SizedBox()),
                   Text(
                       LocaleKeys.onboardingMsg.tr(),
-                    style: coolveticaRegular(color: Colors.white, fontSize: 32),
+                    style: coolveticaRegular(color: Colors.white, fontSize: 32,),
                     textAlign: TextAlign.center,
-                  )
+                  ),
+                  const SizedBox(height: 32),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: VeagleOutlinedButton(
+                          height: 56,
+                          child: Text(LocaleKeys.login.tr(),),
+                          onPressed: () {
+
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                          child: VeagleButton(
+                            height: 56,
+                            title: LocaleKeys.signUp.tr(),
+                            onPressed: () {
+
+                            },
+                          )
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 50,),
+                  SizedBox(height:  MediaQuery.of(context).padding.bottom,)
                 ],
               ),
             ),
