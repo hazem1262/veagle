@@ -1,5 +1,5 @@
 class AppFonts {
-  static const String testFinancierDisplayMedium= "TestFinancierDisplayMedium";
-  static const String coolveticaRegular= "CoolveticaRegular";
-  static const String dmSansMedium= "DMSansMedium";
+  static const String testFinancierDisplay= "TestFinancierDisplay";
+  static const String coolvetica= "Coolvetica";
+  static const String dmSans = "DMSans";
 }

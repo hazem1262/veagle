@@ -6,4 +6,6 @@ abstract class AppImages {
 
   static const String authBg = '$_assetsFolder/$_imagesFolder/auth_bg.jpg';
   static const String veagleLogo = '$_assetsFolder/$_svgFolder/veagle_logo.svg';
+  static const String saLogo = '$_assetsFolder/$_svgFolder/sa.svg';
+  static const String arrowLeft = '$_assetsFolder/$_svgFolder/arrow_left.svg';
 }

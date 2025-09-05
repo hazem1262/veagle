@@ -2,5 +2,21 @@
   "veagle": "VEAGLE",
   "onboardingMsg": "Record your performance and share with friends.",
   "login": "Login",
-  "signUp": "Sign up"
+  "signUp": "Sign up",
+  "loginWelcomeMessage": "Welcome back to your account",
+  "phoneNumber": "Phone Number",
+  "password": "Password",
+  "enterYourNumber": "Enter your number",
+  "enterPassword": "Enter Password",
+  "doNotHaveAnAccount": "Don’t have an account?",
+  "signupWelcomeMessage": "Create a Veagle account to get started",
+  "confirmPassword": "Confirm Password",
+  "reEnterPassword": "Re-enter Password",
+  "createAccount": "Create Account",
+  "alreadyHaveAccount": "Already have an account?",
+  "bySigning": "By signing up you are accepting",
+  "privacyPolicy": "Privacy Policy",
+  "and": "and",
+  "termsAndConditions": "Terms & Conditions",
+  "ofVeagle": "of Veagle"
 }

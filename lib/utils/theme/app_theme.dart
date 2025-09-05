@@ -10,7 +10,7 @@ TextStyle financierMedium({
   return TextStyle(
       color: color,
       fontSize: fontSize,
-      fontFamily: AppFonts.testFinancierDisplayMedium,
+      fontFamily: AppFonts.testFinancierDisplay,
       fontWeight: FontWeight.w500,
       decoration: decoration
   );
@@ -26,11 +26,25 @@ TextStyle coolveticaRegular({
   return TextStyle(
     color: color,
     fontSize: fontSize,
-    fontFamily: AppFonts.coolveticaRegular,
+    fontFamily: AppFonts.coolvetica,
     fontWeight: FontWeight.w400,
     decoration: decoration,
     letterSpacing: letterSpacing,
     height: height
+  );
+}
+
+TextStyle dmSansRegular({
+  required Color color,
+  required double fontSize,
+  TextDecoration? decoration
+}) {
+  return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: AppFonts.dmSans,
+      fontWeight: FontWeight.w400,
+      decoration: decoration
   );
 }
 
@@ -42,8 +56,22 @@ TextStyle dmSansMedium({
   return TextStyle(
       color: color,
       fontSize: fontSize,
-      fontFamily: AppFonts.dmSansMedium,
+      fontFamily: AppFonts.dmSans,
       fontWeight: FontWeight.w500,
+      decoration: decoration
+  );
+}
+
+TextStyle dmSansBold({
+  required Color color,
+  required double fontSize,
+  TextDecoration? decoration
+}) {
+  return TextStyle(
+      color: color,
+      fontSize: fontSize,
+      fontFamily: AppFonts.dmSans,
+      fontWeight: FontWeight.w700,
       decoration: decoration
   );
 }

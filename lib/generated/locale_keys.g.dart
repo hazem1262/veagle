@@ -7,5 +7,21 @@ abstract class  LocaleKeys {
   static const onboardingMsg = 'onboardingMsg';
   static const login = 'login';
   static const signUp = 'signUp';
+  static const loginWelcomeMessage = 'loginWelcomeMessage';
+  static const phoneNumber = 'phoneNumber';
+  static const password = 'password';
+  static const enterYourNumber = 'enterYourNumber';
+  static const enterPassword = 'enterPassword';
+  static const doNotHaveAnAccount = 'doNotHaveAnAccount';
+  static const signupWelcomeMessage = 'signupWelcomeMessage';
+  static const confirmPassword = 'confirmPassword';
+  static const reEnterPassword = 'reEnterPassword';
+  static const createAccount = 'createAccount';
+  static const alreadyHaveAccount = 'alreadyHaveAccount';
+  static const bySigning = 'bySigning';
+  static const privacyPolicy = 'privacyPolicy';
+  static const and = 'and';
+  static const termsAndConditions = 'termsAndConditions';
+  static const ofVeagle = 'ofVeagle';
 
 }

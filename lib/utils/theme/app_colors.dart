@@ -7,4 +7,5 @@ abstract class AppColors {
   static const Color onIslandHover = Color(0xff3B3A42);
   static const Color coloured = Color(0xff775CDF);
   static const Color textButtonDark = globe;
+  static const Color textsecondary = Color(0xffE2E2E2);
 }
