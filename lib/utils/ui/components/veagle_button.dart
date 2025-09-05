@@ -10,8 +10,9 @@ class VeagleButton extends StatelessWidget {
     this.child,
     this.onPressed,
     this.width,
-    this.height,
+    this.height = buttonHeight,
     this.backgroundColor = Colors.white,
+    this.disabledBackgroundColor = AppColors.buttonDisabled,
     this.forgroundColor,
     this.style,
     this.prefixIcon,
@@ -25,6 +26,7 @@ class VeagleButton extends StatelessWidget {
   final double? width;
   final double? height;
   final Color backgroundColor;
+  final Color disabledBackgroundColor;
   final Color? forgroundColor;
   final TextStyle? style;
   final Widget? prefixIcon;
@@ -36,40 +38,40 @@ class VeagleButton extends StatelessWidget {
     return SizedBox(
       height: height,
       width: width,
-      child: Opacity(
-        opacity: onPressed == null ? 0.5 : 1,
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            padding: padding,
-            backgroundColor: backgroundColor,
-            foregroundColor: forgroundColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            )
-          ),
-          onPressed: isLoading ? null : onPressed,
-          child: isLoading
-              ? const SizedBox(
-            height: 20,
-            width: 20,
-            child: VeagleCircularLoading(
-              color: Colors.white,
-            ),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          padding: padding,
+          backgroundColor: backgroundColor,
+          foregroundColor: forgroundColor,
+          disabledBackgroundColor: disabledBackgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
           )
-              : child != null
-              ? child!
-              : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (prefixIcon != null) prefixIcon!,
-              Text(
-                title,
-                style: style ?? dmSansMedium(color: AppColors.textButtonDark, fontSize: 17),
-              ),
-            ],
+        ),
+        onPressed: isLoading ? null : onPressed,
+        child: isLoading
+            ? const SizedBox(
+          height: 20,
+          width: 20,
+          child: VeagleCircularLoading(
+            color: Colors.white,
           ),
+        )
+            : child != null
+            ? child!
+            : Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (prefixIcon != null) prefixIcon!,
+            Text(
+              title,
+              style: style ?? dmSansMedium(color: onPressed == null ? Colors.white.withOpacity(.5) : AppColors.textButtonDark, fontSize: 17),
+            ),
+          ],
         ),
       ),
     );
   }
 }
+
+const double buttonHeight = 56;

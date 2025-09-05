@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_button.dart';
 
 class VeagleOutlinedButton extends StatelessWidget {
   const VeagleOutlinedButton({
@@ -8,7 +9,7 @@ class VeagleOutlinedButton extends StatelessWidget {
     this.child,
     this.backgroundColor = Colors.transparent,
     this.foregroundColor = Colors.white,
-    this.height
+    this.height = buttonHeight
   });
 
   final VoidCallback? onPressed;

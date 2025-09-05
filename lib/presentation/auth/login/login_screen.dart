@@ -6,8 +6,11 @@ import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/main.dart';
 import 'package:veagle/presentation/auth/login/login_viewmodel.dart';
 import 'package:veagle/presentation/auth/login/state/login_state.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 import 'package:veagle/utils/ui/shared_widgets/veagle_app_bar.dart';
 
 @RoutePage()
@@ -25,6 +28,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void initState() {
     super.initState();
     viewModel = ref.read(loginViewModelProvider.notifier);
+    viewModel.init();
   }
 
   @override
@@ -44,6 +48,45 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Text(LocaleKeys.login.tr(), style: dmSansBold(color: Colors.white, fontSize: 32),),
             const SizedBox(height: 4,),
             Text(LocaleKeys.loginWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 32,),
+            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 8,),
+            VeagleTextField(
+              controller: viewModel.phoneController,
+              hint: LocaleKeys.enterYourNumber.tr(),
+            ),
+            const SizedBox(height: 16,),
+            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 8,),
+            VeagleTextField(
+              controller: viewModel.passwordController,
+              hint: LocaleKeys.enterPassword.tr(),
+            ),
+            const SizedBox(height: 56,),
+            SizedBox(
+              width: double.infinity,
+              child: VeagleButton(
+                title: LocaleKeys.login,
+                onPressed: viewModel.isValidInputs() ? () {
+
+                } : null,
+                isLoading: state.isLoading,
+              ),
+            ),
+            const SizedBox(height: 16,),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(LocaleKeys.doNotHaveAnAccount.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+                const SizedBox(width: 4,),
+                GestureDetector(
+                  onTap: () {
+                    appRouter.navigate(const SignupRoute());
+                  },
+                  child: Text(LocaleKeys.signUp.tr(), style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 14),)
+                ),
+              ],
+            )
           ],
         ),
       ),

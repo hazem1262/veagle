@@ -71,7 +71,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     children: [
                       Expanded(
                         child: VeagleOutlinedButton(
-                          height: 56,
                           child: Text(LocaleKeys.login.tr(),),
                           onPressed: () {
                             appRouter.navigate(const LoginRoute());
@@ -81,7 +80,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       const SizedBox(width: 16),
                       Expanded(
                           child: VeagleButton(
-                            height: 56,
                             title: LocaleKeys.signUp.tr(),
                             onPressed: () {
                               appRouter.navigate(const SignupRoute());
