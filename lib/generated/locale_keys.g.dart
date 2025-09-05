@@ -3,6 +3,7 @@
 // ignore_for_file: constant_identifier_names
 
 abstract class  LocaleKeys {
+  static const veagle = 'veagle';
   static const onboardingMsg = 'onboardingMsg';
 
 }

@@ -96,6 +96,16 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
+
+  fonts:
+    - family: TestFinancierDisplayMedium
+      fonts:
+        - asset: assets/fonts/TestFinancierDisplay_Medium.otf
+          weight: 500
+    - family: CoolveticaRegular
+      fonts:
+        - asset: assets/fonts/Coolvetica_Regular.otf
+          weight: 400
   # fonts:
   #   - family: Schyler
   #     fonts:

@@ -2,9 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/auth/auth/auth_viewmodel.dart';
 import 'package:veagle/presentation/auth/auth/state/auth_state.dart';
+import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/theme/app_theme.dart';
 
 @RoutePage()
 class AuthScreen extends ConsumerStatefulWidget {
@@ -27,11 +30,44 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   Widget build(BuildContext context) {
     AuthState state = ref.watch(authViewModelProvider);
     return Scaffold(
-      body: Container(
-        color: Colors.amber,
-        child: Center(
-          child: Text(LocaleKeys.onboardingMsg.tr()),
-        ),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent, // make AppBar transparent
+        elevation: 0,
+      ),
+      body: Stack(
+        children: [
+          Image.asset(
+            AppImages.authBg,
+            width: MediaQuery.of(context).size.width,
+            height: MediaQuery.of(context).size.height,
+            fit: BoxFit.cover,
+          ),
+          SizedBox(
+            width: double.infinity,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(height: MediaQuery.of(context).padding.top),
+                  const SizedBox(height: 22),
+                  SvgPicture.asset(AppImages.veagleLogo),
+                  Text(
+                    LocaleKeys.veagle.tr(),
+                    style: financierMedium(color: Colors.white, fontSize: 34),
+                  ),
+                  const Expanded(child: SizedBox()),
+                  Text(
+                      LocaleKeys.onboardingMsg.tr(),
+                    style: coolveticaRegular(color: Colors.white, fontSize: 32),
+                    textAlign: TextAlign.center,
+                  )
+                ],
+              ),
+            ),
+          )
+        ],
       ),
     );
   }
