@@ -73,7 +73,7 @@ class VeagleTextField extends StatelessWidget {
         decoration: InputDecoration(
           filled: filled,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-          focusedBorder: const OutlineInputBorder(borderSide: BorderSide(color: Colors.white, width: 2)),
+          focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: Colors.white, width: 2), borderRadius: BorderRadius.circular(8)),
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
           errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
           disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
