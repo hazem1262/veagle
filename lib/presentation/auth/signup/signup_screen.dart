@@ -55,6 +55,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
             const SizedBox(height: 32,),
 
+            Text(LocaleKeys.name.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 8,),
+            VeagleTextField(
+              controller: viewModel.nameController,
+              hint: LocaleKeys.enterYourName.tr(),
+            ),
+            const SizedBox(height: 16,),
+
             Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
@@ -99,7 +107,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               child: VeagleSolidButton(
                 title: LocaleKeys.createAccount,
                 onPressed: viewModel.isValidInputs() ? () {
-
+                  viewModel.signup();
                 } : null,
                 isLoading: state.isLoading,
               ),

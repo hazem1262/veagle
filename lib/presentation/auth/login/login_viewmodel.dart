@@ -40,13 +40,6 @@ class LoginViewModel extends StateNotifier<LoginState> with ResponseHandler {
     state = state.copyWith(showPassword: !state.showPassword);
   }
 
-  @override
-  void dispose() {
-    phoneController.dispose();
-    passwordController.dispose();
-    super.dispose();
-  }
-
   void login() {
     state = state.copyWith(isLoading: true);
     safeResponse(
@@ -63,5 +56,12 @@ class LoginViewModel extends StateNotifier<LoginState> with ResponseHandler {
         state = state.copyWith(isLoading: false);
       }
     );
+  }
+
+  @override
+  void dispose() {
+    phoneController.dispose();
+    passwordController.dispose();
+    super.dispose();
   }
 }

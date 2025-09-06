@@ -11,7 +11,9 @@ abstract class  LocaleKeys {
   static const loginWelcomeMessage = 'loginWelcomeMessage';
   static const phoneNumber = 'phoneNumber';
   static const password = 'password';
+  static const name = 'name';
   static const enterYourNumber = 'enterYourNumber';
+  static const enterYourName = 'enterYourName';
   static const enterPassword = 'enterPassword';
   static const doNotHaveAnAccount = 'doNotHaveAnAccount';
   static const signupWelcomeMessage = 'signupWelcomeMessage';
