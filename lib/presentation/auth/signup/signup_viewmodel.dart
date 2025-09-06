@@ -7,6 +7,7 @@ import 'package:veagle/data/remote/auth/models/register_request/register_request
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/auth/signup/state/signup_state.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 
 final AutoDisposeStateNotifierProvider<SignupViewModel, SignupState> signupViewModelProvider = StateNotifierProvider.autoDispose<SignupViewModel, SignupState>((ref) {
@@ -79,7 +80,7 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
         if (apiResponse.data != null) {
           AuthResponse authResponse = apiResponse.data as AuthResponse;
           sharedPrefsManager.setToken(authResponse.token);
-          // appRouter.navigate(route);
+          appRouter.navigate(const MainRoute());
         }
       },
       onFailed: (error) {

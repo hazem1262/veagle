@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:veagle/presentation/auth/auth/auth_screen.dart';
 import 'package:veagle/presentation/auth/login/login_screen.dart';
 import 'package:veagle/presentation/auth/signup/signup_screen.dart';
+import 'package:veagle/presentation/main/main_screen.dart';
 
 part 'app_router.gr.dart';
 
@@ -18,5 +19,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: AuthRoute.page, initial: true),
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: SignupRoute.page),
+    AutoRoute(page: MainRoute.page),
   ];
 }
