@@ -41,4 +41,12 @@ class SignupViewModel extends StateNotifier<SignupState> {
     confirmPasswordController.dispose();
     super.dispose();
   }
+
+  void togglePasswordVisibility() {
+    state = state.copyWith(showPassword: !state.showPassword);
+  }
+
+  void toggleConfirmPasswordVisibility() {
+    state = state.copyWith(showConfirmPassword: !state.showConfirmPassword);
+  }
 }

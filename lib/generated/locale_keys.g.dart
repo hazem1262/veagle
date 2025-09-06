@@ -24,5 +24,7 @@ abstract class  LocaleKeys {
   static const and = 'and';
   static const termsAndConditions = 'termsAndConditions';
   static const ofVeagle = 'ofVeagle';
+  static const show = 'show';
+  static const hide = 'hide';
 
 }

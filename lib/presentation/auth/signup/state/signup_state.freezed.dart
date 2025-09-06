@@ -17,6 +17,8 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$SignupState {
   bool get isLoading => throw _privateConstructorUsedError;
+  bool get showPassword => throw _privateConstructorUsedError;
+  bool get showConfirmPassword => throw _privateConstructorUsedError;
 
   /// Create a copy of SignupState
   /// with the given fields replaced by the non-null parameter values.
@@ -31,7 +33,7 @@ abstract class $SignupStateCopyWith<$Res> {
           SignupState value, $Res Function(SignupState) then) =
       _$SignupStateCopyWithImpl<$Res, SignupState>;
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, bool showPassword, bool showConfirmPassword});
 }
 
 /// @nodoc
@@ -50,11 +52,21 @@ class _$SignupStateCopyWithImpl<$Res, $Val extends SignupState>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? showPassword = null,
+    Object? showConfirmPassword = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      showPassword: null == showPassword
+          ? _value.showPassword
+          : showPassword // ignore: cast_nullable_to_non_nullable
+              as bool,
+      showConfirmPassword: null == showConfirmPassword
+          ? _value.showConfirmPassword
+          : showConfirmPassword // ignore: cast_nullable_to_non_nullable
               as bool,
     ) as $Val);
   }
@@ -68,7 +80,7 @@ abstract class _$$SignupStateImplCopyWith<$Res>
       __$$SignupStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, bool showPassword, bool showConfirmPassword});
 }
 
 /// @nodoc
@@ -85,11 +97,21 @@ class __$$SignupStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? showPassword = null,
+    Object? showConfirmPassword = null,
   }) {
     return _then(_$SignupStateImpl(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      showPassword: null == showPassword
+          ? _value.showPassword
+          : showPassword // ignore: cast_nullable_to_non_nullable
+              as bool,
+      showConfirmPassword: null == showConfirmPassword
+          ? _value.showConfirmPassword
+          : showConfirmPassword // ignore: cast_nullable_to_non_nullable
               as bool,
     ));
   }
@@ -98,15 +120,24 @@ class __$$SignupStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SignupStateImpl implements _SignupState {
-  const _$SignupStateImpl({this.isLoading = false});
+  const _$SignupStateImpl(
+      {this.isLoading = false,
+      this.showPassword = false,
+      this.showConfirmPassword = false});
 
   @override
   @JsonKey()
   final bool isLoading;
+  @override
+  @JsonKey()
+  final bool showPassword;
+  @override
+  @JsonKey()
+  final bool showConfirmPassword;
 
   @override
   String toString() {
-    return 'SignupState(isLoading: $isLoading)';
+    return 'SignupState(isLoading: $isLoading, showPassword: $showPassword, showConfirmPassword: $showConfirmPassword)';
   }
 
   @override
@@ -115,11 +146,16 @@ class _$SignupStateImpl implements _SignupState {
         (other.runtimeType == runtimeType &&
             other is _$SignupStateImpl &&
             (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading));
+                other.isLoading == isLoading) &&
+            (identical(other.showPassword, showPassword) ||
+                other.showPassword == showPassword) &&
+            (identical(other.showConfirmPassword, showConfirmPassword) ||
+                other.showConfirmPassword == showConfirmPassword));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isLoading);
+  int get hashCode =>
+      Object.hash(runtimeType, isLoading, showPassword, showConfirmPassword);
 
   /// Create a copy of SignupState
   /// with the given fields replaced by the non-null parameter values.
@@ -131,10 +167,17 @@ class _$SignupStateImpl implements _SignupState {
 }
 
 abstract class _SignupState implements SignupState {
-  const factory _SignupState({final bool isLoading}) = _$SignupStateImpl;
+  const factory _SignupState(
+      {final bool isLoading,
+      final bool showPassword,
+      final bool showConfirmPassword}) = _$SignupStateImpl;
 
   @override
   bool get isLoading;
+  @override
+  bool get showPassword;
+  @override
+  bool get showConfirmPassword;
 
   /// Create a copy of SignupState
   /// with the given fields replaced by the non-null parameter values.

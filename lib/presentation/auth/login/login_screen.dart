@@ -9,8 +9,10 @@ import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
+import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 import 'package:veagle/utils/ui/components/veagle_app_bar.dart';
+import 'package:veagle/utils/ui/shared_widgets/phone_suffix.dart';
 
 @RoutePage()
 class LoginScreen extends ConsumerStatefulWidget {
@@ -54,6 +56,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             VeagleTextField(
               controller: viewModel.phoneController,
               hint: LocaleKeys.enterYourNumber.tr(),
+              prefixIcon: const PhoneSuffix(),
             ),
             const SizedBox(height: 16,),
 
@@ -62,6 +65,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             VeagleTextField(
               controller: viewModel.passwordController,
               hint: LocaleKeys.enterPassword.tr(),
+              obscureText: !state.showPassword,
+              suffixIcon: viewModel.passwordController.text.isNotEmpty ? VeagleTextButton(
+                text: state.showPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
+                onPressed: () {
+                  viewModel.togglePasswordVisibility();
+                },
+              ) : null,
             ),
 
             const SizedBox(height: 56,),

@@ -5,6 +5,7 @@ part 'login_state.freezed.dart';
 @freezed
 class LoginState with _$LoginState {
   const factory LoginState({
-    @Default(false) bool isLoading
+    @Default(false) bool isLoading,
+    @Default(false) bool showPassword,
   }) = _LoginState;
 }

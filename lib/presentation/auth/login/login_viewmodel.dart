@@ -27,6 +27,10 @@ class LoginViewModel extends StateNotifier<LoginState> {
     return phoneController.text.isNotEmpty && passwordController.text.isNotEmpty;
   }
 
+  void togglePasswordVisibility() {
+    state = state.copyWith(showPassword: !state.showPassword);
+  }
+
   @override
   void dispose() {
     phoneController.dispose();

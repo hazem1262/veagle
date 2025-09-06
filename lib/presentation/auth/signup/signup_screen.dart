@@ -11,6 +11,7 @@ import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
+import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 import 'package:veagle/utils/ui/components/veagle_app_bar.dart';
 import 'package:veagle/utils/ui/shared_widgets/phone_suffix.dart';
@@ -68,6 +69,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             VeagleTextField(
               controller: viewModel.passwordController,
               hint: LocaleKeys.enterPassword.tr(),
+              obscureText: !state.showPassword,
+              suffixIcon: viewModel.passwordController.text.isNotEmpty ? VeagleTextButton(
+                text: state.showPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
+                onPressed: () {
+                    viewModel.togglePasswordVisibility();
+                },
+              ) : null,
             ),
             const SizedBox(height: 16,),
 
@@ -76,6 +84,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             VeagleTextField(
               controller: viewModel.confirmPasswordController,
               hint: LocaleKeys.reEnterPassword.tr(),
+              obscureText: !state.showConfirmPassword,
+              suffixIcon  : viewModel.confirmPasswordController.text.isNotEmpty ? VeagleTextButton(
+                text: state.showConfirmPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
+                onPressed: () {
+                  viewModel.toggleConfirmPasswordVisibility();
+                },
+              ) : null,
             ),
 
             const SizedBox(height: 56,),
