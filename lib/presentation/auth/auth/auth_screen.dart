@@ -9,7 +9,7 @@ import 'package:veagle/presentation/auth/auth/state/auth_state.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
-import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/components/veagle_outlined_button.dart';
 
 @RoutePage()
@@ -79,7 +79,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                          child: VeagleButton(
+                          child: VeagleSolidButton(
                             title: LocaleKeys.signUp.tr(),
                             onPressed: () {
                               appRouter.navigate(const SignupRoute());

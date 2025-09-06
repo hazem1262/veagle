@@ -8,7 +8,7 @@ import 'package:veagle/presentation/auth/login/state/login_state.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
-import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 import 'package:veagle/utils/ui/components/veagle_app_bar.dart';
 
@@ -67,7 +67,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             const SizedBox(height: 56,),
             SizedBox(
               width: double.infinity,
-              child: VeagleButton(
+              child: VeagleSolidButton(
                 title: LocaleKeys.login,
                 onPressed: viewModel.isValidInputs() ? () {
 

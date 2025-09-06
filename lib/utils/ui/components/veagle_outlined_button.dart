@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
-import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 
 class VeagleOutlinedButton extends StatelessWidget {
   const VeagleOutlinedButton({

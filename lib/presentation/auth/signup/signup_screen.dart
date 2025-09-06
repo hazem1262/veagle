@@ -10,7 +10,7 @@ import 'package:veagle/utils/const/const.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
-import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 import 'package:veagle/utils/ui/components/veagle_app_bar.dart';
 import 'package:veagle/utils/ui/shared_widgets/phone_suffix.dart';
@@ -81,7 +81,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 56,),
             SizedBox(
               width: double.infinity,
-              child: VeagleButton(
+              child: VeagleSolidButton(
                 title: LocaleKeys.createAccount,
                 onPressed: viewModel.isValidInputs() ? () {
 

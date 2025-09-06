@@ -3,8 +3,8 @@ import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_circular_loading.dart';
 
-class VeagleButton extends StatelessWidget {
-  const VeagleButton({
+class VeagleSolidButton extends StatelessWidget {
+  const VeagleSolidButton({
     super.key,
     required this.title,
     this.child,
