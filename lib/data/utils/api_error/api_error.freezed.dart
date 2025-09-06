@@ -21,11 +21,12 @@ ApiError _$ApiErrorFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ApiError {
   @JsonKey(name: 'Code')
-  int get code => throw _privateConstructorUsedError;
+  int? get code => throw _privateConstructorUsedError;
   @JsonKey(name: 'Title')
-  String get title => throw _privateConstructorUsedError;
+  String? get title => throw _privateConstructorUsedError;
   @JsonKey(name: 'Message')
-  String get message => throw _privateConstructorUsedError;
+  String? get message => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get errors => throw _privateConstructorUsedError;
 
   /// Serializes this ApiError to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -43,9 +44,10 @@ abstract class $ApiErrorCopyWith<$Res> {
       _$ApiErrorCopyWithImpl<$Res, ApiError>;
   @useResult
   $Res call(
-      {@JsonKey(name: 'Code') int code,
-      @JsonKey(name: 'Title') String title,
-      @JsonKey(name: 'Message') String message});
+      {@JsonKey(name: 'Code') int? code,
+      @JsonKey(name: 'Title') String? title,
+      @JsonKey(name: 'Message') String? message,
+      Map<String, dynamic>? errors});
 }
 
 /// @nodoc
@@ -63,23 +65,28 @@ class _$ApiErrorCopyWithImpl<$Res, $Val extends ApiError>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? title = null,
-    Object? message = null,
+    Object? code = freezed,
+    Object? title = freezed,
+    Object? message = freezed,
+    Object? errors = freezed,
   }) {
     return _then(_value.copyWith(
-      code: null == code
+      code: freezed == code
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
-              as int,
-      title: null == title
+              as int?,
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      message: null == message
+              as String?,
+      message: freezed == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
+      errors: freezed == errors
+          ? _value.errors
+          : errors // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>?,
     ) as $Val);
   }
 }
@@ -93,9 +100,10 @@ abstract class _$$ApiErrorImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: 'Code') int code,
-      @JsonKey(name: 'Title') String title,
-      @JsonKey(name: 'Message') String message});
+      {@JsonKey(name: 'Code') int? code,
+      @JsonKey(name: 'Title') String? title,
+      @JsonKey(name: 'Message') String? message,
+      Map<String, dynamic>? errors});
 }
 
 /// @nodoc
@@ -111,23 +119,28 @@ class __$$ApiErrorImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
-    Object? title = null,
-    Object? message = null,
+    Object? code = freezed,
+    Object? title = freezed,
+    Object? message = freezed,
+    Object? errors = freezed,
   }) {
     return _then(_$ApiErrorImpl(
-      code: null == code
+      code: freezed == code
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
-              as int,
-      title: null == title
+              as int?,
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      message: null == message
+              as String?,
+      message: freezed == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
+      errors: freezed == errors
+          ? _value._errors
+          : errors // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>?,
     ));
   }
 }
@@ -136,26 +149,37 @@ class __$$ApiErrorImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ApiErrorImpl implements _ApiError {
   const _$ApiErrorImpl(
-      {@JsonKey(name: 'Code') required this.code,
-      @JsonKey(name: 'Title') required this.title,
-      @JsonKey(name: 'Message') required this.message});
+      {@JsonKey(name: 'Code') this.code,
+      @JsonKey(name: 'Title') this.title,
+      @JsonKey(name: 'Message') this.message,
+      final Map<String, dynamic>? errors})
+      : _errors = errors;
 
   factory _$ApiErrorImpl.fromJson(Map<String, dynamic> json) =>
       _$$ApiErrorImplFromJson(json);
 
   @override
   @JsonKey(name: 'Code')
-  final int code;
+  final int? code;
   @override
   @JsonKey(name: 'Title')
-  final String title;
+  final String? title;
   @override
   @JsonKey(name: 'Message')
-  final String message;
+  final String? message;
+  final Map<String, dynamic>? _errors;
+  @override
+  Map<String, dynamic>? get errors {
+    final value = _errors;
+    if (value == null) return null;
+    if (_errors is EqualUnmodifiableMapView) return _errors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
 
   @override
   String toString() {
-    return 'ApiError(code: $code, title: $title, message: $message)';
+    return 'ApiError(code: $code, title: $title, message: $message, errors: $errors)';
   }
 
   @override
@@ -165,12 +189,14 @@ class _$ApiErrorImpl implements _ApiError {
             other is _$ApiErrorImpl &&
             (identical(other.code, code) || other.code == code) &&
             (identical(other.title, title) || other.title == title) &&
-            (identical(other.message, message) || other.message == message));
+            (identical(other.message, message) || other.message == message) &&
+            const DeepCollectionEquality().equals(other._errors, _errors));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, code, title, message);
+  int get hashCode => Object.hash(runtimeType, code, title, message,
+      const DeepCollectionEquality().hash(_errors));
 
   /// Create a copy of ApiError
   /// with the given fields replaced by the non-null parameter values.
@@ -190,23 +216,25 @@ class _$ApiErrorImpl implements _ApiError {
 
 abstract class _ApiError implements ApiError {
   const factory _ApiError(
-          {@JsonKey(name: 'Code') required final int code,
-          @JsonKey(name: 'Title') required final String title,
-          @JsonKey(name: 'Message') required final String message}) =
-      _$ApiErrorImpl;
+      {@JsonKey(name: 'Code') final int? code,
+      @JsonKey(name: 'Title') final String? title,
+      @JsonKey(name: 'Message') final String? message,
+      final Map<String, dynamic>? errors}) = _$ApiErrorImpl;
 
   factory _ApiError.fromJson(Map<String, dynamic> json) =
       _$ApiErrorImpl.fromJson;
 
   @override
   @JsonKey(name: 'Code')
-  int get code;
+  int? get code;
   @override
   @JsonKey(name: 'Title')
-  String get title;
+  String? get title;
   @override
   @JsonKey(name: 'Message')
-  String get message;
+  String? get message;
+  @override
+  Map<String, dynamic>? get errors;
 
   /// Create a copy of ApiError
   /// with the given fields replaced by the non-null parameter values.

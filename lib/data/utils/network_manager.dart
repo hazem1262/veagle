@@ -99,7 +99,10 @@ class NetworkManager {
     }
     debugPrint("error data: ${error.response?.data["Errors"]}");
     // TODO ('add more error handlers, Validation, authorization,...')
-    throw List<ApiError>.from((error.response?.data["Errors"] as List).map((error) => ApiError.fromJson(error))) ;
+    throw ApiError(
+      code: error.response?.statusCode,
+      errors: Map<String, dynamic>.from((error.response?.data["errors"] as Map<String, dynamic>))
+    );
   }
 
   Map<String, dynamic> getJsonMapFromJsonString(String jsonString) {

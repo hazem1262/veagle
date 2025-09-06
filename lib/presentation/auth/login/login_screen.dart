@@ -80,7 +80,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: VeagleSolidButton(
                 title: LocaleKeys.login,
                 onPressed: viewModel.isValidInputs() ? () {
-
+                  viewModel.login();
                 } : null,
                 isLoading: state.isLoading,
               ),

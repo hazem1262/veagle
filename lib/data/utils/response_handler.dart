@@ -16,11 +16,11 @@ mixin ResponseHandler {
       final response = await asyncResponse;
       onSuccess?.call(response);
     } catch (e, s) {
-      debugPrint('ResponseHandler Error: $e');
-      debugPrint('ResponseHandler Error: $s');
-      if(e is List && e.first is ApiError) {
+      debugPrint('ResponseHandler Error: $e, $s');
+      if(e is ApiError && e.errors?.keys.isNotEmpty == true) {
         if(showErrorToast) {
-          showErrorMsg(e.first.message);
+          final errorMessageKey = e.errors?.keys.first;
+          showErrorMsg(e.errors?[errorMessageKey].first);
         }
       }
       onFailed?.call(e);

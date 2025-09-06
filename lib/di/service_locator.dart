@@ -1,9 +1,13 @@
 import 'package:get_it/get_it.dart';
+import 'package:veagle/data/remote/auth/auth_repository.dart';
+import 'package:veagle/data/remote/auth/i_auth_repository.dart';
+import 'package:veagle/data/utils/network_manager.dart';
 
 final getIt = GetIt.instance;
 
 class ServiceLocator {
   static init() {
-
+    getIt.registerLazySingleton<NetworkManager>(() => NetworkManager());
+    getIt.registerLazySingleton<IAuthRepository>(() => AuthRepository());
   }
 }

@@ -1,0 +1,8 @@
+import 'package:veagle/data/remote/auth/models/login_request/login_request.dart';
+import 'package:veagle/data/remote/auth/models/register_request/register_request.dart';
+import 'package:veagle/data/utils/api_response/api_response.dart';
+
+abstract class IAuthRepository {
+  Future<ApiResponse> login({required LoginRequest request,});
+  Future<ApiResponse> register({required RegisterRequest request,});
+}
