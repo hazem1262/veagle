@@ -1,0 +1,5 @@
+abstract class EndPoints {
+  static const String baseUrl = 'https://api.veagle.sa/api/v1/';
+  static const String login = 'player/login';
+  static const String signup = 'player/register';
+}

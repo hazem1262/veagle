@@ -21,5 +21,7 @@
   "termsAndConditions": "Terms & Conditions",
   "ofVeagle": "of Veagle",
   "show": "Show",
-  "hide": "Hide"
+  "hide": "Hide",
+  "noConnection": "No Connection",
+  "pleaseMakeSureYourNetworkISFine": "Please make sure your network is fine"
 }

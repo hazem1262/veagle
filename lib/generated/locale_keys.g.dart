@@ -26,5 +26,7 @@ abstract class  LocaleKeys {
   static const ofVeagle = 'ofVeagle';
   static const show = 'show';
   static const hide = 'hide';
+  static const noConnection = 'noConnection';
+  static const pleaseMakeSureYourNetworkISFine = 'pleaseMakeSureYourNetworkISFine';
 
 }
