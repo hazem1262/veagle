@@ -10,4 +10,5 @@ abstract class AppColors {
   static const Color textsecondary = Color(0xffE2E2E2);
   static const Color accentPrimary = Color(0xffB5DB1C);
   static const Color buttonDisabled = Color(0xff312F37);
+  static const Color textTertiary = Color(0xff9F9F9F);
 }

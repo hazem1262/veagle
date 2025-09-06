@@ -15,13 +15,23 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$SignupState {}
+mixin _$SignupState {
+  bool get isLoading => throw _privateConstructorUsedError;
+
+  /// Create a copy of SignupState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SignupStateCopyWith<SignupState> get copyWith =>
+      throw _privateConstructorUsedError;
+}
 
 /// @nodoc
 abstract class $SignupStateCopyWith<$Res> {
   factory $SignupStateCopyWith(
           SignupState value, $Res Function(SignupState) then) =
       _$SignupStateCopyWithImpl<$Res, SignupState>;
+  @useResult
+  $Res call({bool isLoading});
 }
 
 /// @nodoc
@@ -36,13 +46,29 @@ class _$SignupStateCopyWithImpl<$Res, $Val extends SignupState>
 
   /// Create a copy of SignupState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isLoading = null,
+  }) {
+    return _then(_value.copyWith(
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ) as $Val);
+  }
 }
 
 /// @nodoc
-abstract class _$$SignupStateImplCopyWith<$Res> {
+abstract class _$$SignupStateImplCopyWith<$Res>
+    implements $SignupStateCopyWith<$Res> {
   factory _$$SignupStateImplCopyWith(
           _$SignupStateImpl value, $Res Function(_$SignupStateImpl) then) =
       __$$SignupStateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({bool isLoading});
 }
 
 /// @nodoc
@@ -55,28 +81,65 @@ class __$$SignupStateImplCopyWithImpl<$Res>
 
   /// Create a copy of SignupState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isLoading = null,
+  }) {
+    return _then(_$SignupStateImpl(
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$SignupStateImpl implements _SignupState {
-  const _$SignupStateImpl();
+  const _$SignupStateImpl({this.isLoading = false});
+
+  @override
+  @JsonKey()
+  final bool isLoading;
 
   @override
   String toString() {
-    return 'SignupState()';
+    return 'SignupState(isLoading: $isLoading)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SignupStateImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$SignupStateImpl &&
+            (identical(other.isLoading, isLoading) ||
+                other.isLoading == isLoading));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, isLoading);
+
+  /// Create a copy of SignupState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SignupStateImplCopyWith<_$SignupStateImpl> get copyWith =>
+      __$$SignupStateImplCopyWithImpl<_$SignupStateImpl>(this, _$identity);
 }
 
 abstract class _SignupState implements SignupState {
-  const factory _SignupState() = _$SignupStateImpl;
+  const factory _SignupState({final bool isLoading}) = _$SignupStateImpl;
+
+  @override
+  bool get isLoading;
+
+  /// Create a copy of SignupState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SignupStateImplCopyWith<_$SignupStateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

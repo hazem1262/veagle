@@ -6,6 +6,7 @@ abstract class  LocaleKeys {
   static const veagle = 'veagle';
   static const onboardingMsg = 'onboardingMsg';
   static const login = 'login';
+  static const signIn = 'signIn';
   static const signUp = 'signUp';
   static const loginWelcomeMessage = 'loginWelcomeMessage';
   static const phoneNumber = 'phoneNumber';

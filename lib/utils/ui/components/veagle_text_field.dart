@@ -31,6 +31,7 @@ class VeagleTextField extends StatelessWidget {
     this.textDirection,
     this.filled = true,
     this.fillColor = AppColors.onIsland,
+    this.suffixIconConstraints,
   });
 
   final Function(String)? onChange;
@@ -42,6 +43,7 @@ class VeagleTextField extends StatelessWidget {
   final bool obscureText;
   final TextEditingController? controller;
   final Widget? suffixIcon;
+  final BoxConstraints? suffixIconConstraints;
   final Widget? prefixIcon;
   final String? initialValue;
   final int maxLines;
@@ -85,7 +87,9 @@ class VeagleTextField extends StatelessWidget {
             label!,
           ),
           hintText: hint,
+          hintStyle: dmSansRegular(color: AppColors.textTertiary, fontSize: 17),
           suffixIcon: suffixIcon,
+          suffixIconConstraints: suffixIconConstraints,
           contentPadding: contentPadding,
           prefixIcon: prefixIcon,
         ),

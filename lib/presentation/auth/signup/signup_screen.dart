@@ -1,8 +1,20 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/auth/signup/signup_viewmodel.dart';
 import 'package:veagle/presentation/auth/signup/state/signup_state.dart';
+import 'package:veagle/utils/const/const.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_button.dart';
+import 'package:veagle/utils/ui/components/veagle_text_field.dart';
+import 'package:veagle/utils/ui/components/veagle_app_bar.dart';
+import 'package:veagle/utils/ui/shared_widgets/phone_suffix.dart';
+import 'package:veagle/utils/utils.dart';
 
 @RoutePage()
 class SignupScreen extends ConsumerStatefulWidget {
@@ -20,6 +32,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   void initState() {
     super.initState();
     viewModel = ref.read(signupViewModelProvider.notifier);
+    viewModel.init();
   }
 
   @override
@@ -27,7 +40,113 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     SignupState state = ref.watch(signupViewModelProvider);
 
     return Scaffold(
-      body: Center(child: Text("Signup Screen")),
+      extendBodyBehindAppBar: true,
+      backgroundColor: AppColors.globe,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const VeagleAppBar(),
+            const SizedBox(height: 16,),
+
+            Text(LocaleKeys.signUp.tr(), style: dmSansBold(color: Colors.white, fontSize: 32),),
+            Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 32,),
+
+            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 8,),
+            VeagleTextField(
+              controller: viewModel.phoneController,
+              hint: LocaleKeys.enterYourNumber.tr(),
+              prefixIcon: const PhoneSuffix(),
+            ),
+            const SizedBox(height: 16,),
+
+            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 8,),
+            VeagleTextField(
+              controller: viewModel.passwordController,
+              hint: LocaleKeys.enterPassword.tr(),
+            ),
+            const SizedBox(height: 16,),
+
+            Text(LocaleKeys.confirmPassword.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            const SizedBox(height: 8,),
+            VeagleTextField(
+              controller: viewModel.confirmPasswordController,
+              hint: LocaleKeys.reEnterPassword.tr(),
+            ),
+
+            const SizedBox(height: 56,),
+            SizedBox(
+              width: double.infinity,
+              child: VeagleButton(
+                title: LocaleKeys.createAccount,
+                onPressed: viewModel.isValidInputs() ? () {
+
+                } : null,
+                isLoading: state.isLoading,
+              ),
+            ),
+            const SizedBox(height: 16,),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(LocaleKeys.alreadyHaveAccount.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+                const SizedBox(width: 4,),
+                GestureDetector(
+                    onTap: () {
+                      appRouter.navigate(const LoginRoute());
+                    },
+                    child: Text(LocaleKeys.signIn.tr(), style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 14),)
+                ),
+              ],
+            ),
+            const Spacer(),
+            RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text : "${LocaleKeys.bySigning.tr()} ",
+                    style: dmSansRegular(color: AppColors.textsecondary, fontSize: 12),
+                  ),
+
+                  TextSpan(
+                    text: LocaleKeys.privacyPolicy.tr(),
+                    style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),
+                    recognizer: TapGestureRecognizer()..onTap = () {
+                      openLink(url: AppConst.privacyPolicyUrl);
+                    }
+                  ),
+
+                  TextSpan(
+                    text: ' ${LocaleKeys.and.tr()} ',
+                    style: dmSansRegular(color: AppColors.textsecondary, fontSize: 12),
+                  ),
+
+                  TextSpan(
+                    text: LocaleKeys.termsAndConditions.tr(),
+                    style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),
+                    recognizer: TapGestureRecognizer()..onTap = () {
+                      openLink(url: AppConst.termsAndConditionsUrl);
+                    }
+                  ),
+
+                  TextSpan(
+                    text: " ${LocaleKeys.ofVeagle.tr()}",
+                    style: dmSansRegular(color: AppColors.textsecondary, fontSize: 12),
+                  ),
+                ]
+              ),
+            ),
+            const SizedBox(height: 16,),
+            SizedBox(height: MediaQuery.of(context).padding.bottom),
+          ],
+        ),
+      ),
     );
   }
 }

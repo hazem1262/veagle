@@ -4,5 +4,7 @@ part 'signup_state.freezed.dart';
 
 @freezed
 class SignupState with _$SignupState {
-  const factory SignupState() = _SignupState;
+  const factory SignupState({
+    @Default(false) bool isLoading
+  }) = _SignupState;
 }

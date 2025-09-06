@@ -22,6 +22,7 @@ class LoginViewModel extends StateNotifier<LoginState> {
       state = state.copyWith();
     });
   }
+
   bool isValidInputs() {
     return phoneController.text.isNotEmpty && passwordController.text.isNotEmpty;
   }
