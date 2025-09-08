@@ -47,5 +47,6 @@ abstract class  LocaleKeys {
   static const cancel = 'cancel';
   static const delete = 'delete';
   static const logoutConfirmationMessage = 'logoutConfirmationMessage';
+  static const copy = 'copy';
 
 }

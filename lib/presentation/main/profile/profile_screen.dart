@@ -1,7 +1,18 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:veagle/data/remote/auth/models/user/user.dart';
+import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/profile/profile_viewmodel.dart';
 import 'package:veagle/presentation/main/profile/state/profile_state.dart';
+import 'package:veagle/presentation/main/profile/widgets/copy_button.dart';
+import 'package:veagle/presentation/main/profile/widgets/profile_action_button.dart';
+import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -18,11 +29,128 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   void initState() {
     super.initState();
     viewModel = ref.read(profileViewModelProvider.notifier);
+    Future(() {
+      viewModel.getProfile();
+    });
+    // viewModel.getProfile();
   }
 
   @override
   Widget build(BuildContext context) {
     ProfileState state = ref.watch(profileViewModelProvider);
-    return Container(color: Colors.amber,);
+    User? player = state.user;
+    return state.isLoading ? const Center(child: CircularProgressIndicator()) : ColoredBox(
+      color: AppColors.island,
+      child: Stack(
+        children: [
+          Image.asset(
+            AppImages.profileBg,
+            width: MediaQuery.of(context).size.width,
+            fit: BoxFit.fitWidth,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              children: [
+                SizedBox(height: MediaQuery.of(context).padding.top),
+                Padding(
+                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppImages.veagleLogo,
+                        colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+                        width: 24,
+                        height: 24,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(LocaleKeys.myProfile.tr(), style: dmSansBold(color: Colors.white, fontSize: 24),)
+                    ],
+                  ),
+                ),
+
+                ProfileAvatar(
+                  imageUrl: null,
+                  onBadgeTap: () {
+
+                  },
+                ),
+
+                const SizedBox(height: 26,),
+
+                Text(player?.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
+
+                const SizedBox(height: 8,),
+
+                if(player!= null) CopyButton(player: player,),
+
+                const SizedBox(height: 8,),
+
+                Text(player?.phone??'', style: dmSansRegular(color: Colors.white, fontSize: 14),),
+
+                const SizedBox(height: 24,),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.onIsland,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    children: [
+                      ProfileActionButton(
+                        icon: AppImages.language,
+                        title: LocaleKeys.language.tr(),
+                      ),
+                      const Divider(color: AppColors.island,),
+                      ProfileActionButton(
+                        icon: AppImages.privacyPolicy,
+                        title: LocaleKeys.privacyPolicy.tr(),
+                      ),
+                      const Divider(color: AppColors.island,),
+                      ProfileActionButton(
+                        icon: AppImages.terms,
+                        title: LocaleKeys.termsAndConditions.tr(),
+                      )
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16,),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.buttonTertiary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                    ),
+                    onPressed: () {
+
+                    },
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        LocaleKeys.logout.tr(),
+                        style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
+                      ),
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                VeagleTextButton(
+                  text: LocaleKeys.deleteAccount.tr(),
+                  style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
+                  onPressed: () {
+
+                  },
+                ),
+                const SizedBox(height: 32,)
+              ],
+            ),
+          )
+        ]
+      ),
+    );
   }
 }

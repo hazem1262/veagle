@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/theme/app_theme.dart';
+
+class ProfileActionButton extends StatelessWidget {
+  const ProfileActionButton({
+    super.key,
+    required this.icon,
+    required this.title
+  });
+
+  final String icon;
+  final String title;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
+      child: Row(
+        children: [
+          SvgPicture.asset(icon),
+          const SizedBox(width: 8,),
+          Text(title, style: dmSansRegular(color: AppColors.textTertiary, fontSize: 17),),
+          const Spacer(),
+          const Icon(Icons.arrow_forward_ios, color: Colors.white,)
+        ],
+      ),
+    );
+  }
+}
