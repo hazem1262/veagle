@@ -97,7 +97,7 @@ class __$$MainStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$MainStateImpl implements _MainState {
-  const _$MainStateImpl({this.currentIndex = 0});
+  const _$MainStateImpl({this.currentIndex = MainPageTabs.library});
 
   @override
   @JsonKey()

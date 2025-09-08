@@ -10,7 +10,7 @@ final AutoDisposeStateNotifierProvider<MainViewModel, MainState> mainViewModelPr
 class MainViewModel extends StateNotifier<MainState> with ResponseHandler {
   MainViewModel() : super(const MainState());
 
-  void changeIndex(int index) {
+  void onTabChanged(int index) {
     state = state.copyWith(currentIndex: index);
   }
 }

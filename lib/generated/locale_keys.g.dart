@@ -30,5 +30,9 @@ abstract class  LocaleKeys {
   static const hide = 'hide';
   static const noConnection = 'noConnection';
   static const pleaseMakeSureYourNetworkISFine = 'pleaseMakeSureYourNetworkISFine';
+  static const library = 'library';
+  static const friends = 'friends';
+  static const notifications = 'notifications';
+  static const profile = 'profile';
 
 }

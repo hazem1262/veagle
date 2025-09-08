@@ -25,5 +25,9 @@
   "show": "Show",
   "hide": "Hide",
   "noConnection": "No Connection",
-  "pleaseMakeSureYourNetworkISFine": "Please make sure your network is fine"
+  "pleaseMakeSureYourNetworkISFine": "Please make sure your network is fine",
+  "library": "Library",
+  "friends": "Friends",
+  "notifications": "Notifications",
+  "profile": "Profile"
 }

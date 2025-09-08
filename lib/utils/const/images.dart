@@ -10,4 +10,8 @@ abstract class AppImages {
   static const String saLogo = '$_assetsFolder/$_svgFolder/sa.svg';
   static const String arrowLeft = '$_assetsFolder/$_svgFolder/arrow_left.svg';
   static const String indicatorArrowDown = '$_assetsFolder/$_svgFolder/indicator_arrow_down.svg';
+  static const String library = '$_assetsFolder/$_svgFolder/library.svg';
+  static const String notifications = '$_assetsFolder/$_svgFolder/notifications.svg';
+  static const String profile = '$_assetsFolder/$_svgFolder/profile.svg';
+  static const String friends = '$_assetsFolder/$_svgFolder/friends.svg';
 }
