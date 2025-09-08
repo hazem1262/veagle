@@ -34,5 +34,18 @@ abstract class  LocaleKeys {
   static const friends = 'friends';
   static const notifications = 'notifications';
   static const profile = 'profile';
+  static const myProfile = 'myProfile';
+  static const language = 'language';
+  static const TermsOfService = 'TermsOfService';
+  static const logout = 'logout';
+  static const deleteAccount = 'deleteAccount';
+  static const selectLanguage = 'selectLanguage';
+  static const arabic = 'arabic';
+  static const english = 'english';
+  static const apply = 'apply';
+  static const deleteAccountConfirmationMsg = 'deleteAccountConfirmationMsg';
+  static const cancel = 'cancel';
+  static const delete = 'delete';
+  static const logoutConfirmationMessage = 'logoutConfirmationMessage';
 
 }

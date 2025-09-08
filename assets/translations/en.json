@@ -29,5 +29,18 @@
   "library": "Library",
   "friends": "Friends",
   "notifications": "Notifications",
-  "profile": "Profile"
+  "profile": "Profile",
+  "myProfile": "My Profile",
+  "language": "Language",
+  "TermsOfService": "Terms of Service",
+  "logout": "Logout",
+  "deleteAccount": "Delete Account",
+  "selectLanguage": "Select language",
+  "arabic": "Arabic",
+  "english": "English",
+  "apply": "Apply",
+  "deleteAccountConfirmationMsg": "Are you sure you want to delete this account? This action cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "logoutConfirmationMessage": "Are you sure you want to logout your account? "
 }
