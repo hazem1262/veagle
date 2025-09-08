@@ -52,10 +52,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             const SizedBox(height: 16,),
 
             Text(LocaleKeys.signUp.tr(), style: dmSansBold(color: Colors.white, fontSize: 32),),
-            Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 32,),
 
-            Text(LocaleKeys.name.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.name.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.nameController,
@@ -63,7 +63,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             ),
             const SizedBox(height: 16,),
 
-            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.phoneController,
@@ -72,7 +72,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             ),
             const SizedBox(height: 16,),
 
-            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.passwordController,
@@ -87,7 +87,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             ),
             const SizedBox(height: 16,),
 
-            Text(LocaleKeys.confirmPassword.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.confirmPassword.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.confirmPasswordController,
@@ -117,7 +117,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(LocaleKeys.alreadyHaveAccount.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+                Text(LocaleKeys.alreadyHaveAccount.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
                 const SizedBox(width: 4,),
                 GestureDetector(
                     onTap: () {
@@ -134,7 +134,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 children: [
                   TextSpan(
                     text : "${LocaleKeys.bySigning.tr()} ",
-                    style: dmSansRegular(color: AppColors.textsecondary, fontSize: 12),
+                    style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),
                   ),
 
                   TextSpan(
@@ -147,7 +147,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                   TextSpan(
                     text: ' ${LocaleKeys.and.tr()} ',
-                    style: dmSansRegular(color: AppColors.textsecondary, fontSize: 12),
+                    style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),
                   ),
 
                   TextSpan(
@@ -160,7 +160,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                   TextSpan(
                     text: " ${LocaleKeys.ofVeagle.tr()}",
-                    style: dmSansRegular(color: AppColors.textsecondary, fontSize: 12),
+                    style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),
                   ),
                 ]
               ),

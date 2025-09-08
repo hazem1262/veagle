@@ -48,10 +48,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             const SizedBox(height: 16,),
 
             Text(LocaleKeys.login.tr(), style: dmSansBold(color: Colors.white, fontSize: 32),),
-            Text(LocaleKeys.loginWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.loginWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 32,),
 
-            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.phoneController,
@@ -60,7 +60,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
             const SizedBox(height: 16,),
 
-            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.passwordController,
@@ -89,7 +89,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(LocaleKeys.doNotHaveAnAccount.tr(), style: dmSansRegular(color: AppColors.textsecondary, fontSize: 14),),
+                Text(LocaleKeys.doNotHaveAnAccount.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
                 const SizedBox(width: 4,),
                 GestureDetector(
                   onTap: () {
