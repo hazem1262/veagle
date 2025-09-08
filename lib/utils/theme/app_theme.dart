@@ -16,7 +16,7 @@ TextStyle financierMedium({
   );
 }
 
-TextStyle coolveticaRegular({
+TextStyle coolveticaCondRegular({
   required Color color,
   required double fontSize,
   TextDecoration? decoration,
@@ -26,7 +26,7 @@ TextStyle coolveticaRegular({
   return TextStyle(
     color: color,
     fontSize: fontSize,
-    fontFamily: AppFonts.coolvetica,
+    fontFamily: AppFonts.coolveticaCond,
     fontWeight: FontWeight.w400,
     decoration: decoration,
     letterSpacing: letterSpacing,

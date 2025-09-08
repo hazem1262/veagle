@@ -104,9 +104,9 @@ flutter:
       fonts:
         - asset: assets/fonts/TestFinancierDisplay_Medium.otf
           weight: 500
-    - family: Coolvetica
+    - family: CoolveticaCond
       fonts:
-        - asset: assets/fonts/Coolvetica_Regular.otf
+        - asset: assets/fonts/coolvetica_cond.otf
           weight: 400
     - family: DMSans
       fonts:

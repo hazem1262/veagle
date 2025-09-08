@@ -46,6 +46,12 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             height: MediaQuery.of(context).size.height,
             fit: BoxFit.cover,
           ),
+          Image.asset(
+            AppImages.authOverlay,
+            width: MediaQuery.of(context).size.width,
+            height: MediaQuery.of(context).size.height,
+            fit: BoxFit.cover,
+          ),
           SizedBox(
             width: double.infinity,
             child: Padding(
@@ -62,8 +68,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   ),
                   const Expanded(child: SizedBox()),
                   Text(
-                      LocaleKeys.onboardingMsg.tr(),
-                    style: coolveticaRegular(color: Colors.white, fontSize: 32,),
+                      LocaleKeys.onboardingMsg.tr().toUpperCase(),
+                    style: coolveticaCondRegular(color: Colors.white, fontSize: 46,),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 32),
