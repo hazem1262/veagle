@@ -1,4 +1,4 @@
-package com.example.veagle
+package com.veagle.app
 
 import io.flutter.embedding.android.FlutterActivity
 

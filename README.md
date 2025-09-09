@@ -16,6 +16,10 @@ dart run flutter_launcher_icons:generate -> to generate the config file
 dart run flutter_launcher_icons -> to generate the icons
 
 
+## Rename App Package
+
+dart run change_app_package_name:main com.veagle.app
+
 App Depends on the following packages:
 
 # auto_route
