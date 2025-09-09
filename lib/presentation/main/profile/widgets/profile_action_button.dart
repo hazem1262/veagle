@@ -7,23 +7,32 @@ class ProfileActionButton extends StatelessWidget {
   const ProfileActionButton({
     super.key,
     required this.icon,
-    required this.title
+    required this.title,
+    required this.onClick
   });
 
   final String icon;
   final String title;
+  final Function onClick;
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
-      child: Row(
-        children: [
-          SvgPicture.asset(icon),
-          const SizedBox(width: 8,),
-          Text(title, style: dmSansRegular(color: AppColors.textTertiary, fontSize: 17),),
-          const Spacer(),
-          const Icon(Icons.arrow_forward_ios, color: Colors.white,)
-        ],
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        onClick();
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
+        child: Row(
+          children: [
+            SvgPicture.asset(icon),
+            const SizedBox(width: 8,),
+            Text(title, style: dmSansRegular(color: AppColors.textTertiary, fontSize: 17),),
+            const Spacer(),
+            const Icon(Icons.arrow_forward_ios, color: Colors.white,)
+          ],
+        ),
       ),
     );
   }

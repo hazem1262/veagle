@@ -9,6 +9,7 @@ import 'package:veagle/presentation/main/profile/state/profile_state.dart';
 import 'package:veagle/presentation/main/profile/widgets/copy_button.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_action_button.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/presentation/main/profile/widgets/select_language_bottom_sheet.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
@@ -100,16 +101,25 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ProfileActionButton(
                         icon: AppImages.language,
                         title: LocaleKeys.language.tr(),
+                        onClick: () {
+                          showSelectLanguageBottomSheet();
+                        },
                       ),
                       const Divider(color: AppColors.island,),
                       ProfileActionButton(
                         icon: AppImages.privacyPolicy,
                         title: LocaleKeys.privacyPolicy.tr(),
+                        onClick: () {
+
+                        },
                       ),
                       const Divider(color: AppColors.island,),
                       ProfileActionButton(
                         icon: AppImages.terms,
                         title: LocaleKeys.termsAndConditions.tr(),
+                        onClick: () {
+
+                        },
                       )
                     ],
                   ),
