@@ -30,4 +30,12 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
     );
   }
 
+  void logout() {
+
+  }
+
+  void deleteAccount() {
+
+  }
+
 }

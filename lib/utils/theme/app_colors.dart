@@ -13,5 +13,8 @@ abstract class AppColors {
   static const Color buttonTertiary = onIsland;
   static const Color textTertiary = Color(0xff9F9F9F);
   static const Color tartOrange = Color(0xffF15050);
+  static const Color philippineSilver = Color(0xffB5B5B5);
+  static const Color deepCarminePink = Color(0xffEB3333);
   static const Color dividerLight = onIsland;
+  static const Color statusDanger = deepCarminePink;
 }

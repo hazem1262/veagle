@@ -23,4 +23,5 @@ abstract class AppImages {
   static const String privacyPolicy = '$_assetsFolder/$_svgFolder/privacy_policy.svg';
   static const String terms = '$_assetsFolder/$_svgFolder/terms.svg';
   static const String done = '$_assetsFolder/$_svgFolder/done.svg';
+  static const String delete = '$_assetsFolder/$_svgFolder/delete.svg';
 }

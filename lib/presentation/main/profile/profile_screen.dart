@@ -16,6 +16,7 @@ import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_text_button.dart';
+import 'package:veagle/utils/ui/dialogs/confirmation_dialog.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -138,7 +139,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     ),
                     onPressed: () {
-
+                      showConfirmationDialog(
+                        icon: SvgPicture.asset(AppImages.delete),
+                        title: LocaleKeys.logout.tr(),
+                        message: LocaleKeys.logoutConfirmationMessage.tr(),
+                        actionTitle: LocaleKeys.logout.tr(),
+                        onAction: () {
+                          appRouter.maybePop();
+                          viewModel.logout();
+                        }
+                      );
                     },
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -154,7 +164,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   text: LocaleKeys.deleteAccount.tr(),
                   style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
                   onPressed: () {
-
+                    showConfirmationDialog(
+                        icon: SvgPicture.asset(AppImages.delete),
+                        title: LocaleKeys.deleteAccount.tr(),
+                        message: LocaleKeys.deleteAccountConfirmationMsg.tr(),
+                        actionTitle: LocaleKeys.delete.tr(),
+                        onAction: () {
+                          appRouter.maybePop();
+                          viewModel.deleteAccount();
+                        }
+                    );
                   },
                 ),
                 const SizedBox(height: 32,)
