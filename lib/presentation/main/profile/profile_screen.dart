@@ -15,6 +15,7 @@ import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/translations/translations.dart';
 import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/dialogs/confirmation_dialog.dart';
 
@@ -107,6 +108,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onClick: () {
                           showSelectLanguageBottomSheet();
                         },
+                        suffix: Text(context.locale.languageCode == AppTranslations.arabicLocale.languageCode ? 'العربية' : 'English', style: dmSansMedium(color: AppColors.accentPrimary, fontSize: 17)),
                       ),
                       const Divider(color: AppColors.island,),
                       ProfileActionButton(
