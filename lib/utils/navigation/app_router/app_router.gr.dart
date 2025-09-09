@@ -84,3 +84,55 @@ class SignupRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [WebPageScreen]
+class WebRouteRoute extends PageRouteInfo<WebRouteRouteArgs> {
+  WebRouteRoute({
+    Key? key,
+    required String title,
+    required Uri url,
+    List<PageRouteInfo>? children,
+  }) : super(
+          WebRouteRoute.name,
+          args: WebRouteRouteArgs(
+            key: key,
+            title: title,
+            url: url,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'WebRouteRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<WebRouteRouteArgs>();
+      return WebPageScreen(
+        key: args.key,
+        title: args.title,
+        url: args.url,
+      );
+    },
+  );
+}
+
+class WebRouteRouteArgs {
+  const WebRouteRouteArgs({
+    this.key,
+    required this.title,
+    required this.url,
+  });
+
+  final Key? key;
+
+  final String title;
+
+  final Uri url;
+
+  @override
+  String toString() {
+    return 'WebRouteRouteArgs{key: $key, title: $title, url: $url}';
+  }
+}

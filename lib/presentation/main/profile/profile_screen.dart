@@ -10,7 +10,9 @@ import 'package:veagle/presentation/main/profile/widgets/copy_button.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_action_button.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
 import 'package:veagle/presentation/main/profile/widgets/select_language_bottom_sheet.dart';
+import 'package:veagle/utils/const/const.dart';
 import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_text_button.dart';
@@ -110,7 +112,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         icon: AppImages.privacyPolicy,
                         title: LocaleKeys.privacyPolicy.tr(),
                         onClick: () {
-
+                          appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
                         },
                       ),
                       const Divider(color: AppColors.island,),
@@ -118,7 +120,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         icon: AppImages.terms,
                         title: LocaleKeys.termsAndConditions.tr(),
                         onClick: () {
-
+                          appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
                         },
                       )
                     ],

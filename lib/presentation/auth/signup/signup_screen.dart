@@ -141,7 +141,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     text: LocaleKeys.privacyPolicy.tr(),
                     style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),
                     recognizer: TapGestureRecognizer()..onTap = () {
-                      openLink(url: AppConst.privacyPolicyUrl);
+                      appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
                     }
                   ),
 
@@ -154,7 +154,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     text: LocaleKeys.termsAndConditions.tr(),
                     style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),
                     recognizer: TapGestureRecognizer()..onTap = () {
-                      openLink(url: AppConst.termsAndConditionsUrl);
+                      appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
                     }
                   ),
 
