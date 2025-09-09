@@ -1,15 +1,18 @@
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/login_request/login_request.dart';
 import 'package:veagle/data/remote/auth/models/register_request/register_request.dart';
+import 'package:veagle/data/remote/auth/models/update_profile_request/update_profile_request.dart';
 import 'package:veagle/data/remote/auth/service/login_service.dart';
 import 'package:veagle/data/remote/auth/service/profile_service.dart';
 import 'package:veagle/data/remote/auth/service/signup_service.dart';
+import 'package:veagle/data/remote/auth/service/update_profile_service.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
 
 class AuthRepository implements IAuthRepository {
   final LoginService _loginService = LoginService();
   final SignupService _signupService = SignupService();
   final ProfileService _profileService = ProfileService();
+  final UpdateProfileService _updateProfileService = UpdateProfileService();
 
   @override
   Future<ApiResponse> login({required LoginRequest request}) {
@@ -24,5 +27,10 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<ApiResponse> getProfile() {
     return _profileService.getProfile();
+  }
+
+  @override
+  Future<ApiResponse> updateProfile({required UpdateProfileRequest request}) {
+    return _updateProfileService.updateProfile(request: request);
   }
 }

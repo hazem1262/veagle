@@ -36,7 +36,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     Future(() {
       viewModel.getProfile();
     });
-    // viewModel.getProfile();
   }
 
   @override
@@ -74,9 +73,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
 
                 ProfileAvatar(
-                  imageUrl: null,
+                  imageUrl: state.user?.photo,
+                  isLoading: state.isUpdateProfileLoading,
                   onBadgeTap: () {
-
+                    viewModel.updateUserProfile();
                   },
                 ),
 

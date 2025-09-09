@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
+import 'package:veagle/data/remote/auth/models/update_profile_request/update_profile_request.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/profile/state/profile_state.dart';
+import 'package:veagle/utils/media/media_utils.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 final AutoDisposeStateNotifierProvider<ProfileViewModel, ProfileState> profileViewModelProvider = StateNotifierProvider.autoDispose<ProfileViewModel, ProfileState>((ref) {
@@ -42,5 +44,25 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
 
   void deleteAccount() {
 
+  }
+
+  void updateUserProfile() async {
+    final image = await pickImage();
+    if(image != null) {
+      state = state.copyWith(isUpdateProfileLoading: true);
+      safeResponse(
+          unSafeCall: () => authRepository.updateProfile(
+            request: UpdateProfileRequest(
+              profileImagePath: image.path
+            )
+          ),
+          onSuccess: (apiResponse) {
+            state = state.copyWith(isUpdateProfileLoading: false, user: apiResponse.data);
+          },
+          onFailed: (error) {
+            state = state.copyWith(isUpdateProfileLoading: false);
+          }
+      );
+    }
   }
 }

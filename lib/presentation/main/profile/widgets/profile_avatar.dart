@@ -7,19 +7,20 @@ class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({
     super.key,
     required this.onBadgeTap,
+    this.isLoading = false,
     this.imageUrl
   });
 
   final String? imageUrl;
   final GestureTapCallback onBadgeTap;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
-
     return Stack(
       children: [
         _buildImageOrPlaceholder(context),
-        Positioned(
+        if(isLoading == false) Positioned(
           right: 0,
           bottom: 0, // move to .top if you prefer that variant
           child: Container(
@@ -43,7 +44,7 @@ class ProfileAvatar extends StatelessWidget {
                       onTap: onBadgeTap,
                       child: SizedBox(
                         child: SvgPicture.asset(
-                          imageUrl == null ? AppImages.edit : AppImages.camera,
+                          imageUrl == null ? AppImages.camera: AppImages.edit,
                           width: 16,
                           height: 16,
                         ),
@@ -54,6 +55,10 @@ class ProfileAvatar extends StatelessWidget {
             ),
           ),
         ),
+        if(isLoading) const Padding(
+          padding: EdgeInsets.only(top: 32.0),
+          child: CircularProgressIndicator(),
+        )
       ],
     );
   }

@@ -17,6 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$ProfileState {
   bool get isLoading => throw _privateConstructorUsedError;
+  bool get isUpdateProfileLoading => throw _privateConstructorUsedError;
   User? get user => throw _privateConstructorUsedError;
 
   /// Create a copy of ProfileState
@@ -32,7 +33,7 @@ abstract class $ProfileStateCopyWith<$Res> {
           ProfileState value, $Res Function(ProfileState) then) =
       _$ProfileStateCopyWithImpl<$Res, ProfileState>;
   @useResult
-  $Res call({bool isLoading, User? user});
+  $Res call({bool isLoading, bool isUpdateProfileLoading, User? user});
 
   $UserCopyWith<$Res>? get user;
 }
@@ -53,12 +54,17 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? isUpdateProfileLoading = null,
     Object? user = freezed,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isUpdateProfileLoading: null == isUpdateProfileLoading
+          ? _value.isUpdateProfileLoading
+          : isUpdateProfileLoading // ignore: cast_nullable_to_non_nullable
               as bool,
       user: freezed == user
           ? _value.user
@@ -90,7 +96,7 @@ abstract class _$$ProfileStateImplCopyWith<$Res>
       __$$ProfileStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading, User? user});
+  $Res call({bool isLoading, bool isUpdateProfileLoading, User? user});
 
   @override
   $UserCopyWith<$Res>? get user;
@@ -110,12 +116,17 @@ class __$$ProfileStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? isUpdateProfileLoading = null,
     Object? user = freezed,
   }) {
     return _then(_$ProfileStateImpl(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isUpdateProfileLoading: null == isUpdateProfileLoading
+          ? _value.isUpdateProfileLoading
+          : isUpdateProfileLoading // ignore: cast_nullable_to_non_nullable
               as bool,
       user: freezed == user
           ? _value.user
@@ -128,18 +139,24 @@ class __$$ProfileStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$ProfileStateImpl implements _ProfileState {
-  const _$ProfileStateImpl({this.isLoading = false, this.user = null});
+  const _$ProfileStateImpl(
+      {this.isLoading = false,
+      this.isUpdateProfileLoading = false,
+      this.user = null});
 
   @override
   @JsonKey()
   final bool isLoading;
   @override
   @JsonKey()
+  final bool isUpdateProfileLoading;
+  @override
+  @JsonKey()
   final User? user;
 
   @override
   String toString() {
-    return 'ProfileState(isLoading: $isLoading, user: $user)';
+    return 'ProfileState(isLoading: $isLoading, isUpdateProfileLoading: $isUpdateProfileLoading, user: $user)';
   }
 
   @override
@@ -149,11 +166,14 @@ class _$ProfileStateImpl implements _ProfileState {
             other is _$ProfileStateImpl &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
+            (identical(other.isUpdateProfileLoading, isUpdateProfileLoading) ||
+                other.isUpdateProfileLoading == isUpdateProfileLoading) &&
             (identical(other.user, user) || other.user == user));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isLoading, user);
+  int get hashCode =>
+      Object.hash(runtimeType, isLoading, isUpdateProfileLoading, user);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -165,11 +185,15 @@ class _$ProfileStateImpl implements _ProfileState {
 }
 
 abstract class _ProfileState implements ProfileState {
-  const factory _ProfileState({final bool isLoading, final User? user}) =
-      _$ProfileStateImpl;
+  const factory _ProfileState(
+      {final bool isLoading,
+      final bool isUpdateProfileLoading,
+      final User? user}) = _$ProfileStateImpl;
 
   @override
   bool get isLoading;
+  @override
+  bool get isUpdateProfileLoading;
   @override
   User? get user;
 

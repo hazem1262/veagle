@@ -7,6 +7,7 @@ part 'profile_state.freezed.dart';
 class ProfileState with _$ProfileState {
   const factory ProfileState({
     @Default(false) bool isLoading,
+    @Default(false) bool isUpdateProfileLoading,
     @Default(null) User? user,
   }) = _ProfileState;
 }
