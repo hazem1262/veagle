@@ -7,6 +7,7 @@ import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/auth/auth/auth_viewmodel.dart';
 import 'package:veagle/presentation/auth/auth/state/auth_state.dart';
 import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/extensions/string_extensions.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
@@ -63,7 +64,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   const SizedBox(height: 22),
                   SvgPicture.asset(AppImages.veagleLogo),
                   Text(
-                    LocaleKeys.veagle.tr(),
+                    LocaleKeys.veagle.tr().toUpperCase(),
                     style: financierMedium(color: Colors.white, fontSize: 34),
                   ),
                   const Expanded(child: SizedBox()),

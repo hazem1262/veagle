@@ -15,6 +15,7 @@ abstract class AppColors {
   static const Color tartOrange = Color(0xffF15050);
   static const Color philippineSilver = Color(0xffB5B5B5);
   static const Color deepCarminePink = Color(0xffEB3333);
+  static const Color indigoDye = Color(0xFF1c1B20);
   static const Color dividerLight = onIsland;
   static const Color statusDanger = deepCarminePink;
 }

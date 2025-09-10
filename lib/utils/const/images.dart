@@ -7,6 +7,9 @@ abstract class AppImages {
   static const String authBg = '$_assetsFolder/$_imagesFolder/auth_bg.jpg';
   static const String profileBg = '$_assetsFolder/$_imagesFolder/profile_bg.jpg';
   static const String authOverlay = '$_assetsFolder/$_imagesFolder/auth_overlay.png';
+  static const String libraryOverlay = '$_assetsFolder/$_imagesFolder/library_overlay.png';
+  static const String videoCardOverlay = '$_assetsFolder/$_imagesFolder/video_card_overlay.png';
+  static const String libraryBg = '$_assetsFolder/$_imagesFolder/library_bg.jpg';
   static const String userProfilePlaceholder = '$_assetsFolder/$_imagesFolder/user_profile_placeholder.png';
   static const String veagleLogo = '$_assetsFolder/$_svgFolder/veagle_logo.svg';
   static const String saLogo = '$_assetsFolder/$_svgFolder/sa.svg';
@@ -20,8 +23,11 @@ abstract class AppImages {
   static const String edit = '$_assetsFolder/$_svgFolder/edit.svg';
   static const String copy = '$_assetsFolder/$_svgFolder/copy.svg';
   static const String language = '$_assetsFolder/$_svgFolder/language.svg';
+  static const String playBtn = '$_assetsFolder/$_svgFolder/play_btn.svg';
   static const String privacyPolicy = '$_assetsFolder/$_svgFolder/privacy_policy.svg';
   static const String terms = '$_assetsFolder/$_svgFolder/terms.svg';
   static const String done = '$_assetsFolder/$_svgFolder/done.svg';
   static const String delete = '$_assetsFolder/$_svgFolder/delete.svg';
+  static const String flag = '$_assetsFolder/$_svgFolder/flag.svg';
+  static const String share = '$_assetsFolder/$_svgFolder/share.svg';
 }

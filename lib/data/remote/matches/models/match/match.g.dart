@@ -12,9 +12,15 @@ _$MatchImpl _$$MatchImplFromJson(Map<String, dynamic> json) => _$MatchImpl(
           ? null
           : Court.fromJson(json['court'] as Map<String, dynamic>),
       videoPath: json['combined_video_path'] as String?,
-      startDate: json['start_date'] as String?,
-      endDate: json['end_date'] as String?,
-      createdAt: json['created_at'] as String?,
+      startDate: json['start_date'] == null
+          ? null
+          : DateTime.parse(json['start_date'] as String),
+      endDate: json['end_date'] == null
+          ? null
+          : DateTime.parse(json['end_date'] as String),
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
     );
 
 Map<String, dynamic> _$$MatchImplToJson(_$MatchImpl instance) =>
@@ -22,7 +28,7 @@ Map<String, dynamic> _$$MatchImplToJson(_$MatchImpl instance) =>
       'id': instance.id,
       'court': instance.court,
       'combined_video_path': instance.videoPath,
-      'start_date': instance.startDate,
-      'end_date': instance.endDate,
-      'created_at': instance.createdAt,
+      'start_date': instance.startDate?.toIso8601String(),
+      'end_date': instance.endDate?.toIso8601String(),
+      'created_at': instance.createdAt?.toIso8601String(),
     };

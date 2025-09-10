@@ -50,8 +50,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           Image.asset(
             AppImages.profileBg,
             width: MediaQuery.of(context).size.width,
-            fit: BoxFit.fitWidth,
+            height: 270,
+            fit: BoxFit.cover,
           ),
+          /*Image.asset(
+            AppImages.libraryOverlay,
+            width: MediaQuery.of(context).size.width,
+            height: 270,
+            fit: BoxFit.cover,
+          ),*/
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(

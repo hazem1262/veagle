@@ -26,11 +26,11 @@ mixin _$Match {
   @JsonKey(name: 'combined_video_path')
   String? get videoPath => throw _privateConstructorUsedError;
   @JsonKey(name: 'start_date')
-  String? get startDate => throw _privateConstructorUsedError;
+  DateTime? get startDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'end_date')
-  String? get endDate => throw _privateConstructorUsedError;
+  DateTime? get endDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'created_at')
-  String? get createdAt => throw _privateConstructorUsedError;
+  DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this Match to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -50,9 +50,9 @@ abstract class $MatchCopyWith<$Res> {
       {int id,
       @JsonKey(name: 'court') Court? court,
       @JsonKey(name: 'combined_video_path') String? videoPath,
-      @JsonKey(name: 'start_date') String? startDate,
-      @JsonKey(name: 'end_date') String? endDate,
-      @JsonKey(name: 'created_at') String? createdAt});
+      @JsonKey(name: 'start_date') DateTime? startDate,
+      @JsonKey(name: 'end_date') DateTime? endDate,
+      @JsonKey(name: 'created_at') DateTime? createdAt});
 
   $CourtCopyWith<$Res>? get court;
 }
@@ -95,15 +95,15 @@ class _$MatchCopyWithImpl<$Res, $Val extends Match>
       startDate: freezed == startDate
           ? _value.startDate
           : startDate // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
       endDate: freezed == endDate
           ? _value.endDate
           : endDate // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
     ) as $Val);
   }
 
@@ -133,9 +133,9 @@ abstract class _$$MatchImplCopyWith<$Res> implements $MatchCopyWith<$Res> {
       {int id,
       @JsonKey(name: 'court') Court? court,
       @JsonKey(name: 'combined_video_path') String? videoPath,
-      @JsonKey(name: 'start_date') String? startDate,
-      @JsonKey(name: 'end_date') String? endDate,
-      @JsonKey(name: 'created_at') String? createdAt});
+      @JsonKey(name: 'start_date') DateTime? startDate,
+      @JsonKey(name: 'end_date') DateTime? endDate,
+      @JsonKey(name: 'created_at') DateTime? createdAt});
 
   @override
   $CourtCopyWith<$Res>? get court;
@@ -177,15 +177,15 @@ class __$$MatchImplCopyWithImpl<$Res>
       startDate: freezed == startDate
           ? _value.startDate
           : startDate // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
       endDate: freezed == endDate
           ? _value.endDate
           : endDate // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
       createdAt: freezed == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
     ));
   }
 }
@@ -214,13 +214,13 @@ class _$MatchImpl implements _Match {
   final String? videoPath;
   @override
   @JsonKey(name: 'start_date')
-  final String? startDate;
+  final DateTime? startDate;
   @override
   @JsonKey(name: 'end_date')
-  final String? endDate;
+  final DateTime? endDate;
   @override
   @JsonKey(name: 'created_at')
-  final String? createdAt;
+  final DateTime? createdAt;
 
   @override
   String toString() {
@@ -269,9 +269,9 @@ abstract class _Match implements Match {
       {required final int id,
       @JsonKey(name: 'court') final Court? court,
       @JsonKey(name: 'combined_video_path') final String? videoPath,
-      @JsonKey(name: 'start_date') final String? startDate,
-      @JsonKey(name: 'end_date') final String? endDate,
-      @JsonKey(name: 'created_at') final String? createdAt}) = _$MatchImpl;
+      @JsonKey(name: 'start_date') final DateTime? startDate,
+      @JsonKey(name: 'end_date') final DateTime? endDate,
+      @JsonKey(name: 'created_at') final DateTime? createdAt}) = _$MatchImpl;
 
   factory _Match.fromJson(Map<String, dynamic> json) = _$MatchImpl.fromJson;
 
@@ -285,13 +285,13 @@ abstract class _Match implements Match {
   String? get videoPath;
   @override
   @JsonKey(name: 'start_date')
-  String? get startDate;
+  DateTime? get startDate;
   @override
   @JsonKey(name: 'end_date')
-  String? get endDate;
+  DateTime? get endDate;
   @override
   @JsonKey(name: 'created_at')
-  String? get createdAt;
+  DateTime? get createdAt;
 
   /// Create a copy of Match
   /// with the given fields replaced by the non-null parameter values.

@@ -1,5 +1,5 @@
 {
-  "veagle": "VEAGLE",
+  "veagle": "Veagle",
   "onboardingMsg": "Record your performance and share with friends",
   "login": "Login",
   "signIn": "Sign in",
@@ -43,5 +43,12 @@
   "cancel": "Cancel",
   "delete": "Delete",
   "logoutConfirmationMessage": "Are you sure you want to logout your account?",
-  "copy": "Copy"
+  "copy": "Copy",
+  "bringTheSquad": "Bring the squad!",
+  "addFriendsMsg": "Add friends, share clips, spark the chat.",
+  "myMatches": "My Matches",
+  "sharedWithMe": "Shared With Me",
+  "libraryEmptyMessage1": "You haven't recorded any videos yet.",
+  "libraryEmptyMessage2": "Please get approval from the our operator to view your recordings.",
+  "court": "Court"
 }

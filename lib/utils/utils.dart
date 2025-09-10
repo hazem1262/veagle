@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 /// Opens a given [url] in the external browser.
 /// Example: openLink('https://flutter.dev');
@@ -39,4 +41,8 @@ showSuccessMsg({required String message}) {
     textColor: Colors.white,
     fontSize: 16.0,
   );
+}
+
+bool get isArabic {
+  return appRouter.navigatorKey.currentContext?.locale.languageCode.toLowerCase().contains('ar') == true;
 }

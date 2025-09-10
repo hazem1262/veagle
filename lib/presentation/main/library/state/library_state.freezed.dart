@@ -18,6 +18,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$LibraryState {
   bool get isLoading => throw _privateConstructorUsedError;
   List<Match> get matches => throw _privateConstructorUsedError;
+  String get currentSegment => throw _privateConstructorUsedError;
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -32,7 +33,7 @@ abstract class $LibraryStateCopyWith<$Res> {
           LibraryState value, $Res Function(LibraryState) then) =
       _$LibraryStateCopyWithImpl<$Res, LibraryState>;
   @useResult
-  $Res call({bool isLoading, List<Match> matches});
+  $Res call({bool isLoading, List<Match> matches, String currentSegment});
 }
 
 /// @nodoc
@@ -52,6 +53,7 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
   $Res call({
     Object? isLoading = null,
     Object? matches = null,
+    Object? currentSegment = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
@@ -62,6 +64,10 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
           ? _value.matches
           : matches // ignore: cast_nullable_to_non_nullable
               as List<Match>,
+      currentSegment: null == currentSegment
+          ? _value.currentSegment
+          : currentSegment // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -74,7 +80,7 @@ abstract class _$$LibraryStateImplCopyWith<$Res>
       __$$LibraryStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading, List<Match> matches});
+  $Res call({bool isLoading, List<Match> matches, String currentSegment});
 }
 
 /// @nodoc
@@ -92,6 +98,7 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
   $Res call({
     Object? isLoading = null,
     Object? matches = null,
+    Object? currentSegment = null,
   }) {
     return _then(_$LibraryStateImpl(
       isLoading: null == isLoading
@@ -102,6 +109,10 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
           ? _value._matches
           : matches // ignore: cast_nullable_to_non_nullable
               as List<Match>,
+      currentSegment: null == currentSegment
+          ? _value.currentSegment
+          : currentSegment // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -110,7 +121,9 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
 
 class _$LibraryStateImpl implements _LibraryState {
   const _$LibraryStateImpl(
-      {this.isLoading = false, final List<Match> matches = const []})
+      {this.isLoading = false,
+      final List<Match> matches = const [],
+      this.currentSegment = LocaleKeys.myMatches})
       : _matches = matches;
 
   @override
@@ -126,8 +139,12 @@ class _$LibraryStateImpl implements _LibraryState {
   }
 
   @override
+  @JsonKey()
+  final String currentSegment;
+
+  @override
   String toString() {
-    return 'LibraryState(isLoading: $isLoading, matches: $matches)';
+    return 'LibraryState(isLoading: $isLoading, matches: $matches, currentSegment: $currentSegment)';
   }
 
   @override
@@ -137,12 +154,14 @@ class _$LibraryStateImpl implements _LibraryState {
             other is _$LibraryStateImpl &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
-            const DeepCollectionEquality().equals(other._matches, _matches));
+            const DeepCollectionEquality().equals(other._matches, _matches) &&
+            (identical(other.currentSegment, currentSegment) ||
+                other.currentSegment == currentSegment));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, isLoading, const DeepCollectionEquality().hash(_matches));
+  int get hashCode => Object.hash(runtimeType, isLoading,
+      const DeepCollectionEquality().hash(_matches), currentSegment);
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -155,12 +174,16 @@ class _$LibraryStateImpl implements _LibraryState {
 
 abstract class _LibraryState implements LibraryState {
   const factory _LibraryState(
-      {final bool isLoading, final List<Match> matches}) = _$LibraryStateImpl;
+      {final bool isLoading,
+      final List<Match> matches,
+      final String currentSegment}) = _$LibraryStateImpl;
 
   @override
   bool get isLoading;
   @override
   List<Match> get matches;
+  @override
+  String get currentSegment;
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.

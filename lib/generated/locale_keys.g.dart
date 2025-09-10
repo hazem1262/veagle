@@ -48,5 +48,12 @@ abstract class  LocaleKeys {
   static const delete = 'delete';
   static const logoutConfirmationMessage = 'logoutConfirmationMessage';
   static const copy = 'copy';
+  static const bringTheSquad = 'bringTheSquad';
+  static const addFriendsMsg = 'addFriendsMsg';
+  static const myMatches = 'myMatches';
+  static const sharedWithMe = 'sharedWithMe';
+  static const libraryEmptyMessage1 = 'libraryEmptyMessage1';
+  static const libraryEmptyMessage2 = 'libraryEmptyMessage2';
+  static const court = 'court';
 
 }

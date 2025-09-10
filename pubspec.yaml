@@ -51,6 +51,9 @@ dependencies:
   fluttertoast: ^8.2.8
   webview_flutter: ^4.7.0
   image_picker: ^1.1.2
+  get_thumbnail_video: ^0.7.3
+  video_thumbnail: ^0.5.3
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:
