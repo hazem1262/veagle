@@ -17,6 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$LibraryState {
   bool get isLoading => throw _privateConstructorUsedError;
+  List<Match> get matches => throw _privateConstructorUsedError;
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -31,7 +32,7 @@ abstract class $LibraryStateCopyWith<$Res> {
           LibraryState value, $Res Function(LibraryState) then) =
       _$LibraryStateCopyWithImpl<$Res, LibraryState>;
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, List<Match> matches});
 }
 
 /// @nodoc
@@ -50,12 +51,17 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? matches = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      matches: null == matches
+          ? _value.matches
+          : matches // ignore: cast_nullable_to_non_nullable
+              as List<Match>,
     ) as $Val);
   }
 }
@@ -68,7 +74,7 @@ abstract class _$$LibraryStateImplCopyWith<$Res>
       __$$LibraryStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, List<Match> matches});
 }
 
 /// @nodoc
@@ -85,12 +91,17 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? matches = null,
   }) {
     return _then(_$LibraryStateImpl(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      matches: null == matches
+          ? _value._matches
+          : matches // ignore: cast_nullable_to_non_nullable
+              as List<Match>,
     ));
   }
 }
@@ -98,15 +109,25 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LibraryStateImpl implements _LibraryState {
-  const _$LibraryStateImpl({this.isLoading = false});
+  const _$LibraryStateImpl(
+      {this.isLoading = false, final List<Match> matches = const []})
+      : _matches = matches;
 
   @override
   @JsonKey()
   final bool isLoading;
+  final List<Match> _matches;
+  @override
+  @JsonKey()
+  List<Match> get matches {
+    if (_matches is EqualUnmodifiableListView) return _matches;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_matches);
+  }
 
   @override
   String toString() {
-    return 'LibraryState(isLoading: $isLoading)';
+    return 'LibraryState(isLoading: $isLoading, matches: $matches)';
   }
 
   @override
@@ -115,11 +136,13 @@ class _$LibraryStateImpl implements _LibraryState {
         (other.runtimeType == runtimeType &&
             other is _$LibraryStateImpl &&
             (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading));
+                other.isLoading == isLoading) &&
+            const DeepCollectionEquality().equals(other._matches, _matches));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isLoading);
+  int get hashCode => Object.hash(
+      runtimeType, isLoading, const DeepCollectionEquality().hash(_matches));
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -131,10 +154,13 @@ class _$LibraryStateImpl implements _LibraryState {
 }
 
 abstract class _LibraryState implements LibraryState {
-  const factory _LibraryState({final bool isLoading}) = _$LibraryStateImpl;
+  const factory _LibraryState(
+      {final bool isLoading, final List<Match> matches}) = _$LibraryStateImpl;
 
   @override
   bool get isLoading;
+  @override
+  List<Match> get matches;
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.

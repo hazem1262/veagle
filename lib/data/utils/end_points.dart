@@ -3,4 +3,5 @@ abstract class EndPoints {
   static const String login = 'player/login';
   static const String signup = 'player/register';
   static const String profile = 'player/me';
+  static const String myMatches = 'player/videos';
 }

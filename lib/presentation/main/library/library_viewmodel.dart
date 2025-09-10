@@ -1,11 +1,34 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:veagle/data/remote/matches/i_matches_repository.dart';
 import 'package:veagle/data/utils/response_handler.dart';
+import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/library/state/library_state.dart';
 
 final AutoDisposeStateNotifierProvider<LibraryViewModel, LibraryState> libraryViewModelProvider = StateNotifierProvider.autoDispose<LibraryViewModel, LibraryState>((ref) {
-  return LibraryViewModel();
+  return LibraryViewModel(
+    matchesRepository: getIt.get(),
+  );
 });
 
 class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler {
-  LibraryViewModel() : super(const LibraryState());
+  LibraryViewModel({
+    required this.matchesRepository,
+  }) : super(const LibraryState());
+
+  final IMatchesRepository matchesRepository;
+  int page = 1;
+  int limit = 10;
+
+  getMyMatches() {
+    state = state.copyWith(isLoading: true);
+    safeResponse(
+      unSafeCall: () => matchesRepository.getMyMatches(limit: limit, page: page),
+      onSuccess: (apiResponse) {
+        state = state.copyWith(isLoading: false, matches: apiResponse.data);
+      },
+      onFailed: (error) {
+        state = state.copyWith(isLoading: false);
+      }
+    );
+  }
 }
