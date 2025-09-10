@@ -6,7 +6,6 @@ import 'package:get_thumbnail_video/index.dart';
 import 'package:get_thumbnail_video/video_thumbnail.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
-import 'package:veagle/presentation/shared/video_content/video_content_screen.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';

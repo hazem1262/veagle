@@ -115,6 +115,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         child: state.isLoading ? const Center(child: CircularProgressIndicator()) :
                         ListView.separated(
                           itemCount: state.matches.length,
+                          padding: EdgeInsets.zero,
                           itemBuilder: (ctx, index) {
                             final match = state.matches[index];
                             return Padding(
