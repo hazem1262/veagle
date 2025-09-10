@@ -6,9 +6,11 @@ import 'package:get_thumbnail_video/index.dart';
 import 'package:get_thumbnail_video/video_thumbnail.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_screen.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 
@@ -108,7 +110,11 @@ class _MatchCardState extends State<MatchCard> {
           Center(
             child: GestureDetector(
               onTap: () {
-
+                if(widget.match.videoPath != null) {
+                  appRouter.navigate(VideoContentRoute(
+                    videoUrl: "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"/*widget.match.videoPath!*/,
+                  ));
+                }
               },
               child: SvgPicture.asset(
                 AppImages.playBtn,

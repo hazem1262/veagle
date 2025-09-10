@@ -105,6 +105,52 @@ class SplashRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [VideoContentScreen]
+class VideoContentRoute extends PageRouteInfo<VideoContentRouteArgs> {
+  VideoContentRoute({
+    Key? key,
+    required String videoUrl,
+    List<PageRouteInfo>? children,
+  }) : super(
+          VideoContentRoute.name,
+          args: VideoContentRouteArgs(
+            key: key,
+            videoUrl: videoUrl,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'VideoContentRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<VideoContentRouteArgs>();
+      return VideoContentScreen(
+        key: args.key,
+        videoUrl: args.videoUrl,
+      );
+    },
+  );
+}
+
+class VideoContentRouteArgs {
+  const VideoContentRouteArgs({
+    this.key,
+    required this.videoUrl,
+  });
+
+  final Key? key;
+
+  final String videoUrl;
+
+  @override
+  String toString() {
+    return 'VideoContentRouteArgs{key: $key, videoUrl: $videoUrl}';
+  }
+}
+
+/// generated route for
 /// [WebPageScreen]
 class WebRouteRoute extends PageRouteInfo<WebRouteRouteArgs> {
   WebRouteRoute({

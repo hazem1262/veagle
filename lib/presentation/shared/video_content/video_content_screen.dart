@@ -1,0 +1,77 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
+import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
+
+@RoutePage()
+class VideoContentScreen extends StatefulWidget {
+  const VideoContentScreen({super.key, required this.videoUrl});
+
+  final String videoUrl;
+
+  @override
+  State<VideoContentScreen> createState() => _VideoContentScreenState();
+}
+
+class _VideoContentScreenState extends State<VideoContentScreen> {
+
+  late final player = Player();
+  late final _controller = VideoController(player);
+  var _hasError = false;
+
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await player.open(
+        Media(widget.videoUrl,),
+      );
+    });
+
+    player.stream.error.listen((e) {
+      setState(() {
+        _hasError = true;
+      });
+      debugPrint('media_kit error: $e');
+    });
+    player.stream.log.listen((e) => debugPrint('media_kit log: $e'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      backgroundColor: AppColors.globe,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: MediaQuery.of(context).padding.top,),
+          IconButton(
+            padding: EdgeInsets.zero,
+            icon: SvgPicture.asset(AppImages.arrowLeft),
+            onPressed: () {
+              appRouter.maybePop();
+            },
+          ),
+          Expanded(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
+                  child: Video(
+                    controller: _controller,
+                    aspectRatio: 16 / 9,
+                    fill: AppColors.globe,
+                  ),
+                ),
+              )
+          )
+        ],
+      ),
+    );
+  }
+}

@@ -54,6 +54,9 @@ dependencies:
   get_thumbnail_video: ^0.7.3
   video_thumbnail: ^0.5.3
   path_provider: ^2.1.5
+  media_kit: ^1.2.0
+  media_kit_video: ^1.2.5
+  media_kit_libs_video: ^1.0.5
 
 dev_dependencies:
   flutter_test:
