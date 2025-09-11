@@ -55,5 +55,13 @@ abstract class  LocaleKeys {
   static const libraryEmptyMessage1 = 'libraryEmptyMessage1';
   static const libraryEmptyMessage2 = 'libraryEmptyMessage2';
   static const court = 'court';
+  static const search = 'search';
+  static const noFriendsYet = 'noFriendsYet';
+  static const onceYouSearched = 'onceYouSearched';
+  static const add = 'add';
+  static const requestSent = 'requestSent';
+  static const alreadyFriend = 'alreadyFriend';
+  static const you = 'you';
+  static const message = 'message';
 
 }

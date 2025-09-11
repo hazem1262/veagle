@@ -30,4 +30,8 @@ abstract class AppImages {
   static const String delete = '$_assetsFolder/$_svgFolder/delete.svg';
   static const String flag = '$_assetsFolder/$_svgFolder/flag.svg';
   static const String share = '$_assetsFolder/$_svgFolder/share.svg';
+  static const String message = '$_assetsFolder/$_svgFolder/message.svg';
+  static const String search1 = '$_assetsFolder/$_svgFolder/search1.svg';
+  static const String search2 = '$_assetsFolder/$_svgFolder/search2.svg';
+  static const String arrowRight = '$_assetsFolder/$_svgFolder/arrow_right.svg';
 }

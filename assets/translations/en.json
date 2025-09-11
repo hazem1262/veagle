@@ -50,5 +50,13 @@
   "sharedWithMe": "Shared With Me",
   "libraryEmptyMessage1": "You haven't recorded any videos yet.",
   "libraryEmptyMessage2": "Please get approval from the our operator to view your recordings.",
-  "court": "Court"
+  "court": "Court",
+  "search": "Search",
+  "noFriendsYet": "No friends yet!",
+  "onceYouSearched": "Once you searched for a friend and send him a friend request, your list would appear here.",
+  "add": "Add",
+  "requestSent": "Request Sent",
+  "alreadyFriend": "Already Friend",
+  "you": "You",
+  "message": "Message"
 }
