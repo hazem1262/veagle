@@ -2,6 +2,8 @@ import 'package:get_it/get_it.dart';
 import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/auth_repository.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
+import 'package:veagle/data/remote/friends/friends_repository.dart';
+import 'package:veagle/data/remote/friends/i_friends_repository.dart';
 import 'package:veagle/data/remote/matches/i_matches_repository.dart';
 import 'package:veagle/data/remote/matches/matches_repository.dart';
 import 'package:veagle/data/utils/network_manager.dart';
@@ -12,6 +14,7 @@ class ServiceLocator {
   static init() {
     getIt.registerLazySingleton<NetworkManager>(() => NetworkManager());
     getIt.registerLazySingleton<IAuthRepository>(() => AuthRepository());
+    getIt.registerLazySingleton<IFriendsRepository>(() => FriendsRepository());
     getIt.registerLazySingleton<IMatchesRepository>(() => MatchesRepository());
     getIt.registerLazySingleton<SharedPrefsManager>(() => SharedPrefsManager()..init());
   }
