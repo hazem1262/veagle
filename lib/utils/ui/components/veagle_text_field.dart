@@ -32,6 +32,7 @@ class VeagleTextField extends StatelessWidget {
     this.filled = true,
     this.fillColor = AppColors.onIsland,
     this.suffixIconConstraints,
+    this.height = 56,
   });
 
   final Function(String)? onChange;
@@ -59,12 +60,13 @@ class VeagleTextField extends StatelessWidget {
   final TextAlign textAlign;
   final TextDirection? textDirection;
   final bool? filled;
-  final Color? fillColor;
+  final Color fillColor;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: maxLines == 1 ? 56 : null,
+      height: maxLines == 1 ? height : null,
       child: TextFormField(
         enabled: enabled,
         expands: false,

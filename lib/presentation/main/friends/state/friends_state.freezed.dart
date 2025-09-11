@@ -17,6 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$FriendsState {
   bool get isLoading => throw _privateConstructorUsedError;
+  List<Friend> get friends => throw _privateConstructorUsedError;
 
   /// Create a copy of FriendsState
   /// with the given fields replaced by the non-null parameter values.
@@ -31,7 +32,7 @@ abstract class $FriendsStateCopyWith<$Res> {
           FriendsState value, $Res Function(FriendsState) then) =
       _$FriendsStateCopyWithImpl<$Res, FriendsState>;
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, List<Friend> friends});
 }
 
 /// @nodoc
@@ -50,12 +51,17 @@ class _$FriendsStateCopyWithImpl<$Res, $Val extends FriendsState>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? friends = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      friends: null == friends
+          ? _value.friends
+          : friends // ignore: cast_nullable_to_non_nullable
+              as List<Friend>,
     ) as $Val);
   }
 }
@@ -68,7 +74,7 @@ abstract class _$$FriendsStateImplCopyWith<$Res>
       __$$FriendsStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, List<Friend> friends});
 }
 
 /// @nodoc
@@ -85,12 +91,17 @@ class __$$FriendsStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? friends = null,
   }) {
     return _then(_$FriendsStateImpl(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      friends: null == friends
+          ? _value._friends
+          : friends // ignore: cast_nullable_to_non_nullable
+              as List<Friend>,
     ));
   }
 }
@@ -98,15 +109,25 @@ class __$$FriendsStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$FriendsStateImpl implements _FriendsState {
-  const _$FriendsStateImpl({this.isLoading = false});
+  const _$FriendsStateImpl(
+      {this.isLoading = false, final List<Friend> friends = const []})
+      : _friends = friends;
 
   @override
   @JsonKey()
   final bool isLoading;
+  final List<Friend> _friends;
+  @override
+  @JsonKey()
+  List<Friend> get friends {
+    if (_friends is EqualUnmodifiableListView) return _friends;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_friends);
+  }
 
   @override
   String toString() {
-    return 'FriendsState(isLoading: $isLoading)';
+    return 'FriendsState(isLoading: $isLoading, friends: $friends)';
   }
 
   @override
@@ -115,11 +136,13 @@ class _$FriendsStateImpl implements _FriendsState {
         (other.runtimeType == runtimeType &&
             other is _$FriendsStateImpl &&
             (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading));
+                other.isLoading == isLoading) &&
+            const DeepCollectionEquality().equals(other._friends, _friends));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isLoading);
+  int get hashCode => Object.hash(
+      runtimeType, isLoading, const DeepCollectionEquality().hash(_friends));
 
   /// Create a copy of FriendsState
   /// with the given fields replaced by the non-null parameter values.
@@ -131,10 +154,13 @@ class _$FriendsStateImpl implements _FriendsState {
 }
 
 abstract class _FriendsState implements FriendsState {
-  const factory _FriendsState({final bool isLoading}) = _$FriendsStateImpl;
+  const factory _FriendsState(
+      {final bool isLoading, final List<Friend> friends}) = _$FriendsStateImpl;
 
   @override
   bool get isLoading;
+  @override
+  List<Friend> get friends;
 
   /// Create a copy of FriendsState
   /// with the given fields replaced by the non-null parameter values.
