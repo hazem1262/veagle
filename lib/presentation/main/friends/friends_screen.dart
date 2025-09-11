@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/friends/friends_viewmodel.dart';
 import 'package:veagle/presentation/main/friends/state/friends_state.dart';
+import 'package:veagle/presentation/main/friends/widget/friend_card.dart';
 import 'package:veagle/presentation/main/friends/widget/friends_empty_screen.dart';
 import 'package:veagle/presentation/main/friends/widget/friends_search_row.dart';
 import 'package:veagle/utils/const/images.dart';
@@ -68,11 +69,19 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
             child: state.isLoading ? const Center(child: CircularProgressIndicator()) :
             state.friends.isEmpty ? const FriendsEmptyScreen() :
             ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: state.friends.length,
               itemBuilder: (ctx, index) {
-                return Container();
+                return FriendCard(
+                  friend: state.friends[index],
+                );
               },
-              separatorBuilder: (_,__) => SizedBox(height: 12,),
+              separatorBuilder: (_,__) => const Padding(
+                padding: EdgeInsets.only(left: 56.0),
+                child: Divider(
+                  color: AppColors.dividerLight,
+                ),
+              ),
             )
           )
         ],

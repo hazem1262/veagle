@@ -19,7 +19,7 @@ class ProfileAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        _buildImageOrPlaceholder(context),
+        buildImageOrPlaceholder(imageUrl: imageUrl),
         if(isLoading == false) Positioned(
           right: 0,
           bottom: 0, // move to .top if you prefer that variant
@@ -62,28 +62,33 @@ class ProfileAvatar extends StatelessWidget {
       ],
     );
   }
-
-  Widget _buildImageOrPlaceholder(BuildContext context) {
-    if (imageUrl != null && imageUrl!.isNotEmpty) {
-      return Image.network(
-        imageUrl!,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => _placeholder(),
-        loadingBuilder: (context, child, progress) {
-          if (progress == null) return child;
-          return _placeholder(showSpinner: true);
-        },
-      );
-    }
-    return _placeholder();
-  }
 }
 
-Widget _placeholder({bool showSpinner = false}) {
+Widget buildImageOrPlaceholder({
+  required String? imageUrl,
+  double size = avatarSize
+}) {
+  if (imageUrl != null && imageUrl.isNotEmpty) {
+    return Image.network(
+      imageUrl,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => _placeholder(size: size),
+      loadingBuilder: (context, child, progress) {
+        if (progress == null) return child;
+        return _placeholder(size: size, showSpinner: true);
+      },
+    );
+  }
+  return _placeholder(size: size);
+}
+
+Widget _placeholder({double size = avatarSize, bool showSpinner = false}) {
   return Image.asset(
     AppImages.userProfilePlaceholder,
-    width: avatarSize,
-    height: avatarSize,
+    width: size,
+    height: size,
     fit: BoxFit.fill,
   );
 }
