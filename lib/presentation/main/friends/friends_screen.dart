@@ -6,6 +6,7 @@ import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/friends/friends_viewmodel.dart';
 import 'package:veagle/presentation/main/friends/state/friends_state.dart';
 import 'package:veagle/presentation/main/friends/widget/friend_card.dart';
+import 'package:veagle/presentation/main/friends/widget/friend_details_bottom_sheet.dart';
 import 'package:veagle/presentation/main/friends/widget/friends_empty_screen.dart';
 import 'package:veagle/presentation/main/friends/widget/friends_search_row.dart';
 import 'package:veagle/utils/const/images.dart';
@@ -72,8 +73,17 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: state.friends.length,
               itemBuilder: (ctx, index) {
-                return FriendCard(
-                  friend: state.friends[index],
+                final friend = state.friends[index];
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    showFriendDetailsBottomSheet(
+                      friend: friend
+                    );
+                  },
+                  child: FriendCard(
+                    friend: friend,
+                  ),
                 );
               },
               separatorBuilder: (_,__) => const Padding(

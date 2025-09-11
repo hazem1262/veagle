@@ -1,0 +1,104 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:veagle/data/remote/friends/models/friend/friend.dart';
+import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
+
+
+void showFriendDetailsBottomSheet({required Friend friend}) {
+  showModalBottomSheet(
+    context: appRouter.navigatorKey.currentContext!,
+    backgroundColor: AppColors.island,
+    isScrollControlled: true,
+    builder: (context) => FriendDetailsBottomSheetContent(friend: friend),
+  );
+}
+
+class FriendDetailsBottomSheetContent extends StatelessWidget {
+  const FriendDetailsBottomSheetContent({
+    super.key,
+    required this.friend
+  });
+
+  final Friend friend;
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: IconButton(
+                onPressed: () {
+                  appRouter.maybePop();
+                },
+                icon: Container(
+                  width: 32,
+                  height: 32,
+                  decoration: const BoxDecoration(
+                    color: AppColors.charlestonGreen,
+                    shape: BoxShape.circle
+                  ),
+                  child: Icon(Icons.close, color: AppColors.brightGray.withOpacity(.6),)
+                )
+              ),
+            ),
+          ),
+          buildImageOrPlaceholder(
+            imageUrl: friend.photo,
+            size: 112
+          ),
+          const SizedBox(height: 26,),
+          Text(friend.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
+          const SizedBox(height: 8,),
+          Row(
+            children: [
+              Text(friend.uuid??'', style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14)),
+              OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    side: BorderSide(color: Colors.white.withOpacity(.2), width: 1),
+                  ),
+                  onPressed: () {
+
+                  },
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(AppImages.copy,),
+                    ],
+                  )
+              )
+            ],
+          ),
+          const SizedBox(height: 46,),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: VeagleSolidButton(
+              onPressed: () {
+
+              },
+              title: LocaleKeys.message.tr(),
+              width: double.infinity,
+              prefixIcon: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                child: SvgPicture.asset(AppImages.message, colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn), width: 16, height: 16,),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16,),
+          SizedBox(height: MediaQuery.of(context).padding.bottom,),
+        ],
+      ),
+    );
+  }
+}
