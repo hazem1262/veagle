@@ -5,4 +5,5 @@ abstract class EndPoints {
   static const String profile = 'player/me';
   static const String myMatches = 'player/videos';
   static const String friends = 'player/friendships';
+  static const String searchFriends = 'player/friendships/search';
 }

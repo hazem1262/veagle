@@ -8,5 +8,7 @@ class FriendsState with _$FriendsState {
   const factory FriendsState({
     @Default(false) bool isLoading,
     @Default([]) List<Friend> friends,
+    @Default(false) bool isSearchLoading,
+    @Default(null) Friend? searchedFriend,
   }) = _FriendsState;
 }

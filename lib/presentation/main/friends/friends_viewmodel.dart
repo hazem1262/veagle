@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/friends/i_friends_repository.dart';
 import 'package:veagle/data/utils/response_handler.dart';
@@ -15,8 +16,17 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
     required this.friendsRepository
   }) : super(const FriendsState());
   final IFriendsRepository friendsRepository;
+  final TextEditingController searchController = TextEditingController();
 
   int page = 1;
+
+  void init() {
+    searchController.addListener(() {
+      if(searchController.text.isEmpty) {
+        state = state.copyWith(searchedFriend: null);
+      }
+    });
+  }
 
   void getFriendsList() async {
     state = state.copyWith(isLoading: true);
@@ -29,5 +39,24 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
         state = state.copyWith(isLoading: false);
       }
     );
+  }
+
+  void searchFriends() async {
+    state = state.copyWith(isSearchLoading: true, searchedFriend: null);
+    safeResponse(
+      unSafeCall: () => friendsRepository.searchFriends(searchQuery: searchController.text),
+      onSuccess: (response) {
+        state = state.copyWith(isSearchLoading: false, searchedFriend: response.data);
+      },
+      onFailed: (e) {
+        state = state.copyWith(isSearchLoading: false);
+      }
+    );
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
   }
 }

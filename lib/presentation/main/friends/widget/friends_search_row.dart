@@ -7,7 +7,16 @@ import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 
 class FriendsSearchRow extends StatelessWidget {
-  const FriendsSearchRow({super.key});
+  const FriendsSearchRow({
+    super.key,
+    required this.searchController,
+    required this.onSubmit,
+    required this.isLoading,
+  });
+
+  final TextEditingController searchController;
+  final Function onSubmit;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -18,21 +27,33 @@ class FriendsSearchRow extends StatelessWidget {
           fillColor: AppColors.island,
           hint: LocaleKeys.search.tr(),
           height: 48,
+          controller: searchController,
+          onSubmit: (_) {
+            onSubmit();
+          },
         )),
         const SizedBox(width: 12),
-        Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: AppColors.buttonDisabled,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Center(
-            child: SvgPicture.asset(
-              AppImages.search2,
-              colorFilter: const ColorFilter.mode(AppColors.iconsTertiary, BlendMode.srcIn),
-              width: 16,
-              height: 16,
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if(!isLoading) {
+              onSubmit();
+            }
+          },
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: AppColors.buttonDisabled,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Center(
+              child: isLoading ? const CircularProgressIndicator() : SvgPicture.asset(
+                AppImages.search2,
+                colorFilter: const ColorFilter.mode(AppColors.iconsTertiary, BlendMode.srcIn),
+                width: 16,
+                height: 16,
+              ),
             ),
           ),
         ),

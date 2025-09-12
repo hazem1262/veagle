@@ -29,6 +29,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
     super.initState();
     viewModel = ref.read(friendsViewModelProvider.notifier);
     Future(() {
+      viewModel.init();
       viewModel.getFriendsList();
     });
   }
@@ -64,7 +65,12 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
             ),
           ),
           const SizedBox(height: 16,),
-          const FriendsSearchRow(),
+          FriendsSearchRow(
+            searchController: viewModel.searchController,
+            onSubmit: () {
+              viewModel.searchFriends();
+            },
+          ),
           const SizedBox(height: 16,),
           Expanded(
             child: state.isLoading ? const Center(child: CircularProgressIndicator()) :
