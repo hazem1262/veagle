@@ -7,4 +7,5 @@ abstract class EndPoints {
   static const String friends = 'player/friendships';
   static const String searchFriends = 'player/friendships/search';
   static const String rejectFriendRequest = 'player/friendships/reject';
+  static const String shareVideo = 'player/video-shares';
 }

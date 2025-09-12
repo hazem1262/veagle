@@ -22,6 +22,7 @@ mixin _$LibraryState {
   bool get isFriendsLoading => throw _privateConstructorUsedError;
   List<Friend> get myFriends => throw _privateConstructorUsedError;
   List<Friend> get selectedMyFriends => throw _privateConstructorUsedError;
+  bool get isShareWithFriendsLoading => throw _privateConstructorUsedError;
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -42,7 +43,8 @@ abstract class $LibraryStateCopyWith<$Res> {
       String currentSegment,
       bool isFriendsLoading,
       List<Friend> myFriends,
-      List<Friend> selectedMyFriends});
+      List<Friend> selectedMyFriends,
+      bool isShareWithFriendsLoading});
 }
 
 /// @nodoc
@@ -66,6 +68,7 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
     Object? isFriendsLoading = null,
     Object? myFriends = null,
     Object? selectedMyFriends = null,
+    Object? isShareWithFriendsLoading = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
@@ -92,6 +95,10 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
           ? _value.selectedMyFriends
           : selectedMyFriends // ignore: cast_nullable_to_non_nullable
               as List<Friend>,
+      isShareWithFriendsLoading: null == isShareWithFriendsLoading
+          ? _value.isShareWithFriendsLoading
+          : isShareWithFriendsLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -110,7 +117,8 @@ abstract class _$$LibraryStateImplCopyWith<$Res>
       String currentSegment,
       bool isFriendsLoading,
       List<Friend> myFriends,
-      List<Friend> selectedMyFriends});
+      List<Friend> selectedMyFriends,
+      bool isShareWithFriendsLoading});
 }
 
 /// @nodoc
@@ -132,6 +140,7 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
     Object? isFriendsLoading = null,
     Object? myFriends = null,
     Object? selectedMyFriends = null,
+    Object? isShareWithFriendsLoading = null,
   }) {
     return _then(_$LibraryStateImpl(
       isLoading: null == isLoading
@@ -158,6 +167,10 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
           ? _value._selectedMyFriends
           : selectedMyFriends // ignore: cast_nullable_to_non_nullable
               as List<Friend>,
+      isShareWithFriendsLoading: null == isShareWithFriendsLoading
+          ? _value.isShareWithFriendsLoading
+          : isShareWithFriendsLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -171,7 +184,8 @@ class _$LibraryStateImpl implements _LibraryState {
       this.currentSegment = LocaleKeys.myMatches,
       this.isFriendsLoading = false,
       final List<Friend> myFriends = const [],
-      final List<Friend> selectedMyFriends = const []})
+      final List<Friend> selectedMyFriends = const [],
+      this.isShareWithFriendsLoading = false})
       : _matches = matches,
         _myFriends = myFriends,
         _selectedMyFriends = selectedMyFriends;
@@ -214,8 +228,12 @@ class _$LibraryStateImpl implements _LibraryState {
   }
 
   @override
+  @JsonKey()
+  final bool isShareWithFriendsLoading;
+
+  @override
   String toString() {
-    return 'LibraryState(isLoading: $isLoading, matches: $matches, currentSegment: $currentSegment, isFriendsLoading: $isFriendsLoading, myFriends: $myFriends, selectedMyFriends: $selectedMyFriends)';
+    return 'LibraryState(isLoading: $isLoading, matches: $matches, currentSegment: $currentSegment, isFriendsLoading: $isFriendsLoading, myFriends: $myFriends, selectedMyFriends: $selectedMyFriends, isShareWithFriendsLoading: $isShareWithFriendsLoading)';
   }
 
   @override
@@ -233,7 +251,10 @@ class _$LibraryStateImpl implements _LibraryState {
             const DeepCollectionEquality()
                 .equals(other._myFriends, _myFriends) &&
             const DeepCollectionEquality()
-                .equals(other._selectedMyFriends, _selectedMyFriends));
+                .equals(other._selectedMyFriends, _selectedMyFriends) &&
+            (identical(other.isShareWithFriendsLoading,
+                    isShareWithFriendsLoading) ||
+                other.isShareWithFriendsLoading == isShareWithFriendsLoading));
   }
 
   @override
@@ -244,7 +265,8 @@ class _$LibraryStateImpl implements _LibraryState {
       currentSegment,
       isFriendsLoading,
       const DeepCollectionEquality().hash(_myFriends),
-      const DeepCollectionEquality().hash(_selectedMyFriends));
+      const DeepCollectionEquality().hash(_selectedMyFriends),
+      isShareWithFriendsLoading);
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -262,7 +284,8 @@ abstract class _LibraryState implements LibraryState {
       final String currentSegment,
       final bool isFriendsLoading,
       final List<Friend> myFriends,
-      final List<Friend> selectedMyFriends}) = _$LibraryStateImpl;
+      final List<Friend> selectedMyFriends,
+      final bool isShareWithFriendsLoading}) = _$LibraryStateImpl;
 
   @override
   bool get isLoading;
@@ -276,6 +299,8 @@ abstract class _LibraryState implements LibraryState {
   List<Friend> get myFriends;
   @override
   List<Friend> get selectedMyFriends;
+  @override
+  bool get isShareWithFriendsLoading;
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.

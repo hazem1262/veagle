@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/friends/i_friends_repository.dart';
 import 'package:veagle/data/remote/friends/models/friend/friend.dart';
@@ -6,6 +7,7 @@ import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/library/state/library_state.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 final AutoDisposeStateNotifierProvider<LibraryViewModel, LibraryState> libraryViewModelProvider = StateNotifierProvider.autoDispose<LibraryViewModel, LibraryState>((ref) {
   return LibraryViewModel(
@@ -82,7 +84,22 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
     state = state.copyWith(selectedMyFriends: tempList);
   }
 
-  void shareVideoWithFriends() {
-
+  void shareVideoWithFriends({required int matchId, required BuildContext ctx}) {
+    state = state.copyWith(isShareWithFriendsLoading: true);
+    safeResponse(
+      unSafeCall: () => matchesRepository.shareVideo(
+        matchId: matchId,
+        friendsIds: state.selectedMyFriends.map((friend) => friend.uuid!).toList()
+      ),
+      onSuccess: (apiResponse) {
+        state = state.copyWith(isShareWithFriendsLoading: false);
+        if(ctx.mounted) {
+          appRouter.maybePop();
+        }
+      },
+      onFailed: (error) {
+        state = state.copyWith(isShareWithFriendsLoading: false);
+      }
+    );
   }
 }

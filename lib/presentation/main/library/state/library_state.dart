@@ -13,5 +13,6 @@ class LibraryState with _$LibraryState {
     @Default(false) bool isFriendsLoading,
     @Default([]) List<Friend> myFriends,
     @Default([]) List<Friend> selectedMyFriends,
+    @Default(false) bool isShareWithFriendsLoading,
   }) = _LibraryState;
 }

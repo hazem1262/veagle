@@ -84,7 +84,7 @@ class _MatchCardState extends State<MatchCard> {
                 const SizedBox(height: 8,),
                 GestureDetector(
                   onTap: () {
-                    showSelectFriendsBottomSheet();
+                    showSelectFriendsBottomSheet(matchId: widget.match.id);
                     // Share match video
                     // Share.shareFiles([widget.match.videoPath!], text: 'Check out this match!');
                   },

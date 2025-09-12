@@ -1,12 +1,33 @@
 import 'package:veagle/data/remote/matches/i_matches_repository.dart';
+import 'package:veagle/data/remote/matches/service/accept_video_share_service.dart';
 import 'package:veagle/data/remote/matches/service/get_matches_service.dart';
+import 'package:veagle/data/remote/matches/service/reject_video_share_service.dart';
+import 'package:veagle/data/remote/matches/service/share_video_service.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
 
 class MatchesRepository implements IMatchesRepository {
   final GetMatchesService _getMatchesService = GetMatchesService();
+  final ShareVideoService _shareVideoService = ShareVideoService();
+  final AcceptVideoShareService _acceptVideoShareService = AcceptVideoShareService();
+  final RejectVideoShareService _rejectVideoShareService = RejectVideoShareService();
 
   @override
   Future<ApiResponse> getMyMatches({required int page,}) {
     return _getMatchesService.getMyMatches(page: page,);
+  }
+
+  @override
+  Future<ApiResponse> acceptShareVideo({required int matchId}) {
+    return _acceptVideoShareService.acceptShareVideo(matchId: matchId);
+  }
+
+  @override
+  Future<ApiResponse> rejectShareVideo({required int matchId}) {
+    return _rejectVideoShareService.rejectShareVideo(matchId: matchId);
+  }
+
+  @override
+  Future<ApiResponse> shareVideo({required int matchId, required List<String> friendsIds}) {
+    return _shareVideoService.shareVideo(matchId: matchId, friendsIds: friendsIds);
   }
 }

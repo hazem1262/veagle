@@ -14,18 +14,18 @@ import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/shared_widgets/bottom_sheet_decorator.dart';
 
-void showSelectFriendsBottomSheet() {
+void showSelectFriendsBottomSheet({required int matchId}) {
   showModalBottomSheet(
     context: appRouter.navigatorKey.currentContext!,
     backgroundColor: AppColors.island,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (context) => const SelectFriendsBottomSheetContent(),
+    builder: (context) => SelectFriendsBottomSheetContent(matchId: matchId,),
   );
 }
 class SelectFriendsBottomSheetContent extends ConsumerStatefulWidget {
-  const SelectFriendsBottomSheetContent({super.key});
-
+  const SelectFriendsBottomSheetContent({required this.matchId, super.key});
+  final int matchId;
   @override
   ConsumerState<SelectFriendsBottomSheetContent> createState() => _SelectFriendsBottomSheetContentState();
 }
@@ -76,7 +76,10 @@ class _SelectFriendsBottomSheetContentState extends ConsumerState<SelectFriendsB
           padding: const EdgeInsets.all(16.0),
           child: VeagleSolidButton(
             onPressed: state.selectedMyFriends.isNotEmpty ? () {
-              viewModel.shareVideoWithFriends();
+              viewModel.shareVideoWithFriends(
+                matchId: widget.matchId,
+                ctx: context
+              );
             } : null,
             title: LocaleKeys.share.tr(),
             width: double.infinity,
@@ -84,6 +87,7 @@ class _SelectFriendsBottomSheetContentState extends ConsumerState<SelectFriendsB
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
               child: SvgPicture.asset(AppImages.share, colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn), width: 16, height: 16,),
             ),
+            isLoading: state.isShareWithFriendsLoading,
           ),
         ),
         const SizedBox(height: 16,),
