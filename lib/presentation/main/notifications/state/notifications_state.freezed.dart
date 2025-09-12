@@ -17,6 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$NotificationsState {
   bool get isLoading => throw _privateConstructorUsedError;
+  List<Notification> get notifications => throw _privateConstructorUsedError;
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
@@ -31,7 +32,7 @@ abstract class $NotificationsStateCopyWith<$Res> {
           NotificationsState value, $Res Function(NotificationsState) then) =
       _$NotificationsStateCopyWithImpl<$Res, NotificationsState>;
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, List<Notification> notifications});
 }
 
 /// @nodoc
@@ -50,12 +51,17 @@ class _$NotificationsStateCopyWithImpl<$Res, $Val extends NotificationsState>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? notifications = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      notifications: null == notifications
+          ? _value.notifications
+          : notifications // ignore: cast_nullable_to_non_nullable
+              as List<Notification>,
     ) as $Val);
   }
 }
@@ -68,7 +74,7 @@ abstract class _$$NotificationsStateImplCopyWith<$Res>
       __$$NotificationsStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading});
+  $Res call({bool isLoading, List<Notification> notifications});
 }
 
 /// @nodoc
@@ -85,12 +91,17 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? notifications = null,
   }) {
     return _then(_$NotificationsStateImpl(
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
               as bool,
+      notifications: null == notifications
+          ? _value._notifications
+          : notifications // ignore: cast_nullable_to_non_nullable
+              as List<Notification>,
     ));
   }
 }
@@ -98,15 +109,26 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$NotificationsStateImpl implements _NotificationsState {
-  const _$NotificationsStateImpl({this.isLoading = false});
+  const _$NotificationsStateImpl(
+      {this.isLoading = false,
+      final List<Notification> notifications = const []})
+      : _notifications = notifications;
 
   @override
   @JsonKey()
   final bool isLoading;
+  final List<Notification> _notifications;
+  @override
+  @JsonKey()
+  List<Notification> get notifications {
+    if (_notifications is EqualUnmodifiableListView) return _notifications;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_notifications);
+  }
 
   @override
   String toString() {
-    return 'NotificationsState(isLoading: $isLoading)';
+    return 'NotificationsState(isLoading: $isLoading, notifications: $notifications)';
   }
 
   @override
@@ -115,11 +137,14 @@ class _$NotificationsStateImpl implements _NotificationsState {
         (other.runtimeType == runtimeType &&
             other is _$NotificationsStateImpl &&
             (identical(other.isLoading, isLoading) ||
-                other.isLoading == isLoading));
+                other.isLoading == isLoading) &&
+            const DeepCollectionEquality()
+                .equals(other._notifications, _notifications));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isLoading);
+  int get hashCode => Object.hash(runtimeType, isLoading,
+      const DeepCollectionEquality().hash(_notifications));
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
@@ -132,11 +157,14 @@ class _$NotificationsStateImpl implements _NotificationsState {
 }
 
 abstract class _NotificationsState implements NotificationsState {
-  const factory _NotificationsState({final bool isLoading}) =
-      _$NotificationsStateImpl;
+  const factory _NotificationsState(
+      {final bool isLoading,
+      final List<Notification> notifications}) = _$NotificationsStateImpl;
 
   @override
   bool get isLoading;
+  @override
+  List<Notification> get notifications;
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
