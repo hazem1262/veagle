@@ -6,7 +6,7 @@ class MatchesRepository implements IMatchesRepository {
   final GetMatchesService _getMatchesService = GetMatchesService();
 
   @override
-  Future<ApiResponse> getMyMatches({required int page, required int limit}) {
-    return _getMatchesService.getMyMatches(page: page, limit: limit);
+  Future<ApiResponse> getMyMatches({required int page,}) {
+    return _getMatchesService.getMyMatches(page: page,);
   }
 }

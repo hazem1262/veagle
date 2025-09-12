@@ -58,5 +58,7 @@
   "requestSent": "Request Sent",
   "alreadyFriend": "Already Friend",
   "you": "You",
-  "message": "Message"
+  "message": "Message",
+  "selectPlayers": "Select players",
+  "share": "Share"
 }

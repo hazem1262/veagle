@@ -63,5 +63,7 @@ abstract class  LocaleKeys {
   static const alreadyFriend = 'alreadyFriend';
   static const you = 'you';
   static const message = 'message';
+  static const selectPlayers = 'selectPlayers';
+  static const share = 'share';
 
 }

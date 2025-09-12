@@ -16,6 +16,7 @@ class VeagleSolidButton extends StatelessWidget {
     this.forgroundColor,
     this.style,
     this.prefixIcon,
+    this.suffixIcon,
     this.padding,
     this.isLoading = false
   });
@@ -30,6 +31,7 @@ class VeagleSolidButton extends StatelessWidget {
   final Color? forgroundColor;
   final TextStyle? style;
   final Widget? prefixIcon;
+  final Widget? suffixIcon;
   final EdgeInsetsGeometry? padding;
   final bool isLoading;
 
@@ -67,6 +69,7 @@ class VeagleSolidButton extends StatelessWidget {
               title,
               style: style ?? dmSansMedium(color: onPressed == null ? Colors.white.withOpacity(.5) : AppColors.textButtonDark, fontSize: 17),
             ),
+            if (suffixIcon != null) suffixIcon!,
           ],
         ),
       ),

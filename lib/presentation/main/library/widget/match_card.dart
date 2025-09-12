@@ -6,6 +6,7 @@ import 'package:get_thumbnail_video/index.dart';
 import 'package:get_thumbnail_video/video_thumbnail.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/library/widget/select_player_bottom_sheet.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';
@@ -83,6 +84,7 @@ class _MatchCardState extends State<MatchCard> {
                 const SizedBox(height: 8,),
                 GestureDetector(
                   onTap: () {
+                    showSelectFriendsBottomSheet();
                     // Share match video
                     // Share.shareFiles([widget.match.videoPath!], text: 'Check out this match!');
                   },

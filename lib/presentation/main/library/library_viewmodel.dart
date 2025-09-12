@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:veagle/data/remote/friends/i_friends_repository.dart';
+import 'package:veagle/data/remote/friends/models/friend/friend.dart';
 import 'package:veagle/data/remote/matches/i_matches_repository.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
@@ -8,25 +10,29 @@ import 'package:veagle/presentation/main/library/state/library_state.dart';
 final AutoDisposeStateNotifierProvider<LibraryViewModel, LibraryState> libraryViewModelProvider = StateNotifierProvider.autoDispose<LibraryViewModel, LibraryState>((ref) {
   return LibraryViewModel(
     matchesRepository: getIt.get(),
+    friendsRepository: getIt.get(),
   );
 });
 
 class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler {
   LibraryViewModel({
     required this.matchesRepository,
+    required this.friendsRepository,
   }) : super(const LibraryState());
 
   final IMatchesRepository matchesRepository;
-  int page = 1;
-  int limit = 10;
+  final IFriendsRepository friendsRepository;
+
+  int matchesApiPage = 1;
+  int myFriendsApiPage = 1;
 
   void getMyMatches({isReset = false}) {
     if(isReset) {
-      page = 1;
+      matchesApiPage = 1;
     }
     state = state.copyWith(isLoading: true);
     safeResponse(
-      unSafeCall: () => matchesRepository.getMyMatches(limit: limit, page: page),
+      unSafeCall: () => matchesRepository.getMyMatches(page: matchesApiPage),
       onSuccess: (apiResponse) {
         state = state.copyWith(isLoading: false, matches: apiResponse.data);
       },
@@ -48,5 +54,35 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
     } else {
       getSharedWithMe();
     }
+  }
+
+  void getMyFriends({isReset = false}) {
+    if(isReset) {
+      myFriendsApiPage = 1;
+    }
+    state = state.copyWith(isFriendsLoading: true);
+    safeResponse(
+        unSafeCall: () => friendsRepository.getFriendsList(page: myFriendsApiPage),
+        onSuccess: (response) {
+          state = state.copyWith(isFriendsLoading: false, myFriends: response.data);
+        },
+        onFailed: (e) {
+          state = state.copyWith(isFriendsLoading: false);
+        }
+    );
+  }
+
+  void selectUnSelectFriend({required Friend friend}) {
+    List<Friend> tempList = [...state.selectedMyFriends];
+    if(tempList.contains(friend)) {
+      tempList.remove(friend);
+    } else {
+      tempList.add(friend);
+    }
+    state = state.copyWith(selectedMyFriends: tempList);
+  }
+
+  void shareVideoWithFriends() {
+
   }
 }

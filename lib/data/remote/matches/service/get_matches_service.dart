@@ -5,14 +5,13 @@ import 'package:veagle/data/utils/network_request/network_request.dart';
 import 'package:veagle/data/remote/matches/models/match/match.dart';
 
 class GetMatchesService extends BaseService {
-  Future<ApiResponse> getMyMatches({required int page, required int limit}) async {
+  Future<ApiResponse> getMyMatches({required int page,}) async {
     NetworkRequest request = NetworkRequest(
       url: EndPoints.myMatches,
       method: RequestMethod.get,
       headers: await authenticatedHeaders,
       queryParams: {
         'page': page.toString(),
-        'limit': limit.toString(),
       },
     );
 
