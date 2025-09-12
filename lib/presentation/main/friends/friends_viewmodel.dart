@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/friends/i_friends_repository.dart';
+import 'package:veagle/data/remote/friends/models/friend/friend.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/friends/state/friends_state.dart';
@@ -58,5 +59,19 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
   void dispose() {
     searchController.dispose();
     super.dispose();
+  }
+
+  void sendFriendRequest(Friend friend) {
+    state = state.copyWith(isSentRequestLoading: true);
+    safeResponse(
+      unSafeCall: () => friendsRepository.sendFriendRequest(userId: friend.uuid!),
+      onSuccess: (response) {
+        state = state.copyWith(isSentRequestLoading: false);
+        state = state.copyWith(searchedFriend: response.data);
+      },
+      onFailed: (e) {
+        state = state.copyWith(isSentRequestLoading: false);
+      }
+    );
   }
 }

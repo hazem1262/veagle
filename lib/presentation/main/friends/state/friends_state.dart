@@ -10,5 +10,6 @@ class FriendsState with _$FriendsState {
     @Default([]) List<Friend> friends,
     @Default(false) bool isSearchLoading,
     @Default(null) Friend? searchedFriend,
+    @Default(false) bool isSentRequestLoading,
   }) = _FriendsState;
 }

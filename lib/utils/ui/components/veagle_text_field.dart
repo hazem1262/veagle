@@ -47,7 +47,7 @@ class VeagleTextField extends StatelessWidget {
   final BoxConstraints? suffixIconConstraints;
   final Widget? prefixIcon;
   final String? initialValue;
-  final int maxLines;
+  final int? maxLines;
   final bool readOnly;
   final List<TextInputFormatter>? inputFormatters;
   final bool autofocus;
@@ -76,6 +76,7 @@ class VeagleTextField extends StatelessWidget {
         controller: controller,
         decoration: InputDecoration(
           filled: filled,
+          isDense: true,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
           focusedBorder: OutlineInputBorder(borderSide: const BorderSide(color: Colors.white, width: 2), borderRadius: BorderRadius.circular(8)),
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),

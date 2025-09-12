@@ -31,6 +31,7 @@ class FriendsSearchRow extends StatelessWidget {
           onSubmit: (_) {
             onSubmit();
           },
+          maxLines: 1,
         )),
         const SizedBox(width: 12),
         GestureDetector(

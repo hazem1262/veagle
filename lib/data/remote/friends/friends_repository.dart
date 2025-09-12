@@ -1,11 +1,15 @@
 import 'package:veagle/data/remote/friends/i_friends_repository.dart';
 import 'package:veagle/data/remote/friends/services/friends_list_service.dart';
+import 'package:veagle/data/remote/friends/services/reject_friend_request_service.dart';
 import 'package:veagle/data/remote/friends/services/search_friends_service.dart';
+import 'package:veagle/data/remote/friends/services/send_accept_friend_request_service.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
 
 class FriendsRepository implements IFriendsRepository {
   final FriendsListService _friendsListService = FriendsListService();
   final SearchFriendsService _searchFriendsService = SearchFriendsService();
+  final RejectFriendRequestService _rejectFriendRequestService = RejectFriendRequestService();
+  final SendAcceptFriendRequestService _sendAcceptFriendRequestService = SendAcceptFriendRequestService();
 
   @override
   Future<ApiResponse> acceptFriendRequest({required String requestId}) {
@@ -26,8 +30,7 @@ class FriendsRepository implements IFriendsRepository {
 
   @override
   Future<ApiResponse> sendFriendRequest({required String userId}) {
-    // TODO: implement sendFriendRequest
-    throw UnimplementedError();
+    return _sendAcceptFriendRequestService.sendAcceptRequest(uuid: userId);
   }
 
   @override

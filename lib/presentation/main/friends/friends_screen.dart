@@ -9,6 +9,7 @@ import 'package:veagle/presentation/main/friends/widget/friend_card.dart';
 import 'package:veagle/presentation/main/friends/widget/friend_details_bottom_sheet.dart';
 import 'package:veagle/presentation/main/friends/widget/friends_empty_screen.dart';
 import 'package:veagle/presentation/main/friends/widget/friends_search_row.dart';
+import 'package:veagle/presentation/main/friends/widget/search_friend_card.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
@@ -38,45 +39,63 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
   Widget build(BuildContext context) {
     FriendsState state = ref.watch(friendsViewModelProvider);
     return Container(
-      color: AppColors.globe,
+      color: AppColors.island,
       child: Column(
         children: [
-          SizedBox(height: MediaQuery.of(context).padding.top),
-          Padding(
-            padding: const EdgeInsets.only(top: 24.0, bottom: 16, left: 16, right: 16),
-            child: Row(
+          ColoredBox(
+            color: AppColors.globe,
+            child: Column(
               children: [
-                SvgPicture.asset(
-                  AppImages.veagleLogo,
-                  colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
-                  width: 24,
-                  height: 24,
+                SizedBox(height: MediaQuery.of(context).padding.top),
+                Padding(
+                  padding: const EdgeInsets.only(top: 24.0, bottom: 16, left: 16, right: 16),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        AppImages.veagleLogo,
+                        colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+                        width: 24,
+                        height: 24,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(LocaleKeys.friends.tr(), style: dmSansBold(color: Colors.white, fontSize: 24),),
+                      const Spacer(),
+                      SvgPicture.asset(
+                        AppImages.message,
+                        colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+                        width: 24,
+                        height: 24,
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(width: 8),
-                Text(LocaleKeys.friends.tr(), style: dmSansBold(color: Colors.white, fontSize: 24),),
-                const Spacer(),
-                SvgPicture.asset(
-                  AppImages.message,
-                  colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
-                  width: 24,
-                  height: 24,
+                const SizedBox(height: 16,),
+                FriendsSearchRow(
+                  searchController: viewModel.searchController,
+                  isLoading: state.isSearchLoading,
+                  onSubmit: () {
+                    viewModel.searchFriends();
+                  },
+                ),
+                if(state.searchedFriend == null) const SizedBox(height: 16,),
+                if(state.searchedFriend != null) Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: SearchFriendCard(
+                    friend: state.searchedFriend!,
+                    isSentRequestLoading: state.isSentRequestLoading,
+                    sentRequest: (friend) {
+                      viewModel.sendFriendRequest(friend);
+                    },
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16,),
-          FriendsSearchRow(
-            searchController: viewModel.searchController,
-            onSubmit: () {
-              viewModel.searchFriends();
-            },
-          ),
-          const SizedBox(height: 16,),
           Expanded(
             child: state.isLoading ? const Center(child: CircularProgressIndicator()) :
             state.friends.isEmpty ? const FriendsEmptyScreen() :
             ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               itemCount: state.friends.length,
               itemBuilder: (ctx, index) {
                 final friend = state.friends[index];

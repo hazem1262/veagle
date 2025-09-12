@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/auth/models/user/user.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
@@ -33,7 +34,7 @@ class CopyButton extends StatelessWidget {
               side: BorderSide(color: Colors.white.withOpacity(.2), width: 1),
             ),
             onPressed: () {
-
+              Clipboard.setData(ClipboardData(text: player.uuid));
             },
             child: Row(
               children: [
