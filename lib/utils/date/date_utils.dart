@@ -9,7 +9,7 @@ class DateHelper {
   static const String ymdHHMM = 'yyyy-MM-dd HH:mm a';
   static const String HHMM = 'HH:mm a';
   static const String mmmDDHHMMA = 'MMM dd, HH:mm a';
-  static const String yyyymmmDDHHMMA = 'yyyy MMM dd, HH:mm a';
+  static const String yyyymmmDDHHMMA = 'MMM dd yyyy . HH:mm a';
 }
 
 String formatString(String unFormattedString, {String? format}) {

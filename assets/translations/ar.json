@@ -62,5 +62,7 @@
   "selectPlayers": "Select players",
   "share": "Share",
   "notificationsEmptyMsg1": "You didn’t receive notifications yet!",
-  "notificationsEmptyMsg2": "Once you receive notification, it will appear here."
+  "notificationsEmptyMsg2": "Once you receive notification, it will appear here.",
+  "accept": "Accept",
+  "reject": "Reject"
 }

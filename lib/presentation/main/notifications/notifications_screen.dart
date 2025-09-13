@@ -72,7 +72,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                           return NotificationCard(notification);
                         },
                         separatorBuilder: (ctx, index) => const SizedBox(height: 16,),
-                        itemCount: state.notifications.length
+                        itemCount: state.notifications.length,
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     )
           )
         ],

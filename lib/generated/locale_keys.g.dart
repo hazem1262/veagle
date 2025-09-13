@@ -67,5 +67,7 @@ abstract class  LocaleKeys {
   static const share = 'share';
   static const notificationsEmptyMsg1 = 'notificationsEmptyMsg1';
   static const notificationsEmptyMsg2 = 'notificationsEmptyMsg2';
+  static const accept = 'accept';
+  static const reject = 'reject';
 
 }

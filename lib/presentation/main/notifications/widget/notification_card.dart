@@ -1,7 +1,16 @@
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart' hide Notification;
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/notifications/models/notification/notification.dart' ;
+import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/date/date_utils.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_outlined_button.dart';
+import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 
 class NotificationCard extends StatelessWidget {
   const NotificationCard(this.notification, {super.key});
@@ -9,10 +18,100 @@ class NotificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Text(notification.title ?? '', style: dmSansRegular(color: Colors.white, fontSize: 17),),
-      ],
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.onIsland,
+        borderRadius: BorderRadius.circular(16)
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Row(
+          children: [
+            _buildNotificationsImageOrPlaceholder(imageUrl: notification.data?[NotificationKeys.senderPhoto], size: 40),
+            const SizedBox(width: 8,),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start  ,
+                children: [
+                  Text(notification.body ?? '', style: dmSansRegular(color: Colors.white, fontSize: 17),),
+                  const SizedBox(height: 8,),
+                  Text(formatDate(notification.createdAt!, format: DateHelper.yyyymmmDDHHMMA), style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),),
+                  if(notificationAvailableActions.contains(notification.type))
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8.0),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: VeagleSolidButton(
+                              title: LocaleKeys.accept.tr(),
+                              backgroundColor: AppColors.accentPrimary,
+                              onPressed: () {
+
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 8,),
+                          Expanded(
+                            child: VeagleOutlinedButton(
+                              child: Text(LocaleKeys.reject.tr(),),
+                              onPressed: () {
+
+                              },
+                            ),
+                          )
+                        ],
+                      ),
+                    )
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
+
+Widget _buildNotificationsImageOrPlaceholder({
+  required String? imageUrl,
+  double size = avatarSize
+}) {
+  if (imageUrl != null && imageUrl.isNotEmpty) {
+    return Image.network(
+      imageUrl,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => _placeholder(size: size),
+      loadingBuilder: (context, child, progress) {
+        if (progress == null) return child;
+        return _placeholder(size: size, showSpinner: true);
+      },
+    );
+  }
+  return _placeholder(size: size);
+}
+
+Widget _placeholder({double size = avatarSize, bool showSpinner = false}) {
+  return Container(
+    width: size,
+    height: size,
+    decoration: const BoxDecoration(
+        color: AppColors.island,
+        shape: BoxShape.circle
+    ),
+    child: Center(
+      child: SvgPicture.asset(
+        AppImages.notifications,
+        colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+        width: size/2,
+        height: size/2,
+      ),
+    ),
+  );
+}
+
+const notificationAvailableActions = [
+  NotificationAction.friendRequest,
+  NotificationAction.videoShareRequest,
+];

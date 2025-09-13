@@ -18,3 +18,13 @@ class Notification with _$Notification {
   factory Notification.fromJson(Map<String, dynamic> json) =>
       _$NotificationFromJson(json);
 }
+
+
+abstract class NotificationKeys {
+  static const String senderPhoto = 'sender_photo';
+}
+
+abstract class NotificationAction {
+  static const String friendRequest = 'friend_request';
+  static const String videoShareRequest = 'video_shared_request';
+}
