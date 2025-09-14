@@ -2,7 +2,9 @@ import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/login_request/login_request.dart';
 import 'package:veagle/data/remote/auth/models/register_request/register_request.dart';
 import 'package:veagle/data/remote/auth/models/update_profile_request/update_profile_request.dart';
+import 'package:veagle/data/remote/auth/service/delete_account_service.dart';
 import 'package:veagle/data/remote/auth/service/login_service.dart';
+import 'package:veagle/data/remote/auth/service/logout_service.dart';
 import 'package:veagle/data/remote/auth/service/profile_service.dart';
 import 'package:veagle/data/remote/auth/service/signup_service.dart';
 import 'package:veagle/data/remote/auth/service/update_profile_service.dart';
@@ -13,6 +15,8 @@ class AuthRepository implements IAuthRepository {
   final SignupService _signupService = SignupService();
   final ProfileService _profileService = ProfileService();
   final UpdateProfileService _updateProfileService = UpdateProfileService();
+  final LogoutService _logoutService = LogoutService();
+  final DeleteAccountService _deleteAccountService = DeleteAccountService();
 
   @override
   Future<ApiResponse> login({required LoginRequest request}) {
@@ -32,5 +36,15 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<ApiResponse> updateProfile({required UpdateProfileRequest request}) {
     return _updateProfileService.updateProfile(request: request);
+  }
+
+  @override
+  Future<ApiResponse> deleteAccount() {
+    return _deleteAccountService.deleteAccount();
+  }
+
+  @override
+  Future<ApiResponse> logout() {
+    return _logoutService.logout();
   }
 }

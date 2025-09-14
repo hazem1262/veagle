@@ -8,4 +8,6 @@ abstract class IAuthRepository {
   Future<ApiResponse> register({required RegisterRequest request,});
   Future<ApiResponse> getProfile();
   Future<ApiResponse> updateProfile({required UpdateProfileRequest request,});
+  Future<ApiResponse> logout();
+  Future<ApiResponse> deleteAccount();
 }
