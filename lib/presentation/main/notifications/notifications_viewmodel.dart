@@ -163,6 +163,6 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
   }
 
   void markNotificationAsRead(Notification notification) async {
-    // Implement marking notification as read if needed
+    notificationsRepository.markAsRead(notificationId: notification.id.toString());
   }
 }

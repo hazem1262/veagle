@@ -74,9 +74,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                             onAccept: () {
                                 viewModel.acceptNotification(notification);
                             },
+                            isAcceptLoading: state.acceptedRequestsIds.contains(notification.id),
                             onReject: () {
                                 viewModel.rejectNotification(notification);
                             },
+                            isRejectLoading: state.rejectedRequestsIds.contains(notification.id),
                           );
                         },
                         separatorBuilder: (ctx, index) => const SizedBox(height: 16,),

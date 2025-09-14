@@ -17,12 +17,16 @@ class NotificationCard extends StatelessWidget {
     super.key,
     required this.notification,
     required this.onAccept,
-    required this.onReject
+    required this.isAcceptLoading,
+    required this.onReject,
+    required this.isRejectLoading,
   });
 
   final Notification notification;
   final Function onAccept;
+  final bool isAcceptLoading;
   final Function onReject;
+  final bool isRejectLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -51,20 +55,24 @@ class NotificationCard extends StatelessWidget {
                         children: [
                           Expanded(
                             child: VeagleSolidButton(
+                              height: 36,
                               title: LocaleKeys.accept.tr(),
                               backgroundColor: AppColors.accentPrimary,
                               onPressed: () {
                                 onAccept();
                               },
+                              isLoading: isAcceptLoading,
                             ),
                           ),
                           const SizedBox(width: 8,),
                           Expanded(
                             child: VeagleOutlinedButton(
-                              child: Text(LocaleKeys.reject.tr(),),
+                              height: 36,
                               onPressed: () {
                                 onReject();
                               },
+                              isLoading: isRejectLoading,
+                              child: Text(LocaleKeys.reject.tr(),),
                             ),
                           )
                         ],
