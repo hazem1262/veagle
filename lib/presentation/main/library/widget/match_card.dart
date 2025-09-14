@@ -2,9 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/matches/models/match/match.dart';
-import 'package:get_thumbnail_video/index.dart';
-import 'package:get_thumbnail_video/video_thumbnail.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/library/widget/select_player_bottom_sheet.dart';
 import 'package:veagle/utils/const/images.dart';
@@ -27,8 +24,6 @@ class MatchCard extends StatefulWidget {
 }
 
 class _MatchCardState extends State<MatchCard> {
-
-  XFile? thumbnailFile;
 
   @override
   Widget build(BuildContext context) {
@@ -134,21 +129,6 @@ class _MatchCardState extends State<MatchCard> {
   void initState() {
     super.initState();
     // getThumbnail();
-  }
-
-  void getThumbnail() async {
-    if(widget.match.videoPath == null) return;
-    XFile thumbnailFile = await VideoThumbnail.thumbnailFile(
-      video: /*widget.match.videoPath!*/ "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
-      thumbnailPath: (await getTemporaryDirectory()).path,
-      imageFormat: ImageFormat.WEBP,
-      maxWidth: MediaQuery.of(context).size.width.toInt(),
-      maxHeight: cardHeight.toInt(),
-      quality: 75,
-    );
-    setState(() {
-      this.thumbnailFile = thumbnailFile;
-    });
   }
 }
 
