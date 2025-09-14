@@ -63,7 +63,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     height: 24,
                   ),
                   const SizedBox(width: 8),
-                  Text(LocaleKeys.veagle.tr(), style: dmSansMedium(color: AppColors.accentPrimary, fontSize: 24),),
+                  SvgPicture.asset(
+                    AppImages.veagle,
+                    colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+                    height: 12,
+                  ),
                 ],
               ),
             ),
@@ -83,8 +87,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 decoration: const BoxDecoration(
                   color: AppColors.globe,
                   borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    topRight: Radius.circular(16),
+                    topLeft: Radius.circular(24),
+                    topRight: Radius.circular(24),
                   )
                 ),
                 child: Column(
