@@ -5,8 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/library/library_viewmodel.dart';
 import 'package:veagle/presentation/main/library/state/library_state.dart';
-import 'package:veagle/presentation/main/library/widget/match_card.dart';
 import 'package:veagle/presentation/main/library/widget/my_matches_view.dart';
+import 'package:veagle/presentation/main/library/widget/shared_with_me_view.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
@@ -116,9 +116,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         },
                       ),
                     ),
-                    MyMatchesView(
+                    state.currentSegment == LocaleKeys.myMatches ? MyMatchesView(
                       isLoading: state.isLoading,
                       matches: state.matches,
+                    ) : SharedWithMeView(
+                      isLoading: state.isLoading,
+                      matches: state.sharedMatches,
                     )
                   ],
                 ),

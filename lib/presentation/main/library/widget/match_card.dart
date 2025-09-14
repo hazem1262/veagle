@@ -11,7 +11,7 @@ import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 
-class MatchCard extends StatefulWidget {
+class MatchCard extends StatelessWidget {
   const MatchCard({
     super.key,
     required this.match
@@ -20,25 +20,19 @@ class MatchCard extends StatefulWidget {
   final Match match;
 
   @override
-  State<MatchCard> createState() => _MatchCardState();
-}
-
-class _MatchCardState extends State<MatchCard> {
-
-  @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       height: cardHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16)
+          borderRadius: BorderRadius.circular(16)
       ),
       child: Stack(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: Image.network(
-                "https://polinas-potent-potions.myshopify.com/cdn/shop/files/science-beakers-blue-light-new.jpg",
+              "https://polinas-potent-potions.myshopify.com/cdn/shop/files/science-beakers-blue-light-new.jpg",
               width: double.infinity,
               height: cardHeight,
               fit: BoxFit.cover,
@@ -71,15 +65,15 @@ class _MatchCardState extends State<MatchCard> {
                 ),
                 const SizedBox(height: 4,),
                 Text(
-                  localized(englishValue: widget.match.court?.nameEn ?? '', arabicValue: widget.match.court?.nameAr ?? ''),
+                  localized(englishValue: match.court?.nameEn ?? '', arabicValue: match.court?.nameAr ?? ''),
                   style: dmSansMedium(color: Colors.white, fontSize: 17),
                 ),
                 const SizedBox(height: 8,),
-                if(widget.match.startDate != null) Text(formatDate(widget.match.startDate!), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),),
+                if(match.startDate != null) Text(formatDate(match.startDate!), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),),
                 const SizedBox(height: 8,),
                 GestureDetector(
                   onTap: () {
-                    showSelectFriendsBottomSheet(matchId: widget.match.id);
+                    showSelectFriendsBottomSheet(matchId: match.id);
                     // Share match video
                     // Share.shareFiles([widget.match.videoPath!], text: 'Check out this match!');
                   },
@@ -87,8 +81,8 @@ class _MatchCardState extends State<MatchCard> {
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: AppColors.indigoDye.withOpacity(.56),
-                      borderRadius: BorderRadius.circular(12)
+                        color: AppColors.indigoDye.withOpacity(.56),
+                        borderRadius: BorderRadius.circular(12)
                     ),
                     child: Center(
                       child: SvgPicture.asset(
@@ -106,7 +100,7 @@ class _MatchCardState extends State<MatchCard> {
           Center(
             child: GestureDetector(
               onTap: () {
-                if(widget.match.videoPath != null) {
+                if(match.videoPath != null) {
                   appRouter.navigate(VideoContentRoute(
                     videoUrl: "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"/*widget.match.videoPath!*/,
                   ));
@@ -123,12 +117,6 @@ class _MatchCardState extends State<MatchCard> {
         ],
       ),
     );
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    // getThumbnail();
   }
 }
 
