@@ -55,7 +55,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 32,),
 
-            Text(LocaleKeys.name.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+            Text(LocaleKeys.fullName.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
             const SizedBox(height: 8,),
             VeagleTextField(
               controller: viewModel.nameController,
@@ -134,12 +134,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 children: [
                   TextSpan(
                     text : "${LocaleKeys.bySigning.tr()} ",
-                    style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),
+                    style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
                   ),
 
                   TextSpan(
                     text: LocaleKeys.privacyPolicy.tr(),
-                    style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),
+                    style: dmSansRegular(color: Colors.white, fontSize: 12),
                     recognizer: TapGestureRecognizer()..onTap = () {
                       appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
                     }
@@ -147,12 +147,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                   TextSpan(
                     text: ' ${LocaleKeys.and.tr()} ',
-                    style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),
+                    style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
                   ),
 
                   TextSpan(
                     text: LocaleKeys.termsAndConditions.tr(),
-                    style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),
+                    style: dmSansRegular(color: Colors.white, fontSize: 12),
                     recognizer: TapGestureRecognizer()..onTap = () {
                       appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
                     }
@@ -160,7 +160,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                   TextSpan(
                     text: " ${LocaleKeys.ofVeagle.tr()}",
-                    style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),
+                    style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
                   ),
                 ]
               ),

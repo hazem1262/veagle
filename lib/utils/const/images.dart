@@ -34,4 +34,5 @@ abstract class AppImages {
   static const String search1 = '$_assetsFolder/$_svgFolder/search1.svg';
   static const String search2 = '$_assetsFolder/$_svgFolder/search2.svg';
   static const String arrowRight = '$_assetsFolder/$_svgFolder/arrow_right.svg';
+  static const String veagle = '$_assetsFolder/$_svgFolder/veagle.svg';
 }

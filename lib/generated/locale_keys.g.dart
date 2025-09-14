@@ -69,5 +69,6 @@ abstract class  LocaleKeys {
   static const notificationsEmptyMsg2 = 'notificationsEmptyMsg2';
   static const accept = 'accept';
   static const reject = 'reject';
+  static const fullName = 'fullName';
 
 }

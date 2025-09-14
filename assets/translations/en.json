@@ -64,5 +64,6 @@
   "notificationsEmptyMsg1": "You didn’t receive notifications yet!",
   "notificationsEmptyMsg2": "Once you receive notification, it will appear here.",
   "accept": "Accept",
-  "reject": "Reject"
+  "reject": "Reject",
+  "fullName": "Full Name"
 }

@@ -63,10 +63,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   SizedBox(height: MediaQuery.of(context).padding.top),
                   const SizedBox(height: 22),
                   SvgPicture.asset(AppImages.veagleLogo),
-                  Text(
-                    LocaleKeys.veagle.tr().toUpperCase(),
-                    style: financierMedium(color: Colors.white, fontSize: 34),
-                  ),
+                  const SizedBox(height: 16,),
+                  SvgPicture.asset(AppImages.veagle),
                   const Expanded(child: SizedBox()),
                   Text(
                       LocaleKeys.onboardingMsg.tr().toUpperCase(),
