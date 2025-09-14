@@ -13,8 +13,16 @@ import 'package:veagle/utils/ui/components/veagle_outlined_button.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 
 class NotificationCard extends StatelessWidget {
-  const NotificationCard(this.notification, {super.key});
+  const NotificationCard({
+    super.key,
+    required this.notification,
+    required this.onAccept,
+    required this.onReject
+  });
+
   final Notification notification;
+  final Function onAccept;
+  final Function onReject;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +54,7 @@ class NotificationCard extends StatelessWidget {
                               title: LocaleKeys.accept.tr(),
                               backgroundColor: AppColors.accentPrimary,
                               onPressed: () {
-
+                                onAccept();
                               },
                             ),
                           ),
@@ -55,7 +63,7 @@ class NotificationCard extends StatelessWidget {
                             child: VeagleOutlinedButton(
                               child: Text(LocaleKeys.reject.tr(),),
                               onPressed: () {
-
+                                onReject();
                               },
                             ),
                           )

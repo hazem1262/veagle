@@ -18,6 +18,8 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$NotificationsState {
   bool get isLoading => throw _privateConstructorUsedError;
   List<Notification> get notifications => throw _privateConstructorUsedError;
+  List<int> get acceptedRequestsIds => throw _privateConstructorUsedError;
+  List<int> get rejectedRequestsIds => throw _privateConstructorUsedError;
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
@@ -32,7 +34,11 @@ abstract class $NotificationsStateCopyWith<$Res> {
           NotificationsState value, $Res Function(NotificationsState) then) =
       _$NotificationsStateCopyWithImpl<$Res, NotificationsState>;
   @useResult
-  $Res call({bool isLoading, List<Notification> notifications});
+  $Res call(
+      {bool isLoading,
+      List<Notification> notifications,
+      List<int> acceptedRequestsIds,
+      List<int> rejectedRequestsIds});
 }
 
 /// @nodoc
@@ -52,6 +58,8 @@ class _$NotificationsStateCopyWithImpl<$Res, $Val extends NotificationsState>
   $Res call({
     Object? isLoading = null,
     Object? notifications = null,
+    Object? acceptedRequestsIds = null,
+    Object? rejectedRequestsIds = null,
   }) {
     return _then(_value.copyWith(
       isLoading: null == isLoading
@@ -62,6 +70,14 @@ class _$NotificationsStateCopyWithImpl<$Res, $Val extends NotificationsState>
           ? _value.notifications
           : notifications // ignore: cast_nullable_to_non_nullable
               as List<Notification>,
+      acceptedRequestsIds: null == acceptedRequestsIds
+          ? _value.acceptedRequestsIds
+          : acceptedRequestsIds // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+      rejectedRequestsIds: null == rejectedRequestsIds
+          ? _value.rejectedRequestsIds
+          : rejectedRequestsIds // ignore: cast_nullable_to_non_nullable
+              as List<int>,
     ) as $Val);
   }
 }
@@ -74,7 +90,11 @@ abstract class _$$NotificationsStateImplCopyWith<$Res>
       __$$NotificationsStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool isLoading, List<Notification> notifications});
+  $Res call(
+      {bool isLoading,
+      List<Notification> notifications,
+      List<int> acceptedRequestsIds,
+      List<int> rejectedRequestsIds});
 }
 
 /// @nodoc
@@ -92,6 +112,8 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
   $Res call({
     Object? isLoading = null,
     Object? notifications = null,
+    Object? acceptedRequestsIds = null,
+    Object? rejectedRequestsIds = null,
   }) {
     return _then(_$NotificationsStateImpl(
       isLoading: null == isLoading
@@ -102,6 +124,14 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
           ? _value._notifications
           : notifications // ignore: cast_nullable_to_non_nullable
               as List<Notification>,
+      acceptedRequestsIds: null == acceptedRequestsIds
+          ? _value._acceptedRequestsIds
+          : acceptedRequestsIds // ignore: cast_nullable_to_non_nullable
+              as List<int>,
+      rejectedRequestsIds: null == rejectedRequestsIds
+          ? _value._rejectedRequestsIds
+          : rejectedRequestsIds // ignore: cast_nullable_to_non_nullable
+              as List<int>,
     ));
   }
 }
@@ -111,8 +141,12 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
 class _$NotificationsStateImpl implements _NotificationsState {
   const _$NotificationsStateImpl(
       {this.isLoading = false,
-      final List<Notification> notifications = const []})
-      : _notifications = notifications;
+      final List<Notification> notifications = const [],
+      final List<int> acceptedRequestsIds = const [],
+      final List<int> rejectedRequestsIds = const []})
+      : _notifications = notifications,
+        _acceptedRequestsIds = acceptedRequestsIds,
+        _rejectedRequestsIds = rejectedRequestsIds;
 
   @override
   @JsonKey()
@@ -126,9 +160,29 @@ class _$NotificationsStateImpl implements _NotificationsState {
     return EqualUnmodifiableListView(_notifications);
   }
 
+  final List<int> _acceptedRequestsIds;
+  @override
+  @JsonKey()
+  List<int> get acceptedRequestsIds {
+    if (_acceptedRequestsIds is EqualUnmodifiableListView)
+      return _acceptedRequestsIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_acceptedRequestsIds);
+  }
+
+  final List<int> _rejectedRequestsIds;
+  @override
+  @JsonKey()
+  List<int> get rejectedRequestsIds {
+    if (_rejectedRequestsIds is EqualUnmodifiableListView)
+      return _rejectedRequestsIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_rejectedRequestsIds);
+  }
+
   @override
   String toString() {
-    return 'NotificationsState(isLoading: $isLoading, notifications: $notifications)';
+    return 'NotificationsState(isLoading: $isLoading, notifications: $notifications, acceptedRequestsIds: $acceptedRequestsIds, rejectedRequestsIds: $rejectedRequestsIds)';
   }
 
   @override
@@ -139,12 +193,20 @@ class _$NotificationsStateImpl implements _NotificationsState {
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
             const DeepCollectionEquality()
-                .equals(other._notifications, _notifications));
+                .equals(other._notifications, _notifications) &&
+            const DeepCollectionEquality()
+                .equals(other._acceptedRequestsIds, _acceptedRequestsIds) &&
+            const DeepCollectionEquality()
+                .equals(other._rejectedRequestsIds, _rejectedRequestsIds));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isLoading,
-      const DeepCollectionEquality().hash(_notifications));
+  int get hashCode => Object.hash(
+      runtimeType,
+      isLoading,
+      const DeepCollectionEquality().hash(_notifications),
+      const DeepCollectionEquality().hash(_acceptedRequestsIds),
+      const DeepCollectionEquality().hash(_rejectedRequestsIds));
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
@@ -159,12 +221,18 @@ class _$NotificationsStateImpl implements _NotificationsState {
 abstract class _NotificationsState implements NotificationsState {
   const factory _NotificationsState(
       {final bool isLoading,
-      final List<Notification> notifications}) = _$NotificationsStateImpl;
+      final List<Notification> notifications,
+      final List<int> acceptedRequestsIds,
+      final List<int> rejectedRequestsIds}) = _$NotificationsStateImpl;
 
   @override
   bool get isLoading;
   @override
   List<Notification> get notifications;
+  @override
+  List<int> get acceptedRequestsIds;
+  @override
+  List<int> get rejectedRequestsIds;
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.

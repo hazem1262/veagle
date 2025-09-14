@@ -22,6 +22,8 @@ class Notification with _$Notification {
 
 abstract class NotificationKeys {
   static const String senderPhoto = 'sender_photo';
+  static const String senderUuid = 'sender_uuid';
+  static const String videoRequestId = 'video_request_id';
 }
 
 abstract class NotificationAction {

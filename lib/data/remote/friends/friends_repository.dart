@@ -12,15 +12,13 @@ class FriendsRepository implements IFriendsRepository {
   final SendAcceptFriendRequestService _sendAcceptFriendRequestService = SendAcceptFriendRequestService();
 
   @override
-  Future<ApiResponse> acceptFriendRequest({required String requestId}) {
-    // TODO: implement acceptFriendRequest
-    throw UnimplementedError();
+  Future<ApiResponse> acceptFriendRequest({required String userId}) {
+    return _sendAcceptFriendRequestService.sendAcceptRequest(uuid: userId);
   }
 
   @override
-  Future<ApiResponse> declineFriendRequest({required String requestId}) {
-    // TODO: implement declineFriendRequest
-    throw UnimplementedError();
+  Future<ApiResponse> declineFriendRequest({required String userId}) {
+    return _rejectFriendRequestService.rejectFriendRequest(uuid: userId);
   }
 
   @override

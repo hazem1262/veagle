@@ -69,7 +69,15 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     ListView.separated(
                         itemBuilder: (ctx, index) {
                           final notification = state.notifications[index];
-                          return NotificationCard(notification);
+                          return NotificationCard(
+                            notification : notification,
+                            onAccept: () {
+                                viewModel.acceptNotification(notification);
+                            },
+                            onReject: () {
+                                viewModel.rejectNotification(notification);
+                            },
+                          );
                         },
                         separatorBuilder: (ctx, index) => const SizedBox(height: 16,),
                         itemCount: state.notifications.length,
