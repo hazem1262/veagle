@@ -6,6 +6,7 @@ abstract class EndPoints {
   static const String signup = 'player/register';
   static const String profile = 'player/me';
   static const String myMatches = 'player/videos';
+  static const String sharedWithMeMatches = 'player/video-shares';
   static const String friends = 'player/friendships';
   static const String searchFriends = 'player/friendships/search';
   static const String rejectFriendRequest = 'player/friendships/reject';

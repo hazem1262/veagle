@@ -2,6 +2,7 @@ import 'package:veagle/data/utils/api_response/api_response.dart';
 
 abstract class IMatchesRepository {
   Future<ApiResponse> getMyMatches({required int page,});
+  Future<ApiResponse> getSharedWithMeMatches({required int page,});
 
   Future<ApiResponse> shareVideo({
     required int matchId,

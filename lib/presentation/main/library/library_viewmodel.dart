@@ -26,6 +26,7 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
   final IFriendsRepository friendsRepository;
 
   int matchesApiPage = 1;
+  int sharedWithMeMatchesApiPage = 1;
   int myFriendsApiPage = 1;
 
   void getMyMatches({isReset = false}) {
@@ -45,7 +46,19 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
   }
 
   void getSharedWithMe({isReset = false}) {
-
+    if(isReset) {
+      sharedWithMeMatchesApiPage = 1;
+    }
+    state = state.copyWith(isLoading: true);
+    safeResponse(
+        unSafeCall: () => matchesRepository.getMyMatches(page: sharedWithMeMatchesApiPage),
+        onSuccess: (apiResponse) {
+          state = state.copyWith(isLoading: false, matches: apiResponse.data);
+        },
+        onFailed: (error) {
+          state = state.copyWith(isLoading: false);
+        }
+    );
   }
 
   void setCurrentSegment(String segment) {
@@ -54,7 +67,7 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
     if(segment == LocaleKeys.myMatches) {
       getMyMatches(isReset: true);
     } else {
-      getSharedWithMe();
+      getSharedWithMe(isReset: true);
     }
   }
 

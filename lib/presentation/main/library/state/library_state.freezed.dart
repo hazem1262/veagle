@@ -18,6 +18,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$LibraryState {
   bool get isLoading => throw _privateConstructorUsedError;
   List<Match> get matches => throw _privateConstructorUsedError;
+  List<SharedMatch> get sharedMatches => throw _privateConstructorUsedError;
   String get currentSegment => throw _privateConstructorUsedError;
   bool get isFriendsLoading => throw _privateConstructorUsedError;
   List<Friend> get myFriends => throw _privateConstructorUsedError;
@@ -40,6 +41,7 @@ abstract class $LibraryStateCopyWith<$Res> {
   $Res call(
       {bool isLoading,
       List<Match> matches,
+      List<SharedMatch> sharedMatches,
       String currentSegment,
       bool isFriendsLoading,
       List<Friend> myFriends,
@@ -64,6 +66,7 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
   $Res call({
     Object? isLoading = null,
     Object? matches = null,
+    Object? sharedMatches = null,
     Object? currentSegment = null,
     Object? isFriendsLoading = null,
     Object? myFriends = null,
@@ -79,6 +82,10 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
           ? _value.matches
           : matches // ignore: cast_nullable_to_non_nullable
               as List<Match>,
+      sharedMatches: null == sharedMatches
+          ? _value.sharedMatches
+          : sharedMatches // ignore: cast_nullable_to_non_nullable
+              as List<SharedMatch>,
       currentSegment: null == currentSegment
           ? _value.currentSegment
           : currentSegment // ignore: cast_nullable_to_non_nullable
@@ -114,6 +121,7 @@ abstract class _$$LibraryStateImplCopyWith<$Res>
   $Res call(
       {bool isLoading,
       List<Match> matches,
+      List<SharedMatch> sharedMatches,
       String currentSegment,
       bool isFriendsLoading,
       List<Friend> myFriends,
@@ -136,6 +144,7 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
   $Res call({
     Object? isLoading = null,
     Object? matches = null,
+    Object? sharedMatches = null,
     Object? currentSegment = null,
     Object? isFriendsLoading = null,
     Object? myFriends = null,
@@ -151,6 +160,10 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
           ? _value._matches
           : matches // ignore: cast_nullable_to_non_nullable
               as List<Match>,
+      sharedMatches: null == sharedMatches
+          ? _value._sharedMatches
+          : sharedMatches // ignore: cast_nullable_to_non_nullable
+              as List<SharedMatch>,
       currentSegment: null == currentSegment
           ? _value.currentSegment
           : currentSegment // ignore: cast_nullable_to_non_nullable
@@ -181,12 +194,14 @@ class _$LibraryStateImpl implements _LibraryState {
   const _$LibraryStateImpl(
       {this.isLoading = false,
       final List<Match> matches = const [],
+      final List<SharedMatch> sharedMatches = const [],
       this.currentSegment = LocaleKeys.myMatches,
       this.isFriendsLoading = false,
       final List<Friend> myFriends = const [],
       final List<Friend> selectedMyFriends = const [],
       this.isShareWithFriendsLoading = false})
       : _matches = matches,
+        _sharedMatches = sharedMatches,
         _myFriends = myFriends,
         _selectedMyFriends = selectedMyFriends;
 
@@ -200,6 +215,15 @@ class _$LibraryStateImpl implements _LibraryState {
     if (_matches is EqualUnmodifiableListView) return _matches;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_matches);
+  }
+
+  final List<SharedMatch> _sharedMatches;
+  @override
+  @JsonKey()
+  List<SharedMatch> get sharedMatches {
+    if (_sharedMatches is EqualUnmodifiableListView) return _sharedMatches;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_sharedMatches);
   }
 
   @override
@@ -233,7 +257,7 @@ class _$LibraryStateImpl implements _LibraryState {
 
   @override
   String toString() {
-    return 'LibraryState(isLoading: $isLoading, matches: $matches, currentSegment: $currentSegment, isFriendsLoading: $isFriendsLoading, myFriends: $myFriends, selectedMyFriends: $selectedMyFriends, isShareWithFriendsLoading: $isShareWithFriendsLoading)';
+    return 'LibraryState(isLoading: $isLoading, matches: $matches, sharedMatches: $sharedMatches, currentSegment: $currentSegment, isFriendsLoading: $isFriendsLoading, myFriends: $myFriends, selectedMyFriends: $selectedMyFriends, isShareWithFriendsLoading: $isShareWithFriendsLoading)';
   }
 
   @override
@@ -244,6 +268,8 @@ class _$LibraryStateImpl implements _LibraryState {
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
             const DeepCollectionEquality().equals(other._matches, _matches) &&
+            const DeepCollectionEquality()
+                .equals(other._sharedMatches, _sharedMatches) &&
             (identical(other.currentSegment, currentSegment) ||
                 other.currentSegment == currentSegment) &&
             (identical(other.isFriendsLoading, isFriendsLoading) ||
@@ -262,6 +288,7 @@ class _$LibraryStateImpl implements _LibraryState {
       runtimeType,
       isLoading,
       const DeepCollectionEquality().hash(_matches),
+      const DeepCollectionEquality().hash(_sharedMatches),
       currentSegment,
       isFriendsLoading,
       const DeepCollectionEquality().hash(_myFriends),
@@ -281,6 +308,7 @@ abstract class _LibraryState implements LibraryState {
   const factory _LibraryState(
       {final bool isLoading,
       final List<Match> matches,
+      final List<SharedMatch> sharedMatches,
       final String currentSegment,
       final bool isFriendsLoading,
       final List<Friend> myFriends,
@@ -291,6 +319,8 @@ abstract class _LibraryState implements LibraryState {
   bool get isLoading;
   @override
   List<Match> get matches;
+  @override
+  List<SharedMatch> get sharedMatches;
   @override
   String get currentSegment;
   @override
