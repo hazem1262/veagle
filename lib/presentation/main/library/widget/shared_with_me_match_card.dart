@@ -59,7 +59,7 @@ class SharedWithMeMatchCard extends StatelessWidget {
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                             LocaleKeys.minutes.tr(args: [match.videoRequest!.endDate!.difference(match.videoRequest!.startDate!).inMinutes.toString()]),
-                            style: dmSansBold(color: Colors.white, fontSize: 14)
+                            style: dmSansRegular(color: Colors.white, fontSize: 12)
                         ),
                       ),
                     )
@@ -69,7 +69,7 @@ class SharedWithMeMatchCard extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(12.0),
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -83,18 +83,18 @@ class SharedWithMeMatchCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(LocaleKeys.court.tr(), style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 12),),
                         const Spacer(),
-                        buildImageOrPlaceholder(imageUrl: match.sharedBy?.photo, size: 36),
+                        buildImageOrPlaceholder(imageUrl: match.sharedBy?.photo, size: 24),
                         const SizedBox(width: 8,),
-                        Text(match.sharedBy?.name ??'', style: dmSansBold(color: Colors.white, fontSize: 17),),
+                        Text(match.sharedBy?.name ??'', style: dmSansRegular(color: Colors.white, fontSize: 12),),
                       ],
                     ),
-                    // const SizedBox(height: 6,),
+                    // const SizedBox(height: 4,),
                     Text(
                       localized(englishValue: match.videoRequest?.court?.nameEn ?? '', arabicValue: match.videoRequest?.court?.nameAr ?? ''),
-                      style: dmSansBold(color: Colors.white, fontSize: 18),
+                      style: dmSansMedium(color: Colors.white, fontSize: 17),
                     ),
-                    const SizedBox(height: 12,),
-                    if(match.videoRequest?.startDate != null)  Text(formatDate(match.videoRequest!.startDate!, format: DateHelper.yyyymmmDDHHMMA), style: dmSansRegular(color: AppColors.philippineGray, fontSize: 14),),
+                    const SizedBox(height: 8,),
+                    if(match.videoRequest?.startDate != null)  Text(formatDate(match.videoRequest!.startDate!, format: DateHelper.yyyymmmDDHHMMA), style: dmSansRegular(color: AppColors.philippineGray, fontSize: 12),),
                   ],
                 ),
               ),
@@ -106,4 +106,4 @@ class SharedWithMeMatchCard extends StatelessWidget {
   }
 }
 
-const double sharedCardHeight = 120;
+const double sharedCardHeight = 90;
