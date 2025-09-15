@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:veagle/di/service_locator.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:veagle/firebase_options.dart';
 
 class AppInitialization {
   static Future<void> initializeApp() async {
@@ -10,6 +12,9 @@ class AppInitialization {
     MediaKit.ensureInitialized();
     await EasyLocalization.ensureInitialized();
     ServiceLocator.init();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
 
     if (kReleaseMode || kProfileMode) {
       // this should skip printing in release mode

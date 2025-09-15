@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "539571414324",
+    "project_id": "veagle-production",
+    "storage_bucket": "veagle-production.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:539571414324:android:261e4e3dac6c34b2d4f161",
+        "android_client_info": {
+          "package_name": "com.veagle.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAM3wZrbvOZqjXLBl35uQUALfQvRECwpcU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
