@@ -69,7 +69,7 @@ class MatchCard extends StatelessWidget {
                   style: dmSansMedium(color: Colors.white, fontSize: 17),
                 ),
                 const SizedBox(height: 8,),
-                if(match.startDate != null) Text(formatDate(match.startDate!), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),),
+                if(match.startDate != null) Text(formatDate(match.startDate!, format: DateHelper.yyyymmmDDHHMMA), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 12),),
                 const SizedBox(height: 8,),
                 GestureDetector(
                   onTap: () {

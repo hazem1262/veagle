@@ -9,6 +9,7 @@ class SharedBy with _$SharedBy {
     required int id,
     @JsonKey(name: 'name') String? name,
     @JsonKey(name: 'uuid') String? uuid,
+    @JsonKey(name: 'photo') String? photo,
   }) = _SharedBy;
 
   factory SharedBy.fromJson(Map<String, dynamic> json) =>

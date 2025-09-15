@@ -25,6 +25,8 @@ mixin _$SharedBy {
   String? get name => throw _privateConstructorUsedError;
   @JsonKey(name: 'uuid')
   String? get uuid => throw _privateConstructorUsedError;
+  @JsonKey(name: 'photo')
+  String? get photo => throw _privateConstructorUsedError;
 
   /// Serializes this SharedBy to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -44,7 +46,8 @@ abstract class $SharedByCopyWith<$Res> {
   $Res call(
       {int id,
       @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'uuid') String? uuid});
+      @JsonKey(name: 'uuid') String? uuid,
+      @JsonKey(name: 'photo') String? photo});
 }
 
 /// @nodoc
@@ -65,6 +68,7 @@ class _$SharedByCopyWithImpl<$Res, $Val extends SharedBy>
     Object? id = null,
     Object? name = freezed,
     Object? uuid = freezed,
+    Object? photo = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -78,6 +82,10 @@ class _$SharedByCopyWithImpl<$Res, $Val extends SharedBy>
       uuid: freezed == uuid
           ? _value.uuid
           : uuid // ignore: cast_nullable_to_non_nullable
+              as String?,
+      photo: freezed == photo
+          ? _value.photo
+          : photo // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -94,7 +102,8 @@ abstract class _$$SharedByImplCopyWith<$Res>
   $Res call(
       {int id,
       @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'uuid') String? uuid});
+      @JsonKey(name: 'uuid') String? uuid,
+      @JsonKey(name: 'photo') String? photo});
 }
 
 /// @nodoc
@@ -113,6 +122,7 @@ class __$$SharedByImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = freezed,
     Object? uuid = freezed,
+    Object? photo = freezed,
   }) {
     return _then(_$SharedByImpl(
       id: null == id
@@ -127,6 +137,10 @@ class __$$SharedByImplCopyWithImpl<$Res>
           ? _value.uuid
           : uuid // ignore: cast_nullable_to_non_nullable
               as String?,
+      photo: freezed == photo
+          ? _value.photo
+          : photo // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -137,7 +151,8 @@ class _$SharedByImpl implements _SharedBy {
   const _$SharedByImpl(
       {required this.id,
       @JsonKey(name: 'name') this.name,
-      @JsonKey(name: 'uuid') this.uuid});
+      @JsonKey(name: 'uuid') this.uuid,
+      @JsonKey(name: 'photo') this.photo});
 
   factory _$SharedByImpl.fromJson(Map<String, dynamic> json) =>
       _$$SharedByImplFromJson(json);
@@ -150,10 +165,13 @@ class _$SharedByImpl implements _SharedBy {
   @override
   @JsonKey(name: 'uuid')
   final String? uuid;
+  @override
+  @JsonKey(name: 'photo')
+  final String? photo;
 
   @override
   String toString() {
-    return 'SharedBy(id: $id, name: $name, uuid: $uuid)';
+    return 'SharedBy(id: $id, name: $name, uuid: $uuid, photo: $photo)';
   }
 
   @override
@@ -163,12 +181,13 @@ class _$SharedByImpl implements _SharedBy {
             other is _$SharedByImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.uuid, uuid) || other.uuid == uuid));
+            (identical(other.uuid, uuid) || other.uuid == uuid) &&
+            (identical(other.photo, photo) || other.photo == photo));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, uuid);
+  int get hashCode => Object.hash(runtimeType, id, name, uuid, photo);
 
   /// Create a copy of SharedBy
   /// with the given fields replaced by the non-null parameter values.
@@ -190,7 +209,8 @@ abstract class _SharedBy implements SharedBy {
   const factory _SharedBy(
       {required final int id,
       @JsonKey(name: 'name') final String? name,
-      @JsonKey(name: 'uuid') final String? uuid}) = _$SharedByImpl;
+      @JsonKey(name: 'uuid') final String? uuid,
+      @JsonKey(name: 'photo') final String? photo}) = _$SharedByImpl;
 
   factory _SharedBy.fromJson(Map<String, dynamic> json) =
       _$SharedByImpl.fromJson;
@@ -203,6 +223,9 @@ abstract class _SharedBy implements SharedBy {
   @override
   @JsonKey(name: 'uuid')
   String? get uuid;
+  @override
+  @JsonKey(name: 'photo')
+  String? get photo;
 
   /// Create a copy of SharedBy
   /// with the given fields replaced by the non-null parameter values.

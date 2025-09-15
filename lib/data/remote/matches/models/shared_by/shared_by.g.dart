@@ -11,6 +11,7 @@ _$SharedByImpl _$$SharedByImplFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       name: json['name'] as String?,
       uuid: json['uuid'] as String?,
+      photo: json['photo'] as String?,
     );
 
 Map<String, dynamic> _$$SharedByImplToJson(_$SharedByImpl instance) =>
@@ -18,4 +19,5 @@ Map<String, dynamic> _$$SharedByImplToJson(_$SharedByImpl instance) =>
       'id': instance.id,
       'name': instance.name,
       'uuid': instance.uuid,
+      'photo': instance.photo,
     };
