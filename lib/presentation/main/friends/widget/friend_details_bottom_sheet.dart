@@ -17,6 +17,7 @@ void showFriendDetailsBottomSheet({required Friend friend}) {
     context: appRouter.navigatorKey.currentContext!,
     backgroundColor: AppColors.island,
     isScrollControlled: true,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(16), topRight: Radius.circular(16))),
     builder: (context) => FriendDetailsBottomSheetContent(friend: friend),
   );
 }
@@ -31,73 +32,85 @@ class FriendDetailsBottomSheetContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IntrinsicHeight(
-      child: Column(
+      child: Stack(
         children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: IconButton(
-                onPressed: () {
-                  appRouter.maybePop();
-                },
-                icon: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: const BoxDecoration(
-                    color: AppColors.charlestonGreen,
-                    shape: BoxShape.circle
-                  ),
-                  child: Icon(Icons.close, color: AppColors.brightGray.withOpacity(.6),)
-                )
-              ),
+          ClipRRect(
+            borderRadius: const BorderRadius.only(topLeft: Radius.circular(16), topRight: Radius.circular(16)),
+            child: Image.asset(
+              AppImages.friendsBG,
+              width: MediaQuery.of(context).size.width,
+              fit: BoxFit.cover,
             ),
           ),
-          buildImageOrPlaceholder(
-            imageUrl: friend.photo,
-            size: 112
-          ),
-          const SizedBox(height: 26,),
-          Text(friend.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
-          const SizedBox(height: 8,),
-          Row(
+          Column(
             children: [
-              Text(friend.uuid??'', style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14)),
-              OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    side: BorderSide(color: Colors.white.withOpacity(.2), width: 1),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: IconButton(
+                    onPressed: () {
+                      appRouter.maybePop();
+                    },
+                    icon: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: const BoxDecoration(
+                        color: AppColors.charlestonGreen,
+                        shape: BoxShape.circle
+                      ),
+                      child: Icon(Icons.close, color: AppColors.brightGray.withOpacity(.6),)
+                    )
                   ),
-                  onPressed: () {
-                    Clipboard.setData(ClipboardData(text: friend.uuid??""));
-                  },
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(AppImages.copy,),
-                    ],
+                ),
+              ),
+              buildImageOrPlaceholder(
+                imageUrl: friend.photo,
+                size: 112
+              ),
+              const SizedBox(height: 26,),
+              Text(friend.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
+              const SizedBox(height: 8,),
+              Row(
+                children: [
+                  Text(friend.uuid??'', style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14)),
+                  OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        side: BorderSide(color: Colors.white.withOpacity(.2), width: 1),
+                      ),
+                      onPressed: () {
+                        Clipboard.setData(ClipboardData(text: friend.uuid??""));
+                      },
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(AppImages.copy,),
+                        ],
+                      )
                   )
-              )
+                ],
+              ),
+              const SizedBox(height: 46,),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: VeagleSolidButton(
+                  onPressed: () {
+
+                  },
+                  title: LocaleKeys.message.tr(),
+                  width: double.infinity,
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    child: SvgPicture.asset(AppImages.message, colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn), width: 16, height: 16,),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16,),
+              SizedBox(height: MediaQuery.of(context).padding.bottom,),
             ],
           ),
-          const SizedBox(height: 46,),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: VeagleSolidButton(
-              onPressed: () {
-
-              },
-              title: LocaleKeys.message.tr(),
-              width: double.infinity,
-              prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                child: SvgPicture.asset(AppImages.message, colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn), width: 16, height: 16,),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16,),
-          SizedBox(height: MediaQuery.of(context).padding.bottom,),
         ],
       ),
     );

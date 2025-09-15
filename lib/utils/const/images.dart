@@ -9,6 +9,7 @@ abstract class AppImages {
   static const String authOverlay = '$_assetsFolder/$_imagesFolder/auth_overlay.png';
   static const String libraryOverlay = '$_assetsFolder/$_imagesFolder/library_overlay.png';
   static const String videoCardOverlay = '$_assetsFolder/$_imagesFolder/video_card_overlay.png';
+  static const String friendsBG = '$_assetsFolder/$_imagesFolder/friends_bg.png';
   static const String libraryBg = '$_assetsFolder/$_imagesFolder/library_bg.jpg';
   static const String userProfilePlaceholder = '$_assetsFolder/$_imagesFolder/user_profile_placeholder.png';
   static const String veagleLogo = '$_assetsFolder/$_svgFolder/veagle_logo.svg';
