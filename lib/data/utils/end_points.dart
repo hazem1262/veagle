@@ -12,4 +12,5 @@ abstract class EndPoints {
   static const String rejectFriendRequest = 'player/friendships/reject';
   static const String shareVideo = 'player/video-shares';
   static const String notifications = 'player/notifications';
+  static const String updateFCMToken = 'player/fcm-token';
 }

@@ -10,4 +10,5 @@ abstract class IAuthRepository {
   Future<ApiResponse> updateProfile({required UpdateProfileRequest request,});
   Future<ApiResponse> logout();
   Future<ApiResponse> deleteAccount();
+  Future<ApiResponse> updateFCMToken();
 }
