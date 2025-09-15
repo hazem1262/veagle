@@ -70,5 +70,6 @@ abstract class  LocaleKeys {
   static const accept = 'accept';
   static const reject = 'reject';
   static const fullName = 'fullName';
+  static const minutes = 'minutes';
 
 }

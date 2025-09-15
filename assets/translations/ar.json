@@ -65,5 +65,6 @@
   "notificationsEmptyMsg2": "Once you receive notification, it will appear here.",
   "accept": "Accept",
   "reject": "Reject",
-  "fullName": "Full Name"
+  "fullName": "Full Name",
+  "minutes": "{} min"
 }

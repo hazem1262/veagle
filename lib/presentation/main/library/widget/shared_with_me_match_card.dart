@@ -38,13 +38,33 @@ class SharedWithMeMatchCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(16), bottomLeft: Radius.circular(16)),
-              child: Image.network(
-                "https://polinas-potent-potions.myshopify.com/cdn/shop/files/science-beakers-blue-light-new.jpg",
-                width: MediaQuery.of(context).size.width * .3,
-                height: sharedCardHeight,
-                fit: BoxFit.cover,
+            SizedBox(
+              width: MediaQuery.of(context).size.width * .3,
+              height: sharedCardHeight,
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(16), bottomLeft: Radius.circular(16)),
+                    child: Image.network(
+                      "https://polinas-potent-potions.myshopify.com/cdn/shop/files/science-beakers-blue-light-new.jpg",
+                      width: MediaQuery.of(context).size.width * .3,
+                      height: sharedCardHeight,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  if(match.videoRequest?.startDate != null && match.videoRequest?.endDate != null)
+                    Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                            LocaleKeys.minutes.tr(args: [match.videoRequest!.endDate!.difference(match.videoRequest!.startDate!).inMinutes.toString()]),
+                            style: dmSansBold(color: Colors.white, fontSize: 14)
+                        ),
+                      ),
+                    )
+
+                ],
               ),
             ),
             Expanded(
