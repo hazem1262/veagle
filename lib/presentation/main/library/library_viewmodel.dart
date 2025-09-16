@@ -25,22 +25,43 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
   final IMatchesRepository matchesRepository;
   final IFriendsRepository friendsRepository;
 
-  int matchesApiPage = 1;
+  int myMatchesApiPage = 1;
+  final myMatchesScrollController = ScrollController();
+
   int sharedWithMeMatchesApiPage = 1;
+  final sharedWithMeScrollController = ScrollController();
+
   int myFriendsApiPage = 1;
+  final myFriendsScrollController = ScrollController();
+
+
+  void init() {
+    getMyMatches();
+    myMatchesScrollController.addListener(_onMyMatchesScroll);
+    sharedWithMeScrollController.addListener(_onSharedWithMeMatchesScroll);
+    myFriendsScrollController.addListener(_onMyFriendsScroll);
+  }
 
   void getMyMatches({isReset = false}) {
     if(isReset) {
-      matchesApiPage = 1;
+      myMatchesApiPage = 1;
     }
-    state = state.copyWith(isLoading: true);
+    state = state.copyWith(
+      isMyMatchesLoading: myMatchesApiPage == 1,
+      isMyMatchesLoadingMore: myMatchesApiPage != 1
+    );
     safeResponse(
-      unSafeCall: () => matchesRepository.getMyMatches(page: matchesApiPage),
+      unSafeCall: () => matchesRepository.getMyMatches(page: myMatchesApiPage),
       onSuccess: (apiResponse) {
-        state = state.copyWith(isLoading: false, matches: apiResponse.data);
+        state = state.copyWith(
+            isMyMatchesLoading: false,
+            isMyMatchesLoadingMore: false,
+            isMyMatchesHasMore: (apiResponse.meta?.lastPage??0) > (apiResponse.meta?.currentPage??0),
+            matches: myMatchesApiPage == 1 ? apiResponse.data : [...state.matches, ...apiResponse.data]
+        );
       },
       onFailed: (error) {
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isMyMatchesLoading: false, isMyMatchesLoadingMore: false);
       }
     );
   }
@@ -49,14 +70,22 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
     if(isReset) {
       sharedWithMeMatchesApiPage = 1;
     }
-    state = state.copyWith(isLoading: true);
+    state = state.copyWith(
+      isSharedWithMeLoading: sharedWithMeMatchesApiPage == 1,
+      isSharedWithMeLoadingMore: sharedWithMeMatchesApiPage != 1
+    );
     safeResponse(
         unSafeCall: () => matchesRepository.getSharedWithMeMatches(page: sharedWithMeMatchesApiPage),
         onSuccess: (apiResponse) {
-          state = state.copyWith(isLoading: false, sharedMatches: apiResponse.data);
+          state = state.copyWith(
+            isSharedWithMeLoading: false,
+            isSharedWithMeLoadingMore: false,
+            sharedMatches: sharedWithMeMatchesApiPage == 1 ? apiResponse.data : [...state.sharedMatches, ...apiResponse.data],
+            isSharedWithMeHasMore: (apiResponse.meta?.lastPage??0) > (apiResponse.meta?.currentPage??0),
+          );
         },
         onFailed: (error) {
-          state = state.copyWith(isLoading: false);
+          state = state.copyWith(isSharedWithMeLoading: false, isMyFriendsLoadingMore: false);
         }
     );
   }
@@ -75,16 +104,28 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
     if(isReset) {
       myFriendsApiPage = 1;
     }
-    state = state.copyWith(isFriendsLoading: true);
+    state = state.copyWith(
+        isMyFriendsLoading: myFriendsApiPage == 1,
+        isMyFriendsLoadingMore: myFriendsApiPage != 1
+    );
     safeResponse(
         unSafeCall: () => friendsRepository.getFriendsList(page: myFriendsApiPage),
-        onSuccess: (response) {
-          state = state.copyWith(isFriendsLoading: false, myFriends: response.data);
+        onSuccess: (apiResponse) {
+          state = state.copyWith(
+            isMyFriendsLoading: false,
+            isMyFriendsLoadingMore: false,
+            myFriends:myFriendsApiPage == 1 ? apiResponse.data : [...state.myFriends, ...apiResponse.data],
+            isMyFriendsHasMore: (apiResponse.meta?.lastPage??0) > (apiResponse.meta?.currentPage??0)
+          );
         },
         onFailed: (e) {
-          state = state.copyWith(isFriendsLoading: false);
+          state = state.copyWith(isMyFriendsLoading: false, isMyFriendsLoadingMore: false);
         }
     );
+  }
+
+  void clearSelectedFriends() {
+    state = state.copyWith(selectedMyFriends: []);
   }
 
   void selectUnSelectFriend({required Friend friend}) {
@@ -114,5 +155,52 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
         state = state.copyWith(isShareWithFriendsLoading: false);
       }
     );
+  }
+
+  void _onMyMatchesScroll() {
+    if (!myMatchesScrollController.hasClients || state.isMyMatchesLoading || !state.isMyMatchesHasMore) return;
+
+    const threshold = 200.0; // px from the bottom
+    final position = myMatchesScrollController.position;
+    final isNearBottom = position.maxScrollExtent - position.pixels <= threshold;
+
+    if (isNearBottom) {
+      myMatchesApiPage++;
+      getMyMatches();
+    }
+  }
+
+  void _onSharedWithMeMatchesScroll() {
+    if (!sharedWithMeScrollController.hasClients || state.isSharedWithMeLoading || !state.isSharedWithMeHasMore) return;
+
+    const threshold = 200.0; // px from the bottom
+    final position = sharedWithMeScrollController.position;
+    final isNearBottom = position.maxScrollExtent - position.pixels <= threshold;
+
+    if (isNearBottom) {
+      sharedWithMeMatchesApiPage++;
+      getSharedWithMe();
+    }
+  }
+
+  void _onMyFriendsScroll() {
+    if (!myFriendsScrollController.hasClients || state.isMyFriendsLoading || !state.isMyFriendsHasMore) return;
+
+    const threshold = 200.0; // px from the bottom
+    final position = myFriendsScrollController.position;
+    final isNearBottom = position.maxScrollExtent - position.pixels <= threshold;
+
+    if (isNearBottom) {
+      myFriendsApiPage++;
+      getMyFriends();
+    }
+  }
+
+  @override
+  void dispose() {
+    myMatchesScrollController.dispose();
+    sharedWithMeScrollController.dispose();
+    myFriendsScrollController.dispose();
+    super.dispose();
   }
 }

@@ -27,7 +27,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     super.initState();
     viewModel = ref.read(libraryViewModelProvider.notifier);
     Future(() {
-      viewModel.getMyMatches();
+      viewModel.init();
     });
   }
 
@@ -117,11 +117,23 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                       ),
                     ),
                     state.currentSegment == LocaleKeys.myMatches ? MyMatchesView(
-                      isLoading: state.isLoading,
+                      isLoading: state.isMyMatchesLoading,
+                      isLoadingMore: state.isMyMatchesLoadingMore,
+                      hasMore: state.isMyMatchesHasMore,
                       matches: state.matches,
+                      scrollController: viewModel.myMatchesScrollController,
+                      onRefresh: () {
+                        viewModel.getMyMatches(isReset: true);
+                      },
                     ) : SharedWithMeView(
-                      isLoading: state.isLoading,
+                      isLoading: state.isSharedWithMeLoading,
+                      isLoadingMore: state.isSharedWithMeLoadingMore,
+                      hasMore: state.isSharedWithMeHasMore,
                       matches: state.sharedMatches,
+                      scrollController: viewModel.sharedWithMeScrollController,
+                      onRefresh: () {
+                        viewModel.getSharedWithMe(isReset: true);
+                      }
                     )
                   ],
                 ),

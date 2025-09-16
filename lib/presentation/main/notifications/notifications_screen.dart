@@ -27,7 +27,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     super.initState();
     viewModel = ref.read(notificationsViewModelProvider.notifier);
     Future(() {
-      viewModel.getNotificationsList();
+      viewModel.init();
     });
   }
 
@@ -65,26 +65,51 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ),
           Expanded(
             child: state.isLoading ? const Center(child: CircularProgressIndicator()) :
-                state.notifications.isEmpty ? const NotificationsEmptyScreen() :
-                    ListView.separated(
-                        itemBuilder: (ctx, index) {
-                          final notification = state.notifications[index];
-                          return NotificationCard(
-                            notification : notification,
-                            onAccept: () {
-                                viewModel.acceptNotification(notification);
-                            },
-                            isAcceptLoading: state.acceptedRequestsIds.contains(notification.id),
-                            onReject: () {
-                                viewModel.rejectNotification(notification);
-                            },
-                            isRejectLoading: state.rejectedRequestsIds.contains(notification.id),
+                state.notifications.isEmpty ? RefreshIndicator(
+                  onRefresh: () async {
+                    viewModel.getNotificationsList(isReset: true);
+                  },
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: SizedBox(
+                        height: MediaQuery.of(context).size.height * .75,
+                        child: const NotificationsEmptyScreen()
+                    ),
+                  ),
+                ) :
+                RefreshIndicator(
+                  onRefresh: () async {
+                    return viewModel.getNotificationsList(isReset: true);
+                  },
+                  child: ListView.separated(
+                      itemBuilder: (ctx, index) {
+                        if(index == state.notifications.length) {
+                          // Load more indicator
+                          return const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 16.0),
+                            child: Center(child: CircularProgressIndicator()),
                           );
-                        },
-                        separatorBuilder: (ctx, index) => const SizedBox(height: 16,),
-                        itemCount: state.notifications.length,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                    )
+                        }
+                        final notification = state.notifications[index];
+                        return NotificationCard(
+                          notification : notification,
+                          onAccept: () {
+                              viewModel.acceptNotification(notification);
+                          },
+                          isAcceptLoading: state.acceptedRequestsIds.contains(notification.id),
+                          onReject: () {
+                              viewModel.rejectNotification(notification);
+                          },
+                          isRejectLoading: state.rejectedRequestsIds.contains(notification.id),
+                        );
+                      },
+                      separatorBuilder: (ctx, index) => const SizedBox(height: 16,),
+                    controller: viewModel.notificationsScrollController,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                      itemCount: state.notifications.length + (state.isLoadingMore ? 1 : 0),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  ),
+                )
           )
         ],
       ),

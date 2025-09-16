@@ -8,11 +8,22 @@ part 'library_state.freezed.dart';
 @freezed
 class LibraryState with _$LibraryState {
   const factory LibraryState({
-    @Default(false) bool isLoading,
+    @Default(false) bool isMyMatchesLoading,
+    @Default(false) bool isMyMatchesLoadingMore,
+    @Default(false) bool isMyMatchesHasMore,
+
+    @Default(false) bool isSharedWithMeLoading,
+    @Default(false) bool isSharedWithMeLoadingMore,
+    @Default(false) bool isSharedWithMeHasMore,
+
     @Default([]) List<Match> matches,
     @Default([]) List<SharedMatch> sharedMatches,
     @Default(LocaleKeys.myMatches) String currentSegment,
-    @Default(false) bool isFriendsLoading,
+
+    @Default(false) bool isMyFriendsLoading,
+    @Default(false) bool isMyFriendsLoadingMore,
+    @Default(false) bool isMyFriendsHasMore,
+
     @Default([]) List<Friend> myFriends,
     @Default([]) List<Friend> selectedMyFriends,
     @Default(false) bool isShareWithFriendsLoading,

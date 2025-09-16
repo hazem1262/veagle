@@ -24,7 +24,7 @@ mixin _$ApiResponse<T> {
   bool? get success => throw _privateConstructorUsedError;
   @JsonKey(name: 'message')
   String? get message => throw _privateConstructorUsedError;
-  @JsonKey(name: 'Meta')
+  @JsonKey(name: 'meta')
   Meta? get meta => throw _privateConstructorUsedError;
   @JsonKey(name: 'data')
   @Converter()
@@ -49,7 +49,7 @@ abstract class $ApiResponseCopyWith<T, $Res> {
   $Res call(
       {@JsonKey(name: 'success') bool? success,
       @JsonKey(name: 'message') String? message,
-      @JsonKey(name: 'Meta') Meta? meta,
+      @JsonKey(name: 'meta') Meta? meta,
       @JsonKey(name: 'data') @Converter() T? data});
 
   $MetaCopyWith<$Res>? get meta;
@@ -121,7 +121,7 @@ abstract class _$$ApiResponseImplCopyWith<T, $Res>
   $Res call(
       {@JsonKey(name: 'success') bool? success,
       @JsonKey(name: 'message') String? message,
-      @JsonKey(name: 'Meta') Meta? meta,
+      @JsonKey(name: 'meta') Meta? meta,
       @JsonKey(name: 'data') @Converter() T? data});
 
   @override
@@ -173,7 +173,7 @@ class _$ApiResponseImpl<T> implements _ApiResponse<T> {
   const _$ApiResponseImpl(
       {@JsonKey(name: 'success') this.success,
       @JsonKey(name: 'message') this.message,
-      @JsonKey(name: 'Meta') this.meta,
+      @JsonKey(name: 'meta') this.meta,
       @JsonKey(name: 'data') @Converter() this.data});
 
   factory _$ApiResponseImpl.fromJson(Map<String, dynamic> json) =>
@@ -186,7 +186,7 @@ class _$ApiResponseImpl<T> implements _ApiResponse<T> {
   @JsonKey(name: 'message')
   final String? message;
   @override
-  @JsonKey(name: 'Meta')
+  @JsonKey(name: 'meta')
   final Meta? meta;
   @override
   @JsonKey(name: 'data')
@@ -235,7 +235,7 @@ abstract class _ApiResponse<T> implements ApiResponse<T> {
   const factory _ApiResponse(
           {@JsonKey(name: 'success') final bool? success,
           @JsonKey(name: 'message') final String? message,
-          @JsonKey(name: 'Meta') final Meta? meta,
+          @JsonKey(name: 'meta') final Meta? meta,
           @JsonKey(name: 'data') @Converter() final T? data}) =
       _$ApiResponseImpl<T>;
 
@@ -249,7 +249,7 @@ abstract class _ApiResponse<T> implements ApiResponse<T> {
   @JsonKey(name: 'message')
   String? get message;
   @override
-  @JsonKey(name: 'Meta')
+  @JsonKey(name: 'meta')
   Meta? get meta;
   @override
   @JsonKey(name: 'data')

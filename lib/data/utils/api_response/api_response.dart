@@ -9,7 +9,7 @@ class ApiResponse<T> with _$ApiResponse<T> {
   const factory ApiResponse({
     @JsonKey(name: 'success') bool? success,
     @JsonKey(name: 'message') String? message,
-    @JsonKey(name: 'Meta') Meta? meta,
+    @JsonKey(name: 'meta') Meta? meta,
     @JsonKey(name: 'data') @Converter() T? data,
   }) = _ApiResponse;
 

@@ -1,8 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/friends/i_friends_repository.dart';
 import 'package:veagle/data/remote/matches/i_matches_repository.dart';
 import 'package:veagle/data/remote/notifications/i_notifications_repository.dart';
-import 'package:veagle/data/remote/notifications/models/notification/notification.dart';
+import 'package:veagle/data/remote/notifications/models/notification/notification.dart' as not;
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/notifications/state/notifications_state.dart';
@@ -27,25 +28,42 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
   final IMatchesRepository matchesRepository;
 
   int page = 1;
+  final notificationsScrollController = ScrollController();
 
-  void getNotificationsList() async {
-    state = state.copyWith(isLoading: true);
+  void init() {
+    getNotificationsList();
+    notificationsScrollController.addListener(_onNotificationsScroll);
+  }
+
+  Future<void> getNotificationsList({isReset = false}) async {
+    if(isReset) {
+      page = 1;
+    }
+    state = state.copyWith(
+      isLoading: page == 1,
+      isLoadingMore: page != 1
+    );
     safeResponse(
       unSafeCall: () => notificationsRepository.getNotifications(page: page),
-      onSuccess: (response) {
-        state = state.copyWith(isLoading: false, notifications: response.data);
+      onSuccess: (apiResponse) {
+        state = state.copyWith(
+          isLoading: false,
+          isLoadingMore: false,
+          notifications: page == 1 ? apiResponse.data : [...state.notifications, ...apiResponse.data],
+          hasMore: (apiResponse.meta?.lastPage??0) > (apiResponse.meta?.currentPage??0)
+        );
       },
       onFailed: (e) {
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, isLoadingMore: false);
       });
   }
 
-  void acceptNotification(Notification notification) {
+  void acceptNotification(not.Notification notification) {
     switch(notification.type) {
-      case NotificationAction.friendRequest:
+      case not.NotificationAction.friendRequest:
         acceptFriendRequest(notification);
         break;
-      case NotificationAction.videoShareRequest:
+      case not.NotificationAction.videoShareRequest:
         acceptVideoShareRequest(notification);
         break;
       default:
@@ -54,12 +72,12 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
     }
   }
 
-  void rejectNotification(Notification notification) {
+  void rejectNotification(not.Notification notification) {
     switch(notification.type) {
-      case NotificationAction.friendRequest:
+      case not.NotificationAction.friendRequest:
         rejectFriendRequest(notification);
         break;
-      case NotificationAction.videoShareRequest:
+      case not.NotificationAction.videoShareRequest:
         rejectVideoShareRequest(notification);
         break;
       default:
@@ -68,15 +86,15 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
     }
   }
 
-  void acceptFriendRequest(Notification notification) async {
+  void acceptFriendRequest(not.Notification notification) async {
     state = state.copyWith(
       acceptedRequestsIds: [...state.acceptedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => friendsRepository.acceptFriendRequest(userId: notification.data?[NotificationKeys.senderUuid] ?? ''),
+      unSafeCall: () => friendsRepository.acceptFriendRequest(userId: notification.data?[not.NotificationKeys.senderUuid] ?? ''),
       onSuccess: (response) {
         List<int> updatedAcceptedIds = List.from(state.acceptedRequestsIds)..remove(notification.id);
-        List<Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
+        List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
         markNotificationAsRead(notification);
         state = state.copyWith(
           acceptedRequestsIds: updatedAcceptedIds,
@@ -91,15 +109,15 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
       });
   }
 
-  void rejectFriendRequest(Notification notification) async {
+  void rejectFriendRequest(not.Notification notification) async {
     state = state.copyWith(
       rejectedRequestsIds: [...state.rejectedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => friendsRepository.declineFriendRequest(userId: notification.data?[NotificationKeys.senderUuid] ?? ''),
+      unSafeCall: () => friendsRepository.declineFriendRequest(userId: notification.data?[not.NotificationKeys.senderUuid] ?? ''),
       onSuccess: (response) {
         List<int> updatedRejectedIds = List.from(state.rejectedRequestsIds)..remove(notification.id);
-        List<Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
+        List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
         markNotificationAsRead(notification);
         state = state.copyWith(
           rejectedRequestsIds: updatedRejectedIds,
@@ -114,15 +132,15 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
       });
   }
 
-  void acceptVideoShareRequest(Notification notification) async {
+  void acceptVideoShareRequest(not.Notification notification) async {
     state = state.copyWith(
       acceptedRequestsIds: [...state.acceptedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => matchesRepository.acceptShareVideo(matchId: notification.data?[NotificationKeys.videoRequestId] ?? ''),
+      unSafeCall: () => matchesRepository.acceptShareVideo(matchId: notification.data?[not.NotificationKeys.videoRequestId] ?? ''),
       onSuccess: (response) {
         List<int> updatedAcceptedIds = List.from(state.acceptedRequestsIds)..remove(notification.id);
-        List<Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
+        List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
         markNotificationAsRead(notification);
         state = state.copyWith(
             acceptedRequestsIds: updatedAcceptedIds,
@@ -138,15 +156,15 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
     );
   }
 
-  void rejectVideoShareRequest(Notification notification) async {
+  void rejectVideoShareRequest(not.Notification notification) async {
     state = state.copyWith(
       rejectedRequestsIds: [...state.rejectedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => matchesRepository.rejectShareVideo(matchId: notification.data?[NotificationKeys.videoRequestId] ?? ''),
+      unSafeCall: () => matchesRepository.rejectShareVideo(matchId: notification.data?[not.NotificationKeys.videoRequestId] ?? ''),
       onSuccess: (response) {
         List<int> updatedRejectedIds = List.from(state.rejectedRequestsIds)..remove(notification.id);
-        List<Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
+        List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
         markNotificationAsRead(notification);
         state = state.copyWith(
             rejectedRequestsIds: updatedRejectedIds,
@@ -162,7 +180,26 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
     );
   }
 
-  void markNotificationAsRead(Notification notification) async {
+  void markNotificationAsRead(not.Notification notification) async {
     notificationsRepository.markAsRead(notificationId: notification.id.toString());
+  }
+
+  void _onNotificationsScroll() {
+    if (!notificationsScrollController.hasClients || state.isLoading || !state.hasMore) return;
+
+    const threshold = 200.0; // px from the bottom
+    final position = notificationsScrollController.position;
+    final isNearBottom = position.maxScrollExtent - position.pixels <= threshold;
+
+    if (isNearBottom) {
+      page++;
+      getNotificationsList();
+    }
+  }
+
+  @override
+  void dispose() {
+    notificationsScrollController.dispose();
+    super.dispose();
   }
 }

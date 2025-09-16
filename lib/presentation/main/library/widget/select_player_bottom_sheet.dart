@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/friends/models/friend/friend.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/friends/widget/friends_empty_screen.dart';
 import 'package:veagle/presentation/main/library/library_viewmodel.dart';
 import 'package:veagle/presentation/main/library/state/library_state.dart';
 import 'package:veagle/presentation/main/library/widget/share_friend_card.dart';
@@ -38,6 +39,7 @@ class _SelectFriendsBottomSheetContentState extends ConsumerState<SelectFriendsB
     super.initState();
     viewModel = ref.read(libraryViewModelProvider.notifier);
     Future(() {
+      viewModel.clearSelectedFriends();
       viewModel.getMyFriends();
     });
   }
@@ -55,20 +57,46 @@ class _SelectFriendsBottomSheetContentState extends ConsumerState<SelectFriendsB
         const Divider(color: AppColors.dividerLight,),
         const SizedBox(height: 16,),
         Expanded(
-          child: ListView.separated(
-            itemCount: state.myFriends.length,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemBuilder: (ctx, index) {
-              final Friend friend = state.myFriends[index];
-              return ShareFriendCard(
-                friend: friend,
-                isSelected: state.selectedMyFriends.contains(friend),
-                onChanged: (_) {
-                  viewModel.selectUnSelectFriend(friend: friend);
-                },
-              );
+          child: state.isMyFriendsLoading ?  const Center(child: CircularProgressIndicator()) :
+          state.myFriends.isEmpty ? RefreshIndicator(
+              onRefresh: () async {
+                viewModel.getMyFriends(isReset: true);
+              },
+              child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: SizedBox(
+                      height: MediaQuery.of(context).size.height / 2,
+                      child: const Center(child: FriendsEmptyScreen())
+                  )
+              )
+          ) : RefreshIndicator(
+            onRefresh: () async {
+              viewModel.getMyFriends(isReset: true);
             },
-            separatorBuilder: (ctx, index) => const SizedBox(height: 12,),
+            child: ListView.separated(
+              itemCount: state.myFriends.length + (state.isMyFriendsHasMore ? 1 : 0),
+              physics: const AlwaysScrollableScrollPhysics(),
+              controller: viewModel.myFriendsScrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemBuilder: (ctx, index) {
+                if(index == state.myFriends.length) {
+                  // Load more indicator
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.0),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                final Friend friend = state.myFriends[index];
+                return ShareFriendCard(
+                  friend: friend,
+                  isSelected: state.selectedMyFriends.contains(friend),
+                  onChanged: (_) {
+                    viewModel.selectUnSelectFriend(friend: friend);
+                  },
+                );
+              },
+              separatorBuilder: (ctx, index) => const SizedBox(height: 12,),
+            ),
           )
         ),
         const Divider(color: AppColors.dividerLight,),

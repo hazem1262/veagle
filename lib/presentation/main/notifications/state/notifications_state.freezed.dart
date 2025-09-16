@@ -17,6 +17,8 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$NotificationsState {
   bool get isLoading => throw _privateConstructorUsedError;
+  bool get isLoadingMore => throw _privateConstructorUsedError;
+  bool get hasMore => throw _privateConstructorUsedError;
   List<Notification> get notifications => throw _privateConstructorUsedError;
   List<int> get acceptedRequestsIds => throw _privateConstructorUsedError;
   List<int> get rejectedRequestsIds => throw _privateConstructorUsedError;
@@ -36,6 +38,8 @@ abstract class $NotificationsStateCopyWith<$Res> {
   @useResult
   $Res call(
       {bool isLoading,
+      bool isLoadingMore,
+      bool hasMore,
       List<Notification> notifications,
       List<int> acceptedRequestsIds,
       List<int> rejectedRequestsIds});
@@ -57,6 +61,8 @@ class _$NotificationsStateCopyWithImpl<$Res, $Val extends NotificationsState>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? isLoadingMore = null,
+    Object? hasMore = null,
     Object? notifications = null,
     Object? acceptedRequestsIds = null,
     Object? rejectedRequestsIds = null,
@@ -65,6 +71,14 @@ class _$NotificationsStateCopyWithImpl<$Res, $Val extends NotificationsState>
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isLoadingMore: null == isLoadingMore
+          ? _value.isLoadingMore
+          : isLoadingMore // ignore: cast_nullable_to_non_nullable
+              as bool,
+      hasMore: null == hasMore
+          ? _value.hasMore
+          : hasMore // ignore: cast_nullable_to_non_nullable
               as bool,
       notifications: null == notifications
           ? _value.notifications
@@ -92,6 +106,8 @@ abstract class _$$NotificationsStateImplCopyWith<$Res>
   @useResult
   $Res call(
       {bool isLoading,
+      bool isLoadingMore,
+      bool hasMore,
       List<Notification> notifications,
       List<int> acceptedRequestsIds,
       List<int> rejectedRequestsIds});
@@ -111,6 +127,8 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isLoading = null,
+    Object? isLoadingMore = null,
+    Object? hasMore = null,
     Object? notifications = null,
     Object? acceptedRequestsIds = null,
     Object? rejectedRequestsIds = null,
@@ -119,6 +137,14 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
       isLoading: null == isLoading
           ? _value.isLoading
           : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isLoadingMore: null == isLoadingMore
+          ? _value.isLoadingMore
+          : isLoadingMore // ignore: cast_nullable_to_non_nullable
+              as bool,
+      hasMore: null == hasMore
+          ? _value.hasMore
+          : hasMore // ignore: cast_nullable_to_non_nullable
               as bool,
       notifications: null == notifications
           ? _value._notifications
@@ -141,6 +167,8 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
 class _$NotificationsStateImpl implements _NotificationsState {
   const _$NotificationsStateImpl(
       {this.isLoading = false,
+      this.isLoadingMore = false,
+      this.hasMore = false,
       final List<Notification> notifications = const [],
       final List<int> acceptedRequestsIds = const [],
       final List<int> rejectedRequestsIds = const []})
@@ -151,6 +179,12 @@ class _$NotificationsStateImpl implements _NotificationsState {
   @override
   @JsonKey()
   final bool isLoading;
+  @override
+  @JsonKey()
+  final bool isLoadingMore;
+  @override
+  @JsonKey()
+  final bool hasMore;
   final List<Notification> _notifications;
   @override
   @JsonKey()
@@ -182,7 +216,7 @@ class _$NotificationsStateImpl implements _NotificationsState {
 
   @override
   String toString() {
-    return 'NotificationsState(isLoading: $isLoading, notifications: $notifications, acceptedRequestsIds: $acceptedRequestsIds, rejectedRequestsIds: $rejectedRequestsIds)';
+    return 'NotificationsState(isLoading: $isLoading, isLoadingMore: $isLoadingMore, hasMore: $hasMore, notifications: $notifications, acceptedRequestsIds: $acceptedRequestsIds, rejectedRequestsIds: $rejectedRequestsIds)';
   }
 
   @override
@@ -192,6 +226,9 @@ class _$NotificationsStateImpl implements _NotificationsState {
             other is _$NotificationsStateImpl &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
+            (identical(other.isLoadingMore, isLoadingMore) ||
+                other.isLoadingMore == isLoadingMore) &&
+            (identical(other.hasMore, hasMore) || other.hasMore == hasMore) &&
             const DeepCollectionEquality()
                 .equals(other._notifications, _notifications) &&
             const DeepCollectionEquality()
@@ -204,6 +241,8 @@ class _$NotificationsStateImpl implements _NotificationsState {
   int get hashCode => Object.hash(
       runtimeType,
       isLoading,
+      isLoadingMore,
+      hasMore,
       const DeepCollectionEquality().hash(_notifications),
       const DeepCollectionEquality().hash(_acceptedRequestsIds),
       const DeepCollectionEquality().hash(_rejectedRequestsIds));
@@ -221,12 +260,18 @@ class _$NotificationsStateImpl implements _NotificationsState {
 abstract class _NotificationsState implements NotificationsState {
   const factory _NotificationsState(
       {final bool isLoading,
+      final bool isLoadingMore,
+      final bool hasMore,
       final List<Notification> notifications,
       final List<int> acceptedRequestsIds,
       final List<int> rejectedRequestsIds}) = _$NotificationsStateImpl;
 
   @override
   bool get isLoading;
+  @override
+  bool get isLoadingMore;
+  @override
+  bool get hasMore;
   @override
   List<Notification> get notifications;
   @override
