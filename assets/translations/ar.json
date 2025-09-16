@@ -66,5 +66,6 @@
   "accept": "Accept",
   "reject": "Reject",
   "fullName": "Full Name",
-  "minutes": "{} min"
+  "minutes": "{} min",
+  "sharedVideosEmptyMessage": "You don’t have shared videos yet."
 }

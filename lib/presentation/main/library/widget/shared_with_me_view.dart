@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:veagle/data/remote/matches/models/shared_match/shared_match.dart';
+import 'package:veagle/presentation/main/library/widget/shared_with_me_empty_view.dart';
 import 'package:veagle/presentation/main/library/widget/shared_with_me_match_card.dart';
 
 class SharedWithMeView extends StatelessWidget {
@@ -16,7 +17,7 @@ class SharedWithMeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
         child: isLoading ? const Center(child: CircularProgressIndicator()) :
-        ListView.separated(
+        matches.isEmpty ? const Center(child: SharedWithMeEmptyView()) : ListView.separated(
             itemCount: matches.length,
             padding: EdgeInsets.zero,
             itemBuilder: (ctx, index) {

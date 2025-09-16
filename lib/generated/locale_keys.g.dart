@@ -71,5 +71,6 @@ abstract class  LocaleKeys {
   static const reject = 'reject';
   static const fullName = 'fullName';
   static const minutes = 'minutes';
+  static const sharedVideosEmptyMessage = 'sharedVideosEmptyMessage';
 
 }
