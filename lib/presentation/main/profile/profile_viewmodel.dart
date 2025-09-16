@@ -37,9 +37,9 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
     );
   }
 
-  void logout() {
+  void logout() async {
+    await authRepository.logout();
     sharedPrefsManager.clear();
-    authRepository.logout();
     appRouter.replace(const AuthRoute());
   }
 

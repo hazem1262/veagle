@@ -20,8 +20,10 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
   final TextEditingController searchController = TextEditingController();
 
   int page = 1;
+  final friendsScrollController = ScrollController();
 
   void init() {
+    friendsScrollController.addListener(_onFriendsScroll);
     searchController.addListener(() {
       if(searchController.text.isEmpty) {
         state = state.copyWith(searchedFriend: null);
@@ -29,15 +31,26 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
     });
   }
 
-  void getFriendsList() async {
-    state = state.copyWith(isLoading: true);
+  void getFriendsList({bool isReset = false}) async {
+    if(isReset) {
+      page = 1;
+    }
+    state = state.copyWith(
+      isLoading: page == 1,
+      isLoadingMore: page != 1
+    );
     safeResponse(
       unSafeCall: () => friendsRepository.getFriendsList(page: page),
       onSuccess: (response) {
-        state = state.copyWith(isLoading: false, friends: response.data);
+        state = state.copyWith(
+            isLoading: false,
+            isLoadingMore: false,
+            hasMore: (response.meta?.lastPage??0) > (response.meta?.currentPage??0),
+            friends: page == 1 ? response.data : [...state.friends, ...response.data]
+        );
       },
       onFailed: (e) {
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, isLoadingMore: false);
       }
     );
   }
@@ -55,8 +68,22 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
     );
   }
 
+  void _onFriendsScroll() {
+    if (!friendsScrollController.hasClients || state.isLoading || !state.hasMore) return;
+
+    const threshold = 200.0; // px from the bottom
+    final position = friendsScrollController.position;
+    final isNearBottom = position.maxScrollExtent - position.pixels <= threshold;
+
+    if (isNearBottom) {
+      page++;
+      getFriendsList();
+    }
+  }
+
   @override
   void dispose() {
+    friendsScrollController.dispose();
     searchController.dispose();
     super.dispose();
   }

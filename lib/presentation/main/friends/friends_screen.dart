@@ -93,28 +93,53 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
           ),
           Expanded(
             child: state.isLoading ? const Center(child: CircularProgressIndicator()) :
-            state.friends.isEmpty ? const FriendsEmptyScreen() :
-            ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              itemCount: state.friends.length,
-              itemBuilder: (ctx, index) {
-                final friend = state.friends[index];
-                return GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    showFriendDetailsBottomSheet(
-                      friend: friend
-                    );
-                  },
-                  child: FriendCard(
-                    friend: friend,
-                  ),
-                );
+            state.friends.isEmpty ? RefreshIndicator(
+              onRefresh: () async {
+                viewModel.getFriendsList(isReset: true);
               },
-              separatorBuilder: (_,__) => const Padding(
-                padding: EdgeInsets.only(left: 56.0),
-                child: Divider(
-                  color: AppColors.dividerLight,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: SizedBox(
+                  height: MediaQuery.of(context).size.height * .75,
+                  child: const FriendsEmptyScreen()
+                ),
+              ),
+            ) :
+            RefreshIndicator(
+              onRefresh: () async {
+                return viewModel.getFriendsList(isReset: true);
+              },
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                itemCount: state.friends.length + (state.isLoadingMore ? 1 : 0),
+                physics: const AlwaysScrollableScrollPhysics(),
+                controller: viewModel.friendsScrollController,
+                itemBuilder: (ctx, index) {
+                  if(index == state.friends.length) {
+                    // Load more indicator
+                    return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16.0),
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+                  final friend = state.friends[index];
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      showFriendDetailsBottomSheet(
+                        friend: friend
+                      );
+                    },
+                    child: FriendCard(
+                      friend: friend,
+                    ),
+                  );
+                },
+                separatorBuilder: (_,__) => const Padding(
+                  padding: EdgeInsets.only(left: 56.0),
+                  child: Divider(
+                    color: AppColors.dividerLight,
+                  ),
                 ),
               ),
             )
