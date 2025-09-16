@@ -68,6 +68,7 @@ Widget buildImageOrPlaceholder({
   required String? imageUrl,
   double size = avatarSize
 }) {
+  debugPrint("ImageUrl: $imageUrl");
   if (imageUrl != null && imageUrl.isNotEmpty) {
     return ClipOval(
       child: Image.network(
