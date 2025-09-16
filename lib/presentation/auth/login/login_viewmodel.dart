@@ -62,7 +62,7 @@ class LoginViewModel extends StateNotifier<LoginState> with ResponseHandler {
         if (apiResponse.data != null) {
           AuthResponse authResponse = apiResponse.data as AuthResponse;
           sharedPrefsManager.setToken(authResponse.token);
-          appRouter.navigate(const MainRoute());
+          appRouter.replaceAll([const MainRoute()]);
         }
       },
       onFailed: (error) {
