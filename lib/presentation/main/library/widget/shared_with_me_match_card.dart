@@ -25,7 +25,7 @@ class SharedWithMeMatchCard extends StatelessWidget {
       onTap: () {
         if(match.videoRequest?.combinedVideoPath != null) {
           appRouter.navigate(VideoContentRoute(
-            videoUrl: "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"/*widget.match.videoPath!*/,
+            videoUrl: match.videoRequest!.combinedVideoPath!,
           ));
         }
       },
@@ -46,10 +46,18 @@ class SharedWithMeMatchCard extends StatelessWidget {
                   ClipRRect(
                     borderRadius: const BorderRadius.only(topLeft: Radius.circular(16), bottomLeft: Radius.circular(16)),
                     child: Image.network(
-                      "https://polinas-potent-potions.myshopify.com/cdn/shop/files/science-beakers-blue-light-new.jpg",
+                      match.videoRequest?.thumbnailPath??'',
                       width: MediaQuery.of(context).size.width * .3,
                       height: sharedCardHeight,
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.asset(
+                          AppImages.matchPlaceholder,
+                          width: MediaQuery.of(context).size.width * .3,
+                          height: sharedCardHeight,
+                          fit: BoxFit.cover,
+                        );
+                      },
                     ),
                   ),
                   if(match.videoRequest?.startDate != null && match.videoRequest?.endDate != null)

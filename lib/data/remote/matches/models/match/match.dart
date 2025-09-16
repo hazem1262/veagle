@@ -10,6 +10,7 @@ class Match with _$Match {
     required int id,
     @JsonKey(name: 'court') Court? court,
     @JsonKey(name: 'combined_video_path') String? videoPath,
+    @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
     @JsonKey(name: 'start_date') DateTime? startDate,
     @JsonKey(name: 'end_date') DateTime? endDate,
     @JsonKey(name: 'created_at') DateTime? createdAt,

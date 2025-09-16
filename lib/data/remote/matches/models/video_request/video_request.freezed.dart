@@ -25,6 +25,8 @@ mixin _$VideoRequest {
   Court? get court => throw _privateConstructorUsedError;
   @JsonKey(name: 'combined_video_path')
   String? get combinedVideoPath => throw _privateConstructorUsedError;
+  @JsonKey(name: 'thumbnail_path')
+  String? get thumbnailPath => throw _privateConstructorUsedError;
   @JsonKey(name: 'start_date')
   DateTime? get startDate => throw _privateConstructorUsedError;
   @JsonKey(name: 'end_date')
@@ -52,6 +54,7 @@ abstract class $VideoRequestCopyWith<$Res> {
       {int id,
       @JsonKey(name: 'court') Court? court,
       @JsonKey(name: 'combined_video_path') String? combinedVideoPath,
+      @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
       @JsonKey(name: 'start_date') DateTime? startDate,
       @JsonKey(name: 'end_date') DateTime? endDate,
       @JsonKey(name: 'created_at') DateTime? createdAt});
@@ -77,6 +80,7 @@ class _$VideoRequestCopyWithImpl<$Res, $Val extends VideoRequest>
     Object? id = null,
     Object? court = freezed,
     Object? combinedVideoPath = freezed,
+    Object? thumbnailPath = freezed,
     Object? startDate = freezed,
     Object? endDate = freezed,
     Object? createdAt = freezed,
@@ -93,6 +97,10 @@ class _$VideoRequestCopyWithImpl<$Res, $Val extends VideoRequest>
       combinedVideoPath: freezed == combinedVideoPath
           ? _value.combinedVideoPath
           : combinedVideoPath // ignore: cast_nullable_to_non_nullable
+              as String?,
+      thumbnailPath: freezed == thumbnailPath
+          ? _value.thumbnailPath
+          : thumbnailPath // ignore: cast_nullable_to_non_nullable
               as String?,
       startDate: freezed == startDate
           ? _value.startDate
@@ -136,6 +144,7 @@ abstract class _$$VideoRequestImplCopyWith<$Res>
       {int id,
       @JsonKey(name: 'court') Court? court,
       @JsonKey(name: 'combined_video_path') String? combinedVideoPath,
+      @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
       @JsonKey(name: 'start_date') DateTime? startDate,
       @JsonKey(name: 'end_date') DateTime? endDate,
       @JsonKey(name: 'created_at') DateTime? createdAt});
@@ -160,6 +169,7 @@ class __$$VideoRequestImplCopyWithImpl<$Res>
     Object? id = null,
     Object? court = freezed,
     Object? combinedVideoPath = freezed,
+    Object? thumbnailPath = freezed,
     Object? startDate = freezed,
     Object? endDate = freezed,
     Object? createdAt = freezed,
@@ -176,6 +186,10 @@ class __$$VideoRequestImplCopyWithImpl<$Res>
       combinedVideoPath: freezed == combinedVideoPath
           ? _value.combinedVideoPath
           : combinedVideoPath // ignore: cast_nullable_to_non_nullable
+              as String?,
+      thumbnailPath: freezed == thumbnailPath
+          ? _value.thumbnailPath
+          : thumbnailPath // ignore: cast_nullable_to_non_nullable
               as String?,
       startDate: freezed == startDate
           ? _value.startDate
@@ -200,6 +214,7 @@ class _$VideoRequestImpl implements _VideoRequest {
       {required this.id,
       @JsonKey(name: 'court') this.court,
       @JsonKey(name: 'combined_video_path') this.combinedVideoPath,
+      @JsonKey(name: 'thumbnail_path') this.thumbnailPath,
       @JsonKey(name: 'start_date') this.startDate,
       @JsonKey(name: 'end_date') this.endDate,
       @JsonKey(name: 'created_at') this.createdAt});
@@ -216,6 +231,9 @@ class _$VideoRequestImpl implements _VideoRequest {
   @JsonKey(name: 'combined_video_path')
   final String? combinedVideoPath;
   @override
+  @JsonKey(name: 'thumbnail_path')
+  final String? thumbnailPath;
+  @override
   @JsonKey(name: 'start_date')
   final DateTime? startDate;
   @override
@@ -227,7 +245,7 @@ class _$VideoRequestImpl implements _VideoRequest {
 
   @override
   String toString() {
-    return 'VideoRequest(id: $id, court: $court, combinedVideoPath: $combinedVideoPath, startDate: $startDate, endDate: $endDate, createdAt: $createdAt)';
+    return 'VideoRequest(id: $id, court: $court, combinedVideoPath: $combinedVideoPath, thumbnailPath: $thumbnailPath, startDate: $startDate, endDate: $endDate, createdAt: $createdAt)';
   }
 
   @override
@@ -239,6 +257,8 @@ class _$VideoRequestImpl implements _VideoRequest {
             (identical(other.court, court) || other.court == court) &&
             (identical(other.combinedVideoPath, combinedVideoPath) ||
                 other.combinedVideoPath == combinedVideoPath) &&
+            (identical(other.thumbnailPath, thumbnailPath) ||
+                other.thumbnailPath == thumbnailPath) &&
             (identical(other.startDate, startDate) ||
                 other.startDate == startDate) &&
             (identical(other.endDate, endDate) || other.endDate == endDate) &&
@@ -248,8 +268,8 @@ class _$VideoRequestImpl implements _VideoRequest {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, court, combinedVideoPath, startDate, endDate, createdAt);
+  int get hashCode => Object.hash(runtimeType, id, court, combinedVideoPath,
+      thumbnailPath, startDate, endDate, createdAt);
 
   /// Create a copy of VideoRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -272,6 +292,7 @@ abstract class _VideoRequest implements VideoRequest {
           {required final int id,
           @JsonKey(name: 'court') final Court? court,
           @JsonKey(name: 'combined_video_path') final String? combinedVideoPath,
+          @JsonKey(name: 'thumbnail_path') final String? thumbnailPath,
           @JsonKey(name: 'start_date') final DateTime? startDate,
           @JsonKey(name: 'end_date') final DateTime? endDate,
           @JsonKey(name: 'created_at') final DateTime? createdAt}) =
@@ -288,6 +309,9 @@ abstract class _VideoRequest implements VideoRequest {
   @override
   @JsonKey(name: 'combined_video_path')
   String? get combinedVideoPath;
+  @override
+  @JsonKey(name: 'thumbnail_path')
+  String? get thumbnailPath;
   @override
   @JsonKey(name: 'start_date')
   DateTime? get startDate;

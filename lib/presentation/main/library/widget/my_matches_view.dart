@@ -17,7 +17,7 @@ class MyMatchesView extends StatelessWidget {
         child: isLoading ? const Center(child: CircularProgressIndicator()) :
         ListView.separated(
             itemCount: matches.length,
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.only(bottom: 16),
             itemBuilder: (ctx, index) {
               final match = matches[index];
               return Padding(

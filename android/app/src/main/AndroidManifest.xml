@@ -11,6 +11,7 @@
     </queries>
     <application
         android:label="veagle"
+        android:hardwareAccelerated="true"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity

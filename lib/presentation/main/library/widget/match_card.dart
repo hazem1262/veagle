@@ -32,10 +32,18 @@ class MatchCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: Image.network(
-              "https://polinas-potent-potions.myshopify.com/cdn/shop/files/science-beakers-blue-light-new.jpg",
+              match.thumbnailPath??'',
               width: double.infinity,
               height: cardHeight,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Image.asset(
+                  AppImages.matchPlaceholder,
+                  width: double.infinity,
+                  height: cardHeight,
+                  fit: BoxFit.cover,
+                );
+              },
             ),
           ),
           ClipRRect(
@@ -74,8 +82,6 @@ class MatchCard extends StatelessWidget {
                 GestureDetector(
                   onTap: () {
                     showSelectFriendsBottomSheet(matchId: match.id);
-                    // Share match video
-                    // Share.shareFiles([widget.match.videoPath!], text: 'Check out this match!');
                   },
                   child: Container(
                     width: 36,
@@ -102,7 +108,7 @@ class MatchCard extends StatelessWidget {
               onTap: () {
                 if(match.videoPath != null) {
                   appRouter.navigate(VideoContentRoute(
-                    videoUrl: "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4"/*widget.match.videoPath!*/,
+                    videoUrl: match.videoPath!,
                   ));
                 }
               },
