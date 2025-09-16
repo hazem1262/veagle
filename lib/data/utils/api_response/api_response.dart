@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:veagle/data/utils/meta/meta.dart';
 
 part 'api_response.freezed.dart';
 part 'api_response.g.dart';
@@ -8,6 +9,7 @@ class ApiResponse<T> with _$ApiResponse<T> {
   const factory ApiResponse({
     @JsonKey(name: 'success') bool? success,
     @JsonKey(name: 'message') String? message,
+    @JsonKey(name: 'Meta') Meta? meta,
     @JsonKey(name: 'data') @Converter() T? data,
   }) = _ApiResponse;
 

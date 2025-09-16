@@ -10,6 +10,9 @@ _$ApiResponseImpl<T> _$$ApiResponseImplFromJson<T>(Map<String, dynamic> json) =>
     _$ApiResponseImpl<T>(
       success: json['success'] as bool?,
       message: json['message'] as String?,
+      meta: json['Meta'] == null
+          ? null
+          : Meta.fromJson(json['Meta'] as Map<String, dynamic>),
       data: _$JsonConverterFromJson<Object, T>(
           json['data'], Converter<T?>().fromJson),
     );
@@ -19,6 +22,7 @@ Map<String, dynamic> _$$ApiResponseImplToJson<T>(
     <String, dynamic>{
       'success': instance.success,
       'message': instance.message,
+      'Meta': instance.meta,
       'data': _$JsonConverterToJson<Object, T>(
           instance.data, Converter<T?>().toJson),
     };

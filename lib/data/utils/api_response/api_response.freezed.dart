@@ -24,6 +24,8 @@ mixin _$ApiResponse<T> {
   bool? get success => throw _privateConstructorUsedError;
   @JsonKey(name: 'message')
   String? get message => throw _privateConstructorUsedError;
+  @JsonKey(name: 'Meta')
+  Meta? get meta => throw _privateConstructorUsedError;
   @JsonKey(name: 'data')
   @Converter()
   T? get data => throw _privateConstructorUsedError;
@@ -47,7 +49,10 @@ abstract class $ApiResponseCopyWith<T, $Res> {
   $Res call(
       {@JsonKey(name: 'success') bool? success,
       @JsonKey(name: 'message') String? message,
+      @JsonKey(name: 'Meta') Meta? meta,
       @JsonKey(name: 'data') @Converter() T? data});
+
+  $MetaCopyWith<$Res>? get meta;
 }
 
 /// @nodoc
@@ -67,6 +72,7 @@ class _$ApiResponseCopyWithImpl<T, $Res, $Val extends ApiResponse<T>>
   $Res call({
     Object? success = freezed,
     Object? message = freezed,
+    Object? meta = freezed,
     Object? data = freezed,
   }) {
     return _then(_value.copyWith(
@@ -78,11 +84,29 @@ class _$ApiResponseCopyWithImpl<T, $Res, $Val extends ApiResponse<T>>
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String?,
+      meta: freezed == meta
+          ? _value.meta
+          : meta // ignore: cast_nullable_to_non_nullable
+              as Meta?,
       data: freezed == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
               as T?,
     ) as $Val);
+  }
+
+  /// Create a copy of ApiResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $MetaCopyWith<$Res>? get meta {
+    if (_value.meta == null) {
+      return null;
+    }
+
+    return $MetaCopyWith<$Res>(_value.meta!, (value) {
+      return _then(_value.copyWith(meta: value) as $Val);
+    });
   }
 }
 
@@ -97,7 +121,11 @@ abstract class _$$ApiResponseImplCopyWith<T, $Res>
   $Res call(
       {@JsonKey(name: 'success') bool? success,
       @JsonKey(name: 'message') String? message,
+      @JsonKey(name: 'Meta') Meta? meta,
       @JsonKey(name: 'data') @Converter() T? data});
+
+  @override
+  $MetaCopyWith<$Res>? get meta;
 }
 
 /// @nodoc
@@ -115,6 +143,7 @@ class __$$ApiResponseImplCopyWithImpl<T, $Res>
   $Res call({
     Object? success = freezed,
     Object? message = freezed,
+    Object? meta = freezed,
     Object? data = freezed,
   }) {
     return _then(_$ApiResponseImpl<T>(
@@ -126,6 +155,10 @@ class __$$ApiResponseImplCopyWithImpl<T, $Res>
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String?,
+      meta: freezed == meta
+          ? _value.meta
+          : meta // ignore: cast_nullable_to_non_nullable
+              as Meta?,
       data: freezed == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
@@ -140,6 +173,7 @@ class _$ApiResponseImpl<T> implements _ApiResponse<T> {
   const _$ApiResponseImpl(
       {@JsonKey(name: 'success') this.success,
       @JsonKey(name: 'message') this.message,
+      @JsonKey(name: 'Meta') this.meta,
       @JsonKey(name: 'data') @Converter() this.data});
 
   factory _$ApiResponseImpl.fromJson(Map<String, dynamic> json) =>
@@ -152,13 +186,16 @@ class _$ApiResponseImpl<T> implements _ApiResponse<T> {
   @JsonKey(name: 'message')
   final String? message;
   @override
+  @JsonKey(name: 'Meta')
+  final Meta? meta;
+  @override
   @JsonKey(name: 'data')
   @Converter()
   final T? data;
 
   @override
   String toString() {
-    return 'ApiResponse<$T>(success: $success, message: $message, data: $data)';
+    return 'ApiResponse<$T>(success: $success, message: $message, meta: $meta, data: $data)';
   }
 
   @override
@@ -168,13 +205,14 @@ class _$ApiResponseImpl<T> implements _ApiResponse<T> {
             other is _$ApiResponseImpl<T> &&
             (identical(other.success, success) || other.success == success) &&
             (identical(other.message, message) || other.message == message) &&
+            (identical(other.meta, meta) || other.meta == meta) &&
             const DeepCollectionEquality().equals(other.data, data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, success, message, const DeepCollectionEquality().hash(data));
+  int get hashCode => Object.hash(runtimeType, success, message, meta,
+      const DeepCollectionEquality().hash(data));
 
   /// Create a copy of ApiResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -197,6 +235,7 @@ abstract class _ApiResponse<T> implements ApiResponse<T> {
   const factory _ApiResponse(
           {@JsonKey(name: 'success') final bool? success,
           @JsonKey(name: 'message') final String? message,
+          @JsonKey(name: 'Meta') final Meta? meta,
           @JsonKey(name: 'data') @Converter() final T? data}) =
       _$ApiResponseImpl<T>;
 
@@ -209,6 +248,9 @@ abstract class _ApiResponse<T> implements ApiResponse<T> {
   @override
   @JsonKey(name: 'message')
   String? get message;
+  @override
+  @JsonKey(name: 'Meta')
+  Meta? get meta;
   @override
   @JsonKey(name: 'data')
   @Converter()
