@@ -29,6 +29,9 @@ class _MainScreenState extends ConsumerState<MainScreen> {
   void initState() {
     super.initState();
     viewModel = ref.read(mainViewModelProvider.notifier);
+    Future(() {
+      viewModel.init();
+    });
   }
 
   @override

@@ -5,6 +5,8 @@ import 'package:media_kit/media_kit.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:veagle/firebase_options.dart';
+import 'package:veagle/utils/notifications/local_notifications.dart';
+import 'package:veagle/utils/notifications/push_notifications.dart';
 
 class AppInitialization {
   static Future<void> initializeApp() async {
@@ -15,7 +17,8 @@ class AppInitialization {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-
+    initPushNotifications();
+    initLocalNotification();
     if (kReleaseMode || kProfileMode) {
       // this should skip printing in release mode
       debugPrint = (String? message, {int? wrapWidth}) {};

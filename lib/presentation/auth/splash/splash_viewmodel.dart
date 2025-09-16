@@ -22,7 +22,6 @@ class SplashViewModel extends StateNotifier<SplashState> {
   final IAuthRepository authRepository;
 
   void init() async {
-    authRepository.updateFCMToken();
     Future.delayed(const Duration(seconds: 2), () async {
       final token = await sharedPrefsManager.getToken();
       if(token != null && token.isNotEmpty) {
