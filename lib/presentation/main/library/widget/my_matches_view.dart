@@ -33,6 +33,7 @@ class MyMatchesView extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             child: SizedBox(
               height: MediaQuery.of(context).size.height / 2,
+              width: double.infinity,
               child: const MyMatchesEmptyView()
             )
           )
