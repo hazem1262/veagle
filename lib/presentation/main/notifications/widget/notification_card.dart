@@ -93,16 +93,18 @@ Widget _buildNotificationsImageOrPlaceholder({
   double size = avatarSize
 }) {
   if (imageUrl != null && imageUrl.isNotEmpty) {
-    return Image.network(
-      imageUrl,
-      width: size,
-      height: size,
-      fit: BoxFit.contain,
-      errorBuilder: (_, __, ___) => _placeholder(size: size),
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return _placeholder(size: size, showSpinner: true);
-      },
+    return ClipOval(
+      child: Image.network(
+        imageUrl,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _placeholder(size: size),
+        loadingBuilder: (context, child, progress) {
+          if (progress == null) return child;
+          return _placeholder(size: size, showSpinner: true);
+        },
+      ),
     );
   }
   return _placeholder(size: size);
