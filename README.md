@@ -24,3 +24,6 @@ App Depends on the following packages:
 
 # auto_route
 
+# build ios
+
+flutter build ios --release

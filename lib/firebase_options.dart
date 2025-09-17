@@ -59,11 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyA3Kiplk-PF4pjwFf17GTEpT3ladhjaPGA',
-    appId: '1:539571414324:ios:4d8fd72051843ec6d4f161',
+    appId: '1:539571414324:ios:27557cf3406bfd79d4f161',
     messagingSenderId: '539571414324',
     projectId: 'veagle-production',
     storageBucket: 'veagle-production.firebasestorage.app',
-    iosBundleId: 'com.veagle.app',
+    iosBundleId: 'com.veagle.player',
   );
 
 }

@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.veagle.app</string>
+	<string>com.veagle.player</string>
 	<key>PROJECT_ID</key>
 	<string>veagle-production</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:539571414324:ios:4d8fd72051843ec6d4f161</string>
+	<string>1:539571414324:ios:27557cf3406bfd79d4f161</string>
 </dict>
 </plist>
