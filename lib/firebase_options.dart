@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAM3wZrbvOZqjXLBl35uQUALfQvRECwpcU',
-    appId: '1:539571414324:android:261e4e3dac6c34b2d4f161',
+    appId: '1:539571414324:android:bf841fe56e49e861d4f161',
     messagingSenderId: '539571414324',
     projectId: 'veagle-production',
     storageBucket: 'veagle-production.firebasestorage.app',
