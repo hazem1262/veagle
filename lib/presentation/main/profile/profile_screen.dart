@@ -18,6 +18,7 @@ import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/translations/translations.dart';
 import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/dialogs/confirmation_dialog.dart';
+import 'package:veagle/utils/utils.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -164,7 +165,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       );
                     },
                     child: Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: isArabic ? Alignment.centerRight : Alignment.centerLeft,
                       child: Text(
                         LocaleKeys.logout.tr(),
                         style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),

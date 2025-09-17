@@ -5,6 +5,7 @@ import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/utils.dart';
 
 class FriendCard extends StatelessWidget {
   const FriendCard({
@@ -39,7 +40,10 @@ class FriendCard extends StatelessWidget {
           child: Center(
             child: SizedBox(
               width: 16,
-              child: SvgPicture.asset(AppImages.arrowRight, width: 16, height: 12,)
+              child: Transform.rotate(
+                angle: isArabic ? 3.14 : 0,
+                child: SvgPicture.asset(AppImages.arrowRight, width: 16, height: 12,)
+              )
             ),
           )
         ),
