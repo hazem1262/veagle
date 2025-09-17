@@ -7,6 +7,7 @@ import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/profile/state/profile_state.dart';
 import 'package:veagle/utils/media/media_utils.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:veagle/utils/utils.dart';
 
 final AutoDisposeStateNotifierProvider<ProfileViewModel, ProfileState> profileViewModelProvider = StateNotifierProvider.autoDispose<ProfileViewModel, ProfileState>((ref) {
   return ProfileViewModel(
@@ -67,5 +68,9 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
           }
       );
     }
+  }
+
+  void updateLanguage({required String language}) async {
+    authRepository.updateProfile(request: UpdateProfileRequest(language: language));
   }
 }

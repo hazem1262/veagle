@@ -25,7 +25,7 @@ class SplashViewModel extends StateNotifier<SplashState> {
     Future.delayed(const Duration(seconds: 2), () async {
       final token = await sharedPrefsManager.getToken();
       if(token != null && token.isNotEmpty) {
-        appRouter.replace(const MainRoute());
+        appRouter.replace(MainRoute());
       } else {
         appRouter.replace(const AuthRoute());
       }

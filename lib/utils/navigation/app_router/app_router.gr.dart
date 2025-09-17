@@ -49,10 +49,17 @@ class LoginRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [MainScreen]
-class MainRoute extends PageRouteInfo<void> {
-  const MainRoute({List<PageRouteInfo>? children})
-      : super(
+class MainRoute extends PageRouteInfo<MainRouteArgs> {
+  MainRoute({
+    Key? key,
+    int initialRouteIndex = MainPageTabs.library,
+    List<PageRouteInfo>? children,
+  }) : super(
           MainRoute.name,
+          args: MainRouteArgs(
+            key: key,
+            initialRouteIndex: initialRouteIndex,
+          ),
           initialChildren: children,
         );
 
@@ -61,9 +68,30 @@ class MainRoute extends PageRouteInfo<void> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const MainScreen();
+      final args =
+          data.argsAs<MainRouteArgs>(orElse: () => const MainRouteArgs());
+      return MainScreen(
+        key: args.key,
+        initialRouteIndex: args.initialRouteIndex,
+      );
     },
   );
+}
+
+class MainRouteArgs {
+  const MainRouteArgs({
+    this.key,
+    this.initialRouteIndex = MainPageTabs.library,
+  });
+
+  final Key? key;
+
+  final int initialRouteIndex;
+
+  @override
+  String toString() {
+    return 'MainRouteArgs{key: $key, initialRouteIndex: $initialRouteIndex}';
+  }
 }
 
 /// generated route for

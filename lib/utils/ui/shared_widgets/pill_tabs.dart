@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/utils.dart';
 
 class PillTabs extends StatefulWidget {
   const PillTabs({
@@ -75,7 +76,8 @@ class _PillTabsState extends State<PillTabs> {
                 AnimatedPositioned(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOut,
-                  left: index * thumbWidth,
+                  right: isArabic ? index * thumbWidth : null,
+                  left: isArabic ? null : index * thumbWidth,
                   top: 0,
                   bottom: 0,
                   width: thumbWidth,

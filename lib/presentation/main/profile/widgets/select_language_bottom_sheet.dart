@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/state/main_state.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
@@ -9,18 +10,20 @@ import 'package:veagle/utils/ui/components/veagle_check_button.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/shared_widgets/bottom_sheet_decorator.dart';
 
-void showSelectLanguageBottomSheet() {
-  showModalBottomSheet(
+Future<void> showSelectLanguageBottomSheet({required Function(String) onActionDone}) {
+  return showModalBottomSheet(
     context: appRouter.navigatorKey.currentContext!,
     backgroundColor: AppColors.island,
     isScrollControlled: true,
-    builder: (context) => const LanguageBottomSheetContent(),
+    builder: (context) => LanguageBottomSheetContent(
+      onActionDone: onActionDone,
+    ),
   );
 }
 
 class LanguageBottomSheetContent extends StatefulWidget {
-  const LanguageBottomSheetContent({super.key});
-
+  const LanguageBottomSheetContent({super.key, required this.onActionDone});
+  final Function(String) onActionDone;
   @override
   State<LanguageBottomSheetContent> createState() => _LanguageBottomSheetContentState();
 }
@@ -77,9 +80,11 @@ class _LanguageBottomSheetContentState extends State<LanguageBottomSheetContent>
                   width: double.infinity,
                   child: VeagleSolidButton(
                     title: LocaleKeys.apply.tr(),
-                    onPressed: () {
+                    onPressed: () async {
                       if (selectedLocale != null && selectedLocale != context.locale) {
-                        context.setLocale(selectedLocale!);
+                        widget.onActionDone(selectedLocale!.languageCode);
+                        await context.setLocale(selectedLocale!);
+                        appRouter.replace(MainRoute(initialRouteIndex: MainPageTabs.profile, key: UniqueKey()));
                       }
                       appRouter.maybePop();
                     },

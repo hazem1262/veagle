@@ -18,6 +18,11 @@ class UpdateProfileService extends BaseService {
         ),
       });
     }
+    if(request.language != null) {
+      formFields.addAll({
+        "language": request.language,
+      });
+    }
     FormData formData = FormData.fromMap(formFields);
 
     NetworkRequest networkRequest = NetworkRequest(

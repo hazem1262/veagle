@@ -16,7 +16,11 @@ import 'package:veagle/utils/theme/app_theme.dart';
 
 @RoutePage()
 class MainScreen extends ConsumerStatefulWidget {
-  const MainScreen({super.key});
+  const MainScreen({
+    super.key,
+    this.initialRouteIndex = MainPageTabs.library,
+  });
+  final int initialRouteIndex;
 
   @override
   ConsumerState<MainScreen> createState() => _MainScreenState();
@@ -31,6 +35,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
     viewModel = ref.read(mainViewModelProvider.notifier);
     Future(() {
       viewModel.init();
+      viewModel.onTabChanged(widget.initialRouteIndex);
     });
   }
 

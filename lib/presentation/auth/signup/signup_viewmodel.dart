@@ -80,7 +80,7 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
         if (apiResponse.data != null) {
           AuthResponse authResponse = apiResponse.data as AuthResponse;
           sharedPrefsManager.setToken(authResponse.token);
-          appRouter.replaceAll([const MainRoute()]);
+          appRouter.replaceAll([MainRoute()]);
         }
       },
       onFailed: (error) {

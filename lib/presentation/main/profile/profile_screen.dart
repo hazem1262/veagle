@@ -112,8 +112,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ProfileActionButton(
                         icon: AppImages.language,
                         title: LocaleKeys.language.tr(),
-                        onClick: () {
-                          showSelectLanguageBottomSheet();
+                        onClick: () async {
+                          await showSelectLanguageBottomSheet(
+                            onActionDone: (language) {
+                              viewModel.updateLanguage(language: language);
+                            }
+                          );
                         },
                         suffix: Text(context.locale.languageCode == AppTranslations.arabicLocale.languageCode ? 'العربية' : 'English', style: dmSansMedium(color: AppColors.accentPrimary, fontSize: 17)),
                       ),
