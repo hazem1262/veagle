@@ -74,4 +74,10 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
       ),
     );
   }
+
+  @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
+  }
 }
