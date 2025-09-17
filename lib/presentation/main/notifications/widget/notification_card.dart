@@ -7,6 +7,7 @@ import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_outlined_button.dart';
@@ -30,58 +31,69 @@ class NotificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.onIsland,
-        borderRadius: BorderRadius.circular(16)
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Row(
-          children: [
-            _buildNotificationsImageOrPlaceholder(imageUrl: notification.data?[NotificationKeys.senderPhoto], size: 40),
-            const SizedBox(width: 8,),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start  ,
-                children: [
-                  Text(notification.body ?? '', style: dmSansRegular(color: Colors.white, fontSize: 17),),
-                  const SizedBox(height: 8,),
-                  Text(formatDate(notification.createdAt!, format: DateHelper.yyyymmmDDHHMMA), style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),),
-                  if(notificationAvailableActions.contains(notification.type))
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8.0),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: VeagleSolidButton(
-                              height: 36,
-                              title: LocaleKeys.accept.tr(),
-                              backgroundColor: AppColors.accentPrimary,
-                              onPressed: () {
-                                onAccept();
-                              },
-                              isLoading: isAcceptLoading,
+    return GestureDetector(
+      onTap: () {
+        if(notification.type == NotificationAction.videoReady) {
+          if(notification.data?[NotificationKeys.videoUrl] != null) {
+            appRouter.navigate(VideoContentRoute(
+              videoUrl: notification.data?[NotificationKeys.videoUrl],
+            ));
+          }
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.onIsland,
+          borderRadius: BorderRadius.circular(16)
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Row(
+            children: [
+              _buildNotificationsImageOrPlaceholder(imageUrl: notification.data?[NotificationKeys.senderPhoto], size: 40),
+              const SizedBox(width: 8,),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start  ,
+                  children: [
+                    Text(notification.body ?? '', style: dmSansRegular(color: Colors.white, fontSize: 17),),
+                    const SizedBox(height: 8,),
+                    Text(formatDate(notification.createdAt!, format: DateHelper.yyyymmmDDHHMMA), style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),),
+                    if(notificationAvailableActions.contains(notification.type))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: VeagleSolidButton(
+                                height: 36,
+                                title: LocaleKeys.accept.tr(),
+                                backgroundColor: AppColors.accentPrimary,
+                                onPressed: () {
+                                  onAccept();
+                                },
+                                isLoading: isAcceptLoading,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 8,),
-                          Expanded(
-                            child: VeagleOutlinedButton(
-                              height: 36,
-                              onPressed: () {
-                                onReject();
-                              },
-                              isLoading: isRejectLoading,
-                              child: Text(LocaleKeys.reject.tr(),),
-                            ),
-                          )
-                        ],
-                      ),
-                    )
-                ],
+                            const SizedBox(width: 8,),
+                            Expanded(
+                              child: VeagleOutlinedButton(
+                                height: 36,
+                                onPressed: () {
+                                  onReject();
+                                },
+                                isLoading: isRejectLoading,
+                                child: Text(LocaleKeys.reject.tr(),),
+                              ),
+                            )
+                          ],
+                        ),
+                      )
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
