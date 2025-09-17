@@ -6,7 +6,9 @@ import 'package:veagle/data/remote/auth/models/auth_response/auth_response.dart'
 import 'package:veagle/data/remote/auth/models/register_request/register_request.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
+import 'package:veagle/presentation/auth/auth/auth_screen.dart';
 import 'package:veagle/presentation/auth/signup/state/signup_state.dart';
+import 'package:veagle/utils/extensions/string_extensions.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 
@@ -72,7 +74,7 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
         unSafeCall: () => authRepository.register(
             request: RegisterRequest(
                 name: nameController.text,
-                phone: phoneController.text,
+                phone: phoneController.text.addSaPhoneSuffix(),
                 password: passwordController.text,
                 email: emailController.text,
                 passwordConfirmation: confirmPasswordController.text
