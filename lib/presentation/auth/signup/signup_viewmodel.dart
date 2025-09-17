@@ -28,6 +28,7 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
 
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController = TextEditingController();
 
@@ -53,7 +54,8 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
     return phoneController.text.isNotEmpty &&
            passwordController.text.isNotEmpty &&
            confirmPasswordController.text.isNotEmpty &&
-           nameController.text.isNotEmpty;
+           nameController.text.isNotEmpty &&
+           emailController.text.isNotEmpty;
   }
 
   void togglePasswordVisibility() {
@@ -72,6 +74,7 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
                 name: nameController.text,
                 phone: phoneController.text,
                 password: passwordController.text,
+                email: emailController.text,
                 passwordConfirmation: confirmPasswordController.text
             )
         ),
@@ -95,6 +98,7 @@ class SignupViewModel extends StateNotifier<SignupState> with ResponseHandler {
     passwordController.dispose();
     confirmPasswordController.dispose();
     nameController.dispose();
+    emailController.dispose();
     super.dispose();
   }
 }

@@ -15,7 +15,6 @@ import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
 import 'package:veagle/utils/ui/components/veagle_app_bar.dart';
 import 'package:veagle/utils/ui/shared_widgets/phone_suffix.dart';
-import 'package:veagle/utils/utils.dart';
 
 @RoutePage()
 class SignupScreen extends ConsumerStatefulWidget {
@@ -45,129 +44,139 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       backgroundColor: AppColors.globe,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const VeagleAppBar(),
-            const SizedBox(height: 16,),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const VeagleAppBar(),
+              const SizedBox(height: 16,),
 
-            Text(LocaleKeys.signUp.tr(), style: dmSansBold(color: Colors.white, fontSize: 32),),
-            Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
-            const SizedBox(height: 32,),
+              Text(LocaleKeys.signUp.tr(), style: dmSansBold(color: Colors.white, fontSize: 32),),
+              Text(LocaleKeys.signupWelcomeMessage.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+              const SizedBox(height: 32,),
 
-            Text(LocaleKeys.fullName.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
-            const SizedBox(height: 8,),
-            VeagleTextField(
-              controller: viewModel.nameController,
-              hint: LocaleKeys.enterYourName.tr(),
-            ),
-            const SizedBox(height: 16,),
-
-            Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
-            const SizedBox(height: 8,),
-            VeagleTextField(
-              controller: viewModel.phoneController,
-              hint: LocaleKeys.enterYourNumber.tr(),
-              prefixIcon: const PhoneSuffix(),
-            ),
-            const SizedBox(height: 16,),
-
-            Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
-            const SizedBox(height: 8,),
-            VeagleTextField(
-              controller: viewModel.passwordController,
-              hint: LocaleKeys.enterPassword.tr(),
-              obscureText: !state.showPassword,
-              suffixIcon: viewModel.passwordController.text.isNotEmpty ? VeagleTextButton(
-                text: state.showPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
-                onPressed: () {
-                    viewModel.togglePasswordVisibility();
-                },
-              ) : null,
-            ),
-            const SizedBox(height: 16,),
-
-            Text(LocaleKeys.confirmPassword.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
-            const SizedBox(height: 8,),
-            VeagleTextField(
-              controller: viewModel.confirmPasswordController,
-              hint: LocaleKeys.reEnterPassword.tr(),
-              obscureText: !state.showConfirmPassword,
-              suffixIcon  : viewModel.confirmPasswordController.text.isNotEmpty ? VeagleTextButton(
-                text: state.showConfirmPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
-                onPressed: () {
-                  viewModel.toggleConfirmPasswordVisibility();
-                },
-              ) : null,
-            ),
-
-            const SizedBox(height: 56,),
-            SizedBox(
-              width: double.infinity,
-              child: VeagleSolidButton(
-                title: LocaleKeys.createAccount,
-                onPressed: viewModel.isValidInputs() ? () {
-                  viewModel.signup();
-                } : null,
-                isLoading: state.isLoading,
+              Text(LocaleKeys.fullName.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+              const SizedBox(height: 8,),
+              VeagleTextField(
+                controller: viewModel.nameController,
+                hint: LocaleKeys.enterYourName.tr(),
               ),
-            ),
-            const SizedBox(height: 16,),
+              const SizedBox(height: 16,),
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(LocaleKeys.alreadyHaveAccount.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
-                const SizedBox(width: 4,),
-                GestureDetector(
-                    onTap: () {
-                      appRouter.navigate(const LoginRoute());
-                    },
-                    child: Text(LocaleKeys.signIn.tr(), style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 14),)
+              Text(LocaleKeys.email.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+              const SizedBox(height: 8,),
+              VeagleTextField(
+                controller: viewModel.emailController,
+                hint: LocaleKeys.enterYourEmail.tr(),
+              ),
+              const SizedBox(height: 16,),
+
+              Text(LocaleKeys.phoneNumber.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+              const SizedBox(height: 8,),
+              VeagleTextField(
+                controller: viewModel.phoneController,
+                hint: LocaleKeys.enterYourNumber.tr(),
+                prefixIcon: const PhoneSuffix(),
+              ),
+              const SizedBox(height: 16,),
+
+              Text(LocaleKeys.password.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+              const SizedBox(height: 8,),
+              VeagleTextField(
+                controller: viewModel.passwordController,
+                hint: LocaleKeys.enterPassword.tr(),
+                obscureText: !state.showPassword,
+                suffixIcon: viewModel.passwordController.text.isNotEmpty ? VeagleTextButton(
+                  text: state.showPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
+                  onPressed: () {
+                      viewModel.togglePasswordVisibility();
+                  },
+                ) : null,
+              ),
+              const SizedBox(height: 16,),
+
+              Text(LocaleKeys.confirmPassword.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+              const SizedBox(height: 8,),
+              VeagleTextField(
+                controller: viewModel.confirmPasswordController,
+                hint: LocaleKeys.reEnterPassword.tr(),
+                obscureText: !state.showConfirmPassword,
+                suffixIcon  : viewModel.confirmPasswordController.text.isNotEmpty ? VeagleTextButton(
+                  text: state.showConfirmPassword ? LocaleKeys.hide.tr() : LocaleKeys.show.tr(),
+                  onPressed: () {
+                    viewModel.toggleConfirmPasswordVisibility();
+                  },
+                ) : null,
+              ),
+
+              const SizedBox(height: 56,),
+              SizedBox(
+                width: double.infinity,
+                child: VeagleSolidButton(
+                  title: LocaleKeys.createAccount,
+                  onPressed: viewModel.isValidInputs() ? () {
+                    viewModel.signup();
+                  } : null,
+                  isLoading: state.isLoading,
                 ),
-              ],
-            ),
-            const Spacer(),
-            RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                children: [
-                  TextSpan(
-                    text : "${LocaleKeys.bySigning.tr()} ",
-                    style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
-                  ),
-
-                  TextSpan(
-                    text: LocaleKeys.privacyPolicy.tr(),
-                    style: dmSansRegular(color: Colors.white, fontSize: 12),
-                    recognizer: TapGestureRecognizer()..onTap = () {
-                      appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
-                    }
-                  ),
-
-                  TextSpan(
-                    text: ' ${LocaleKeys.and.tr()} ',
-                    style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
-                  ),
-
-                  TextSpan(
-                    text: LocaleKeys.termsAndConditions.tr(),
-                    style: dmSansRegular(color: Colors.white, fontSize: 12),
-                    recognizer: TapGestureRecognizer()..onTap = () {
-                      appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
-                    }
-                  ),
-
-                  TextSpan(
-                    text: " ${LocaleKeys.ofVeagle.tr()}",
-                    style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
-                  ),
-                ]
               ),
-            ),
-            const SizedBox(height: 16,),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
-          ],
+              const SizedBox(height: 16,),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(LocaleKeys.alreadyHaveAccount.tr(), style: dmSansRegular(color: AppColors.textSecondary, fontSize: 14),),
+                  const SizedBox(width: 4,),
+                  GestureDetector(
+                      onTap: () {
+                        appRouter.navigate(const LoginRoute());
+                      },
+                      child: Text(LocaleKeys.signIn.tr(), style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 14),)
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24,),
+              RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text : "${LocaleKeys.bySigning.tr()} ",
+                      style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
+                    ),
+
+                    TextSpan(
+                      text: LocaleKeys.privacyPolicy.tr(),
+                      style: dmSansRegular(color: Colors.white, fontSize: 12),
+                      recognizer: TapGestureRecognizer()..onTap = () {
+                        appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
+                      }
+                    ),
+
+                    TextSpan(
+                      text: ' ${LocaleKeys.and.tr()} ',
+                      style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
+                    ),
+
+                    TextSpan(
+                      text: LocaleKeys.termsAndConditions.tr(),
+                      style: dmSansRegular(color: Colors.white, fontSize: 12),
+                      recognizer: TapGestureRecognizer()..onTap = () {
+                        appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
+                      }
+                    ),
+
+                    TextSpan(
+                      text: " ${LocaleKeys.ofVeagle.tr()}",
+                      style: dmSansRegular(color: AppColors.textTertiary, fontSize: 12),
+                    ),
+                  ]
+                ),
+              ),
+              const SizedBox(height: 16,),
+              SizedBox(height: MediaQuery.of(context).padding.bottom),
+            ],
+          ),
         ),
       ),
     );

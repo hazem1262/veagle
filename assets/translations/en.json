@@ -67,5 +67,7 @@
   "reject": "Reject",
   "fullName": "Full Name",
   "minutes": "{} min",
-  "sharedVideosEmptyMessage": "You don’t have shared videos yet."
+  "sharedVideosEmptyMessage": "You don’t have shared videos yet.",
+  "email": "Email",
+  "enterYourEmail": "Enter your email"
 }

@@ -24,6 +24,8 @@ mixin _$RegisterRequest {
   String get phone => throw _privateConstructorUsedError;
   @JsonKey(name: 'name')
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'email')
+  String get email => throw _privateConstructorUsedError;
   @JsonKey(name: 'password')
   String get password => throw _privateConstructorUsedError;
   @JsonKey(name: 'password_confirmation')
@@ -48,6 +50,7 @@ abstract class $RegisterRequestCopyWith<$Res> {
   $Res call(
       {@JsonKey(name: 'phone') String phone,
       @JsonKey(name: 'name') String name,
+      @JsonKey(name: 'email') String email,
       @JsonKey(name: 'password') String password,
       @JsonKey(name: 'password_confirmation') String passwordConfirmation});
 }
@@ -69,6 +72,7 @@ class _$RegisterRequestCopyWithImpl<$Res, $Val extends RegisterRequest>
   $Res call({
     Object? phone = null,
     Object? name = null,
+    Object? email = null,
     Object? password = null,
     Object? passwordConfirmation = null,
   }) {
@@ -80,6 +84,10 @@ class _$RegisterRequestCopyWithImpl<$Res, $Val extends RegisterRequest>
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
               as String,
       password: null == password
           ? _value.password
@@ -104,6 +112,7 @@ abstract class _$$RegisterRequestImplCopyWith<$Res>
   $Res call(
       {@JsonKey(name: 'phone') String phone,
       @JsonKey(name: 'name') String name,
+      @JsonKey(name: 'email') String email,
       @JsonKey(name: 'password') String password,
       @JsonKey(name: 'password_confirmation') String passwordConfirmation});
 }
@@ -123,6 +132,7 @@ class __$$RegisterRequestImplCopyWithImpl<$Res>
   $Res call({
     Object? phone = null,
     Object? name = null,
+    Object? email = null,
     Object? password = null,
     Object? passwordConfirmation = null,
   }) {
@@ -134,6 +144,10 @@ class __$$RegisterRequestImplCopyWithImpl<$Res>
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
               as String,
       password: null == password
           ? _value.password
@@ -153,6 +167,7 @@ class _$RegisterRequestImpl implements _RegisterRequest {
   const _$RegisterRequestImpl(
       {@JsonKey(name: 'phone') required this.phone,
       @JsonKey(name: 'name') required this.name,
+      @JsonKey(name: 'email') required this.email,
       @JsonKey(name: 'password') required this.password,
       @JsonKey(name: 'password_confirmation')
       required this.passwordConfirmation});
@@ -167,6 +182,9 @@ class _$RegisterRequestImpl implements _RegisterRequest {
   @JsonKey(name: 'name')
   final String name;
   @override
+  @JsonKey(name: 'email')
+  final String email;
+  @override
   @JsonKey(name: 'password')
   final String password;
   @override
@@ -175,7 +193,7 @@ class _$RegisterRequestImpl implements _RegisterRequest {
 
   @override
   String toString() {
-    return 'RegisterRequest(phone: $phone, name: $name, password: $password, passwordConfirmation: $passwordConfirmation)';
+    return 'RegisterRequest(phone: $phone, name: $name, email: $email, password: $password, passwordConfirmation: $passwordConfirmation)';
   }
 
   @override
@@ -185,6 +203,7 @@ class _$RegisterRequestImpl implements _RegisterRequest {
             other is _$RegisterRequestImpl &&
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
             (identical(other.password, password) ||
                 other.password == password) &&
             (identical(other.passwordConfirmation, passwordConfirmation) ||
@@ -193,8 +212,8 @@ class _$RegisterRequestImpl implements _RegisterRequest {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, phone, name, password, passwordConfirmation);
+  int get hashCode => Object.hash(
+      runtimeType, phone, name, email, password, passwordConfirmation);
 
   /// Create a copy of RegisterRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -217,6 +236,7 @@ abstract class _RegisterRequest implements RegisterRequest {
   const factory _RegisterRequest(
       {@JsonKey(name: 'phone') required final String phone,
       @JsonKey(name: 'name') required final String name,
+      @JsonKey(name: 'email') required final String email,
       @JsonKey(name: 'password') required final String password,
       @JsonKey(name: 'password_confirmation')
       required final String passwordConfirmation}) = _$RegisterRequestImpl;
@@ -230,6 +250,9 @@ abstract class _RegisterRequest implements RegisterRequest {
   @override
   @JsonKey(name: 'name')
   String get name;
+  @override
+  @JsonKey(name: 'email')
+  String get email;
   @override
   @JsonKey(name: 'password')
   String get password;

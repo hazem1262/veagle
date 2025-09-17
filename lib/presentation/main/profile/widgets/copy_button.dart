@@ -17,8 +17,9 @@ class CopyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Expanded(
+        Flexible(
             child: Text(
               player.uuid ?? '',
               style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14),
@@ -26,6 +27,7 @@ class CopyButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             )
         ),
+        const SizedBox(width: 8,),
         OutlinedButton(
             style: OutlinedButton.styleFrom(
               shape: RoundedRectangleBorder(

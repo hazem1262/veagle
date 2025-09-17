@@ -56,7 +56,7 @@ class ProfileAvatar extends StatelessWidget {
           ),
         ),
         if(isLoading) const Padding(
-          padding: EdgeInsets.only(top: 32.0),
+          padding: EdgeInsets.only(top: 32.0, left: 32.0),
           child: CircularProgressIndicator(),
         )
       ],

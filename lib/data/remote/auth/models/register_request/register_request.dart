@@ -8,6 +8,7 @@ class RegisterRequest with _$RegisterRequest {
   const factory RegisterRequest({
     @JsonKey(name: 'phone') required String phone,
     @JsonKey(name: 'name') required String name,
+    @JsonKey(name: 'email') required String email,
     @JsonKey(name: 'password') required String password,
     @JsonKey(name: 'password_confirmation') required String passwordConfirmation,
   }) = _RegisterRequest;

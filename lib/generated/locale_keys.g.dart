@@ -72,5 +72,7 @@ abstract class  LocaleKeys {
   static const fullName = 'fullName';
   static const minutes = 'minutes';
   static const sharedVideosEmptyMessage = 'sharedVideosEmptyMessage';
+  static const email = 'email';
+  static const enterYourEmail = 'enterYourEmail';
 
 }

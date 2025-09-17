@@ -67,5 +67,7 @@
   "reject": "رفض",
   "fullName": "الاسم الكامل",
   "minutes": "{} دقيقة",
-  "sharedVideosEmptyMessage": "لا توجد لديك فيديوهات مُشارَكة بعد."
+  "sharedVideosEmptyMessage": "لا توجد لديك فيديوهات مُشارَكة بعد.",
+  "email": "البريد الإلكتروني",
+  "enterYourEmail": "أدخل بريدك الإلكتروني"
 }
