@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/utils/response_handler.dart';
@@ -12,6 +13,7 @@ final AutoDisposeStateNotifierProvider<MainViewModel, MainState> mainViewModelPr
 class MainViewModel extends StateNotifier<MainState> with ResponseHandler {
   MainViewModel({required this.authRepository}) : super(const MainState());
   final IAuthRepository authRepository;
+  final pagerController = PageController();
 
   init() {
     authRepository.updateFCMToken();
@@ -19,5 +21,6 @@ class MainViewModel extends StateNotifier<MainState> with ResponseHandler {
 
   void onTabChanged(int index) {
     state = state.copyWith(currentIndex: index);
+    pagerController.jumpToPage(index);
   }
 }

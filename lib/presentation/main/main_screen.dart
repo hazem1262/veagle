@@ -43,8 +43,9 @@ class _MainScreenState extends ConsumerState<MainScreen> {
   Widget build(BuildContext context) {
     MainState state = ref.watch(mainViewModelProvider);
     return Scaffold(
-      body: IndexedStack(
-        index: state.currentIndex,
+      body: PageView(
+        controller: viewModel.pagerController,
+        physics: const NeverScrollableScrollPhysics(),
         children: const [
           LibraryScreen(),
           FriendsScreen(),
