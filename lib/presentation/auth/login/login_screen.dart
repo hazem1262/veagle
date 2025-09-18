@@ -86,7 +86,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             SizedBox(
               width: double.infinity,
               child: VeagleSolidButton(
-                title: LocaleKeys.login,
+                title: LocaleKeys.login.tr(),
                 onPressed: viewModel.isValidInputs() ? () {
                   viewModel.login();
                 } : null,
