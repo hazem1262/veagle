@@ -10,6 +10,7 @@ import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
+import 'package:veagle/utils/utils.dart';
 
 
 void showFriendDetailsBottomSheet({required Friend friend}) {
@@ -85,6 +86,7 @@ class FriendDetailsBottomSheetContent extends StatelessWidget {
                       ),
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: friend.uuid??""));
+                        showSuccessMsg(message: LocaleKeys.copyMessage.tr());
                       },
                       child: Row(
                         children: [

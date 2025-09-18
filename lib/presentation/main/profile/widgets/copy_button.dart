@@ -7,6 +7,7 @@ import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/utils.dart';
 
 class CopyButton extends StatelessWidget {
   const CopyButton({
@@ -37,6 +38,7 @@ class CopyButton extends StatelessWidget {
             ),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: player.uuid));
+              showSuccessMsg(message: LocaleKeys.copyMessage.tr());
             },
             child: Row(
               children: [

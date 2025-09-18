@@ -74,5 +74,6 @@ abstract class  LocaleKeys {
   static const sharedVideosEmptyMessage = 'sharedVideosEmptyMessage';
   static const email = 'email';
   static const enterYourEmail = 'enterYourEmail';
+  static const copyMessage = 'copyMessage';
 
 }

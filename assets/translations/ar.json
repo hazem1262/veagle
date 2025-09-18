@@ -69,5 +69,6 @@
   "minutes": "{} دقيقة",
   "sharedVideosEmptyMessage": "لا توجد لديك فيديوهات مُشارَكة بعد.",
   "email": "البريد الإلكتروني",
-  "enterYourEmail": "أدخل بريدك الإلكتروني"
+  "enterYourEmail": "أدخل بريدك الإلكتروني",
+  "copyMessage": "تم نسخ الرقم التعريفي"
 }

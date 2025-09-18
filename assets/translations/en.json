@@ -69,5 +69,6 @@
   "minutes": "{} min",
   "sharedVideosEmptyMessage": "You don’t have shared videos yet.",
   "email": "Email",
-  "enterYourEmail": "Enter your email"
+  "enterYourEmail": "Enter your email",
+  "copyMessage": "UUID Copied To Clipboard"
 }
