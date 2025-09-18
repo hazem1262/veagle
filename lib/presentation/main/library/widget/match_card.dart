@@ -10,6 +10,7 @@ import 'package:veagle/utils/extensions/string_extensions.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/utils.dart';
 
 class MatchCard extends StatelessWidget {
   const MatchCard({
@@ -48,11 +49,14 @@ class MatchCard extends StatelessWidget {
           ),
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              AppImages.videoCardOverlay,
-              width: MediaQuery.of(context).size.width,
-              height: cardHeight,
-              fit: BoxFit.cover,
+            child: Transform.rotate(
+              angle: isArabic ? 3.14 : 0,
+              child: Image.asset(
+                AppImages.videoCardOverlay,
+                width: MediaQuery.of(context).size.width,
+                height: cardHeight,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           Padding(
