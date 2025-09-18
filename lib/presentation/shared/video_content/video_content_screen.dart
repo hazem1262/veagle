@@ -7,6 +7,7 @@ import 'package:media_kit_video/media_kit_video.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/utils.dart';
 
 @RoutePage()
 class VideoContentScreen extends StatefulWidget {
@@ -54,7 +55,10 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
           SizedBox(height: MediaQuery.of(context).padding.top,),
           IconButton(
             padding: EdgeInsets.zero,
-            icon: SvgPicture.asset(AppImages.arrowLeft),
+            icon: Transform.rotate(
+              angle: isArabic ? 3.14 : 0,
+              child: SvgPicture.asset(AppImages.arrowLeft)
+            ),
             onPressed: () {
               appRouter.maybePop();
             },

@@ -5,6 +5,7 @@ import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/utils.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 @RoutePage()
@@ -63,7 +64,10 @@ class _WebPageScreenState extends State<WebPageScreen> {
         title: Text(widget.title, style: dmSansMedium(color: Colors.white, fontSize: 17),),
         leading: IconButton(
           padding: EdgeInsets.zero,
-          icon: SvgPicture.asset(AppImages.arrowLeft),
+          icon: Transform.rotate(
+            angle: isArabic ? 3.14 : 0,
+            child: SvgPicture.asset(AppImages.arrowLeft)
+          ),
           onPressed: () {
             appRouter.maybePop();
           },
