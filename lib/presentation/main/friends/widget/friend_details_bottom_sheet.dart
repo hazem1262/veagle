@@ -72,8 +72,10 @@ class FriendDetailsBottomSheetContent extends StatelessWidget {
               Text(friend.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
               const SizedBox(height: 8,),
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(friend.uuid??'', style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14)),
+                  const SizedBox(width: 8,),
                   OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         shape: RoundedRectangleBorder(
