@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/utils/app_initialization.dart';
 import 'package:veagle/utils/logging/provider_logger.dart';
@@ -8,6 +9,13 @@ import 'package:veagle/utils/translations/translations.dart';
 
 void main() async {
   await AppInitialization.initializeApp();
+
+  // Lock to portrait only
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown, // optional (for upside-down)
+  ]);
+
   runApp(
       ProviderScope(
         observers: [ProviderLogger()],

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -77,6 +78,12 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
 
   @override
   void dispose() {
+    // Lock to portrait only
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown, // optional (for upside-down)
+    ]);
+
     player.dispose();
     super.dispose();
   }
