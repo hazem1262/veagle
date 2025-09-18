@@ -60,141 +60,143 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             height: 300,
             fit: BoxFit.cover,
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              children: [
-                SizedBox(height: MediaQuery.of(context).padding.top),
-                Padding(
-                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AppImages.veagleLogo,
-                        colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
-                        width: 24,
-                        height: 24,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(LocaleKeys.myProfile.tr(), style: dmSansBold(color: Colors.white, fontSize: 24),)
-                    ],
-                  ),
-                ),
-
-                ProfileAvatar(
-                  imageUrl: state.user?.photo,
-                  isLoading: state.isUpdateProfileLoading,
-                  onBadgeTap: () {
-                    viewModel.updateUserProfile();
-                  },
-                ),
-
-                const SizedBox(height: 26,),
-
-                Text(player?.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
-
-                const SizedBox(height: 8,),
-
-                if(player!= null) CopyButton(player: player,),
-
-                const SizedBox(height: 8,),
-
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Text(player?.phone??'', style: dmSansRegular(color: Colors.white, fontSize: 14),)
-                ),
-
-                const SizedBox(height: 24,),
-
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.onIsland,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    children: [
-                      ProfileActionButton(
-                        icon: AppImages.language,
-                        title: LocaleKeys.language.tr(),
-                        onClick: () async {
-                          await showSelectLanguageBottomSheet(
-                            onActionDone: (language) {
-                              viewModel.updateLanguage(language: language);
-                            }
-                          );
-                        },
-                        suffix: Text(context.locale.languageCode == AppTranslations.arabicLocale.languageCode ? 'العربية' : 'English', style: dmSansMedium(color: AppColors.accentPrimary, fontSize: 17)),
-                      ),
-                      const Divider(color: AppColors.island,),
-                      ProfileActionButton(
-                        icon: AppImages.privacyPolicy,
-                        title: LocaleKeys.privacyPolicy.tr(),
-                        onClick: () {
-                          appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
-                        },
-                      ),
-                      const Divider(color: AppColors.island,),
-                      ProfileActionButton(
-                        icon: AppImages.terms,
-                        title: LocaleKeys.termsAndConditions.tr(),
-                        onClick: () {
-                          appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
-                        },
-                      )
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16,),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.buttonTertiary,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                children: [
+                  SizedBox(height: MediaQuery.of(context).padding.top),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppImages.veagleLogo,
+                          colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+                          width: 24,
+                          height: 24,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(LocaleKeys.myProfile.tr(), style: dmSansBold(color: Colors.white, fontSize: 24),)
+                      ],
                     ),
+                  ),
+
+                  ProfileAvatar(
+                    imageUrl: state.user?.photo,
+                    isLoading: state.isUpdateProfileLoading,
+                    onBadgeTap: () {
+                      viewModel.updateUserProfile();
+                    },
+                  ),
+
+                  const SizedBox(height: 26,),
+
+                  Text(player?.name??'', style: dmSansBold(color: Colors.white, fontSize: 20),),
+
+                  const SizedBox(height: 8,),
+
+                  if(player!= null) CopyButton(player: player,),
+
+                  const SizedBox(height: 8,),
+
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(player?.phone??'', style: dmSansRegular(color: Colors.white, fontSize: 14),)
+                  ),
+
+                  const SizedBox(height: 24,),
+
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.onIsland,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Column(
+                      children: [
+                        ProfileActionButton(
+                          icon: AppImages.language,
+                          title: LocaleKeys.language.tr(),
+                          onClick: () async {
+                            await showSelectLanguageBottomSheet(
+                              onActionDone: (language) {
+                                viewModel.updateLanguage(language: language);
+                              }
+                            );
+                          },
+                          suffix: Text(context.locale.languageCode == AppTranslations.arabicLocale.languageCode ? 'العربية' : 'English', style: dmSansMedium(color: AppColors.accentPrimary, fontSize: 17)),
+                        ),
+                        const Divider(color: AppColors.island,),
+                        ProfileActionButton(
+                          icon: AppImages.privacyPolicy,
+                          title: LocaleKeys.privacyPolicy.tr(),
+                          onClick: () {
+                            appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.privacyPolicyUrl), title: LocaleKeys.privacyPolicy.tr()));
+                          },
+                        ),
+                        const Divider(color: AppColors.island,),
+                        ProfileActionButton(
+                          icon: AppImages.terms,
+                          title: LocaleKeys.termsAndConditions.tr(),
+                          onClick: () {
+                            appRouter.navigate(WebRouteRoute(url: Uri.parse(AppConst.termsAndConditionsUrl), title: LocaleKeys.termsAndConditions.tr()));
+                          },
+                        )
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16,),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.buttonTertiary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                      ),
+                      onPressed: () {
+                        showConfirmationDialog(
+                          icon: SvgPicture.asset(AppImages.delete),
+                          title: LocaleKeys.logout.tr(),
+                          message: LocaleKeys.logoutConfirmationMessage.tr(),
+                          actionTitle: LocaleKeys.logout.tr(),
+                          onAction: () {
+                            appRouter.maybePop();
+                            viewModel.logout();
+                          }
+                        );
+                      },
+                      child: Align(
+                        alignment: isArabic ? Alignment.centerRight : Alignment.centerLeft,
+                        child: Text(
+                          LocaleKeys.logout.tr(),
+                          style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24,),
+                  VeagleTextButton(
+                    text: LocaleKeys.deleteAccount.tr(),
+                    style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
                     onPressed: () {
                       showConfirmationDialog(
-                        icon: SvgPicture.asset(AppImages.delete),
-                        title: LocaleKeys.logout.tr(),
-                        message: LocaleKeys.logoutConfirmationMessage.tr(),
-                        actionTitle: LocaleKeys.logout.tr(),
-                        onAction: () {
-                          appRouter.maybePop();
-                          viewModel.logout();
-                        }
+                          icon: SvgPicture.asset(AppImages.delete),
+                          title: LocaleKeys.deleteAccount.tr(),
+                          message: LocaleKeys.deleteAccountConfirmationMsg.tr(),
+                          actionTitle: LocaleKeys.delete.tr(),
+                          onAction: () {
+                            appRouter.maybePop();
+                            viewModel.deleteAccount();
+                          }
                       );
                     },
-                    child: Align(
-                      alignment: isArabic ? Alignment.centerRight : Alignment.centerLeft,
-                      child: Text(
-                        LocaleKeys.logout.tr(),
-                        style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
-                      ),
-                    ),
                   ),
-                ),
-                const Spacer(),
-                VeagleTextButton(
-                  text: LocaleKeys.deleteAccount.tr(),
-                  style: dmSansRegular(color: AppColors.tartOrange, fontSize: 17),
-                  onPressed: () {
-                    showConfirmationDialog(
-                        icon: SvgPicture.asset(AppImages.delete),
-                        title: LocaleKeys.deleteAccount.tr(),
-                        message: LocaleKeys.deleteAccountConfirmationMsg.tr(),
-                        actionTitle: LocaleKeys.delete.tr(),
-                        onAction: () {
-                          appRouter.maybePop();
-                          viewModel.deleteAccount();
-                        }
-                    );
-                  },
-                ),
-                const SizedBox(height: 32,)
-              ],
+                  const SizedBox(height: 32,)
+                ],
+              ),
             ),
           )
         ]
