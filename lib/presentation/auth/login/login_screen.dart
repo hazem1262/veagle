@@ -59,6 +59,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             VeagleTextField(
               controller: viewModel.phoneController,
               hint: LocaleKeys.enterYourNumber.tr(),
+              keyboardType: TextInputType.phone,
               prefixIcon: isArabic ? null : const PhoneSuffix(),
               suffixIcon: isArabic ? const Directionality(
                 textDirection: TextDirection.ltr,
