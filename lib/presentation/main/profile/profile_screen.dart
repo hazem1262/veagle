@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
@@ -99,7 +99,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
                 const SizedBox(height: 8,),
 
-                Text(player?.phone??'', style: dmSansRegular(color: Colors.white, fontSize: 14),),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(player?.phone??'', style: dmSansRegular(color: Colors.white, fontSize: 14),)
+                ),
 
                 const SizedBox(height: 24,),
 
