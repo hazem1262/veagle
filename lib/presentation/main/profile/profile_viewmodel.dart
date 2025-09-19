@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/update_profile_request/update_profile_request.dart';
@@ -50,8 +51,8 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
     appRouter.replace(const AuthRoute());
   }
 
-  void updateUserProfile() async {
-    final image = await pickImage();
+  void updateUserProfile({required ImageSource source}) async {
+    final image = await pickImage(source: source);
     if(image != null) {
       state = state.copyWith(isUpdateProfileLoading: true);
       safeResponse(

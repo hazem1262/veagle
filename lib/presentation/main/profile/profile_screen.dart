@@ -2,10 +2,12 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:veagle/data/remote/auth/models/user/user.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/profile/profile_viewmodel.dart';
 import 'package:veagle/presentation/main/profile/state/profile_state.dart';
+import 'package:veagle/presentation/main/profile/widgets/camera_options_bottom_sheet.dart';
 import 'package:veagle/presentation/main/profile/widgets/copy_button.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_action_button.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
@@ -86,7 +88,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     imageUrl: state.user?.photo,
                     isLoading: state.isUpdateProfileLoading,
                     onBadgeTap: () {
-                      viewModel.updateUserProfile();
+                      showSelectImageOptionsSheet(
+                        onCameraSelected: () {
+                          viewModel.updateUserProfile(source: ImageSource.camera);
+                        },
+                        onGallerySelected: () {
+                          viewModel.updateUserProfile(source: ImageSource.gallery);
+                        }
+                      );
                     },
                   ),
 

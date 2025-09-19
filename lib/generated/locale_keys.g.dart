@@ -75,5 +75,8 @@ abstract class  LocaleKeys {
   static const email = 'email';
   static const enterYourEmail = 'enterYourEmail';
   static const copyMessage = 'copyMessage';
+  static const selectOption = 'selectOption';
+  static const camera = 'camera';
+  static const gallery = 'gallery';
 
 }

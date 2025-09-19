@@ -70,5 +70,8 @@
   "sharedVideosEmptyMessage": "You don’t have shared videos yet.",
   "email": "Email",
   "enterYourEmail": "Enter your email",
-  "copyMessage": "UUID Copied To Clipboard"
+  "copyMessage": "UUID Copied To Clipboard",
+  "selectOption": "Select option",
+  "camera": "Camera",
+  "gallery": "Gallery"
 }

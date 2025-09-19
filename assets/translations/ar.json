@@ -70,5 +70,8 @@
   "sharedVideosEmptyMessage": "لا توجد لديك فيديوهات مُشارَكة بعد.",
   "email": "البريد الإلكتروني",
   "enterYourEmail": "أدخل بريدك الإلكتروني",
-  "copyMessage": "تم نسخ الرقم التعريفي"
+  "copyMessage": "تم نسخ الرقم التعريفي",
+  "selectOption": "اختر خياراً",
+  "camera": "كاميرا",
+  "gallery": "المعرض"
 }
