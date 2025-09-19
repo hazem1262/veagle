@@ -71,6 +71,6 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
   }
 
   void updateLanguage({required String language}) async {
-    authRepository.updateProfile(request: UpdateProfileRequest(language: language));
+    authRepository.updateDeviceLanguage(lang: language);
   }
 }

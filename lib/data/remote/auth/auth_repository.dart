@@ -7,6 +7,7 @@ import 'package:veagle/data/remote/auth/service/login_service.dart';
 import 'package:veagle/data/remote/auth/service/logout_service.dart';
 import 'package:veagle/data/remote/auth/service/profile_service.dart';
 import 'package:veagle/data/remote/auth/service/signup_service.dart';
+import 'package:veagle/data/remote/auth/service/update_language_service.dart';
 import 'package:veagle/data/remote/auth/service/update_notifications_token_service.dart';
 import 'package:veagle/data/remote/auth/service/update_profile_service.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
@@ -19,6 +20,7 @@ class AuthRepository implements IAuthRepository {
   final LogoutService _logoutService = LogoutService();
   final DeleteAccountService _deleteAccountService = DeleteAccountService();
   final UpdateNotificationsTokenService _updateNotificationsTokenService = UpdateNotificationsTokenService();
+  final UpdateLanguageService _updateLanguageService = UpdateLanguageService();
 
   @override
   Future<ApiResponse> login({required LoginRequest request}) {
@@ -53,5 +55,10 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<ApiResponse> updateFCMToken() {
     return _updateNotificationsTokenService.updateToken();
+  }
+
+  @override
+  Future<ApiResponse> updateDeviceLanguage({required String lang}) {
+    return _updateLanguageService.updateLanguage(lang: lang);
   }
 }

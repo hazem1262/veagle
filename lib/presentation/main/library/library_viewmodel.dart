@@ -53,15 +53,19 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
     safeResponse(
       unSafeCall: () => matchesRepository.getMyMatches(page: myMatchesApiPage),
       onSuccess: (apiResponse) {
-        state = state.copyWith(
-            isMyMatchesLoading: false,
-            isMyMatchesLoadingMore: false,
-            isMyMatchesHasMore: (apiResponse.meta?.lastPage??0) > (apiResponse.meta?.currentPage??0),
-            matches: myMatchesApiPage == 1 ? apiResponse.data : [...state.matches, ...apiResponse.data]
-        );
+        if(mounted) {
+          state = state.copyWith(
+              isMyMatchesLoading: false,
+              isMyMatchesLoadingMore: false,
+              isMyMatchesHasMore: (apiResponse.meta?.lastPage??0) > (apiResponse.meta?.currentPage??0),
+              matches: myMatchesApiPage == 1 ? apiResponse.data : [...state.matches, ...apiResponse.data]
+          );
+        }
       },
       onFailed: (error) {
-        state = state.copyWith(isMyMatchesLoading: false, isMyMatchesLoadingMore: false);
+        if(mounted) {
+          state = state.copyWith(isMyMatchesLoading: false, isMyMatchesLoadingMore: false);
+        }
       }
     );
   }

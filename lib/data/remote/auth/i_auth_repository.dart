@@ -11,4 +11,5 @@ abstract class IAuthRepository {
   Future<ApiResponse> logout();
   Future<ApiResponse> deleteAccount();
   Future<ApiResponse> updateFCMToken();
+  Future<ApiResponse> updateDeviceLanguage({required String lang});
 }
