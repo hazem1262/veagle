@@ -137,7 +137,7 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
       acceptedRequestsIds: [...state.acceptedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => matchesRepository.acceptShareVideo(matchId: notification.data?[not.NotificationKeys.videoRequestId] ?? ''),
+      unSafeCall: () => matchesRepository.acceptShareVideo(matchId: int.parse(notification.data?[not.NotificationKeys.videoRequestId] ?? '0')),
       onSuccess: (response) {
         List<int> updatedAcceptedIds = List.from(state.acceptedRequestsIds)..remove(notification.id);
         List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
