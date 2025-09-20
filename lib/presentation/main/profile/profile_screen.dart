@@ -62,7 +62,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             height: 300,
             fit: BoxFit.cover,
           ),
-          SingleChildScrollView(
+          state.isLoading ? const Center(child: CircularProgressIndicator()) : SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Column(
