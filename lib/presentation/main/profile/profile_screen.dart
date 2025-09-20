@@ -46,7 +46,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget build(BuildContext context) {
     ProfileState state = ref.watch(profileViewModelProvider);
     User? player = state.user;
-    return state.isLoading ? const Center(child: CircularProgressIndicator()) : ColoredBox(
+    return ColoredBox(
       color: AppColors.island,
       child: Stack(
         children: [
