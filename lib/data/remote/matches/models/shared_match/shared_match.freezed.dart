@@ -12,7 +12,8 @@ part of 'shared_match.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 SharedMatch _$SharedMatchFromJson(Map<String, dynamic> json) {
   return _SharedMatch.fromJson(json);
@@ -43,15 +44,17 @@ mixin _$SharedMatch {
 /// @nodoc
 abstract class $SharedMatchCopyWith<$Res> {
   factory $SharedMatchCopyWith(
-          SharedMatch value, $Res Function(SharedMatch) then) =
-      _$SharedMatchCopyWithImpl<$Res, SharedMatch>;
+    SharedMatch value,
+    $Res Function(SharedMatch) then,
+  ) = _$SharedMatchCopyWithImpl<$Res, SharedMatch>;
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'video_request') VideoRequest? videoRequest,
-      @JsonKey(name: 'shared_by') SharedBy? sharedBy,
-      @JsonKey(name: 'created_at') DateTime? createdAt,
-      @JsonKey(name: 'updated_at') DateTime? updatedAt});
+  $Res call({
+    int id,
+    @JsonKey(name: 'video_request') VideoRequest? videoRequest,
+    @JsonKey(name: 'shared_by') SharedBy? sharedBy,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
+  });
 
   $VideoRequestCopyWith<$Res>? get videoRequest;
   $SharedByCopyWith<$Res>? get sharedBy;
@@ -78,28 +81,31 @@ class _$SharedMatchCopyWithImpl<$Res, $Val extends SharedMatch>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      videoRequest: freezed == videoRequest
-          ? _value.videoRequest
-          : videoRequest // ignore: cast_nullable_to_non_nullable
-              as VideoRequest?,
-      sharedBy: freezed == sharedBy
-          ? _value.sharedBy
-          : sharedBy // ignore: cast_nullable_to_non_nullable
-              as SharedBy?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      updatedAt: freezed == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            videoRequest: freezed == videoRequest
+                ? _value.videoRequest
+                : videoRequest // ignore: cast_nullable_to_non_nullable
+                      as VideoRequest?,
+            sharedBy: freezed == sharedBy
+                ? _value.sharedBy
+                : sharedBy // ignore: cast_nullable_to_non_nullable
+                      as SharedBy?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of SharedMatch
@@ -135,16 +141,18 @@ class _$SharedMatchCopyWithImpl<$Res, $Val extends SharedMatch>
 abstract class _$$SharedMatchImplCopyWith<$Res>
     implements $SharedMatchCopyWith<$Res> {
   factory _$$SharedMatchImplCopyWith(
-          _$SharedMatchImpl value, $Res Function(_$SharedMatchImpl) then) =
-      __$$SharedMatchImplCopyWithImpl<$Res>;
+    _$SharedMatchImpl value,
+    $Res Function(_$SharedMatchImpl) then,
+  ) = __$$SharedMatchImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'video_request') VideoRequest? videoRequest,
-      @JsonKey(name: 'shared_by') SharedBy? sharedBy,
-      @JsonKey(name: 'created_at') DateTime? createdAt,
-      @JsonKey(name: 'updated_at') DateTime? updatedAt});
+  $Res call({
+    int id,
+    @JsonKey(name: 'video_request') VideoRequest? videoRequest,
+    @JsonKey(name: 'shared_by') SharedBy? sharedBy,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
+  });
 
   @override
   $VideoRequestCopyWith<$Res>? get videoRequest;
@@ -157,8 +165,9 @@ class __$$SharedMatchImplCopyWithImpl<$Res>
     extends _$SharedMatchCopyWithImpl<$Res, _$SharedMatchImpl>
     implements _$$SharedMatchImplCopyWith<$Res> {
   __$$SharedMatchImplCopyWithImpl(
-      _$SharedMatchImpl _value, $Res Function(_$SharedMatchImpl) _then)
-      : super(_value, _then);
+    _$SharedMatchImpl _value,
+    $Res Function(_$SharedMatchImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of SharedMatch
   /// with the given fields replaced by the non-null parameter values.
@@ -171,40 +180,43 @@ class __$$SharedMatchImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(_$SharedMatchImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      videoRequest: freezed == videoRequest
-          ? _value.videoRequest
-          : videoRequest // ignore: cast_nullable_to_non_nullable
-              as VideoRequest?,
-      sharedBy: freezed == sharedBy
-          ? _value.sharedBy
-          : sharedBy // ignore: cast_nullable_to_non_nullable
-              as SharedBy?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      updatedAt: freezed == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ));
+    return _then(
+      _$SharedMatchImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        videoRequest: freezed == videoRequest
+            ? _value.videoRequest
+            : videoRequest // ignore: cast_nullable_to_non_nullable
+                  as VideoRequest?,
+        sharedBy: freezed == sharedBy
+            ? _value.sharedBy
+            : sharedBy // ignore: cast_nullable_to_non_nullable
+                  as SharedBy?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$SharedMatchImpl implements _SharedMatch {
-  const _$SharedMatchImpl(
-      {required this.id,
-      @JsonKey(name: 'video_request') this.videoRequest,
-      @JsonKey(name: 'shared_by') this.sharedBy,
-      @JsonKey(name: 'created_at') this.createdAt,
-      @JsonKey(name: 'updated_at') this.updatedAt});
+  const _$SharedMatchImpl({
+    required this.id,
+    @JsonKey(name: 'video_request') this.videoRequest,
+    @JsonKey(name: 'shared_by') this.sharedBy,
+    @JsonKey(name: 'created_at') this.createdAt,
+    @JsonKey(name: 'updated_at') this.updatedAt,
+  });
 
   factory _$SharedMatchImpl.fromJson(Map<String, dynamic> json) =>
       _$$SharedMatchImplFromJson(json);
@@ -248,7 +260,13 @@ class _$SharedMatchImpl implements _SharedMatch {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-      runtimeType, id, videoRequest, sharedBy, createdAt, updatedAt);
+    runtimeType,
+    id,
+    videoRequest,
+    sharedBy,
+    createdAt,
+    updatedAt,
+  );
 
   /// Create a copy of SharedMatch
   /// with the given fields replaced by the non-null parameter values.
@@ -260,20 +278,18 @@ class _$SharedMatchImpl implements _SharedMatch {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SharedMatchImplToJson(
-      this,
-    );
+    return _$$SharedMatchImplToJson(this);
   }
 }
 
 abstract class _SharedMatch implements SharedMatch {
-  const factory _SharedMatch(
-          {required final int id,
-          @JsonKey(name: 'video_request') final VideoRequest? videoRequest,
-          @JsonKey(name: 'shared_by') final SharedBy? sharedBy,
-          @JsonKey(name: 'created_at') final DateTime? createdAt,
-          @JsonKey(name: 'updated_at') final DateTime? updatedAt}) =
-      _$SharedMatchImpl;
+  const factory _SharedMatch({
+    required final int id,
+    @JsonKey(name: 'video_request') final VideoRequest? videoRequest,
+    @JsonKey(name: 'shared_by') final SharedBy? sharedBy,
+    @JsonKey(name: 'created_at') final DateTime? createdAt,
+    @JsonKey(name: 'updated_at') final DateTime? updatedAt,
+  }) = _$SharedMatchImpl;
 
   factory _SharedMatch.fromJson(Map<String, dynamic> json) =
       _$SharedMatchImpl.fromJson;

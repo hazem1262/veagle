@@ -12,7 +12,8 @@ part of 'meta.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 Meta _$MetaFromJson(Map<String, dynamic> json) {
   return _Meta.fromJson(json);
@@ -43,11 +44,12 @@ abstract class $MetaCopyWith<$Res> {
   factory $MetaCopyWith(Meta value, $Res Function(Meta) then) =
       _$MetaCopyWithImpl<$Res, Meta>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'current_page') int? currentPage,
-      @JsonKey(name: 'last_page') int? lastPage,
-      @JsonKey(name: 'per_page') int? perPage,
-      @JsonKey(name: 'total') int? total});
+  $Res call({
+    @JsonKey(name: 'current_page') int? currentPage,
+    @JsonKey(name: 'last_page') int? lastPage,
+    @JsonKey(name: 'per_page') int? perPage,
+    @JsonKey(name: 'total') int? total,
+  });
 }
 
 /// @nodoc
@@ -70,39 +72,44 @@ class _$MetaCopyWithImpl<$Res, $Val extends Meta>
     Object? perPage = freezed,
     Object? total = freezed,
   }) {
-    return _then(_value.copyWith(
-      currentPage: freezed == currentPage
-          ? _value.currentPage
-          : currentPage // ignore: cast_nullable_to_non_nullable
-              as int?,
-      lastPage: freezed == lastPage
-          ? _value.lastPage
-          : lastPage // ignore: cast_nullable_to_non_nullable
-              as int?,
-      perPage: freezed == perPage
-          ? _value.perPage
-          : perPage // ignore: cast_nullable_to_non_nullable
-              as int?,
-      total: freezed == total
-          ? _value.total
-          : total // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            currentPage: freezed == currentPage
+                ? _value.currentPage
+                : currentPage // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            lastPage: freezed == lastPage
+                ? _value.lastPage
+                : lastPage // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            perPage: freezed == perPage
+                ? _value.perPage
+                : perPage // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            total: freezed == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$MetaImplCopyWith<$Res> implements $MetaCopyWith<$Res> {
   factory _$$MetaImplCopyWith(
-          _$MetaImpl value, $Res Function(_$MetaImpl) then) =
-      __$$MetaImplCopyWithImpl<$Res>;
+    _$MetaImpl value,
+    $Res Function(_$MetaImpl) then,
+  ) = __$$MetaImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'current_page') int? currentPage,
-      @JsonKey(name: 'last_page') int? lastPage,
-      @JsonKey(name: 'per_page') int? perPage,
-      @JsonKey(name: 'total') int? total});
+  $Res call({
+    @JsonKey(name: 'current_page') int? currentPage,
+    @JsonKey(name: 'last_page') int? lastPage,
+    @JsonKey(name: 'per_page') int? perPage,
+    @JsonKey(name: 'total') int? total,
+  });
 }
 
 /// @nodoc
@@ -110,7 +117,7 @@ class __$$MetaImplCopyWithImpl<$Res>
     extends _$MetaCopyWithImpl<$Res, _$MetaImpl>
     implements _$$MetaImplCopyWith<$Res> {
   __$$MetaImplCopyWithImpl(_$MetaImpl _value, $Res Function(_$MetaImpl) _then)
-      : super(_value, _then);
+    : super(_value, _then);
 
   /// Create a copy of Meta
   /// with the given fields replaced by the non-null parameter values.
@@ -122,35 +129,38 @@ class __$$MetaImplCopyWithImpl<$Res>
     Object? perPage = freezed,
     Object? total = freezed,
   }) {
-    return _then(_$MetaImpl(
-      currentPage: freezed == currentPage
-          ? _value.currentPage
-          : currentPage // ignore: cast_nullable_to_non_nullable
-              as int?,
-      lastPage: freezed == lastPage
-          ? _value.lastPage
-          : lastPage // ignore: cast_nullable_to_non_nullable
-              as int?,
-      perPage: freezed == perPage
-          ? _value.perPage
-          : perPage // ignore: cast_nullable_to_non_nullable
-              as int?,
-      total: freezed == total
-          ? _value.total
-          : total // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+    return _then(
+      _$MetaImpl(
+        currentPage: freezed == currentPage
+            ? _value.currentPage
+            : currentPage // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        lastPage: freezed == lastPage
+            ? _value.lastPage
+            : lastPage // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        perPage: freezed == perPage
+            ? _value.perPage
+            : perPage // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        total: freezed == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$MetaImpl implements _Meta {
-  const _$MetaImpl(
-      {@JsonKey(name: 'current_page') this.currentPage,
-      @JsonKey(name: 'last_page') this.lastPage,
-      @JsonKey(name: 'per_page') this.perPage,
-      @JsonKey(name: 'total') this.total});
+  const _$MetaImpl({
+    @JsonKey(name: 'current_page') this.currentPage,
+    @JsonKey(name: 'last_page') this.lastPage,
+    @JsonKey(name: 'per_page') this.perPage,
+    @JsonKey(name: 'total') this.total,
+  });
 
   factory _$MetaImpl.fromJson(Map<String, dynamic> json) =>
       _$$MetaImplFromJson(json);
@@ -201,18 +211,17 @@ class _$MetaImpl implements _Meta {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MetaImplToJson(
-      this,
-    );
+    return _$$MetaImplToJson(this);
   }
 }
 
 abstract class _Meta implements Meta {
-  const factory _Meta(
-      {@JsonKey(name: 'current_page') final int? currentPage,
-      @JsonKey(name: 'last_page') final int? lastPage,
-      @JsonKey(name: 'per_page') final int? perPage,
-      @JsonKey(name: 'total') final int? total}) = _$MetaImpl;
+  const factory _Meta({
+    @JsonKey(name: 'current_page') final int? currentPage,
+    @JsonKey(name: 'last_page') final int? lastPage,
+    @JsonKey(name: 'per_page') final int? perPage,
+    @JsonKey(name: 'total') final int? total,
+  }) = _$MetaImpl;
 
   factory _Meta.fromJson(Map<String, dynamic> json) = _$MetaImpl.fromJson;
 

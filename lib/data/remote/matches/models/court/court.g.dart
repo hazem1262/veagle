@@ -7,10 +7,10 @@ part of 'court.dart';
 // **************************************************************************
 
 _$CourtImpl _$$CourtImplFromJson(Map<String, dynamic> json) => _$CourtImpl(
-      id: (json['id'] as num).toInt(),
-      nameEn: json['name_en'] as String,
-      nameAr: json['name_ar'] as String,
-    );
+  id: (json['id'] as num).toInt(),
+  nameEn: json['name_en'] as String,
+  nameAr: json['name_ar'] as String,
+);
 
 Map<String, dynamic> _$$CourtImplToJson(_$CourtImpl instance) =>
     <String, dynamic>{

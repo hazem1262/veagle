@@ -11,6 +11,7 @@ import 'package:veagle/presentation/main/friends/widget/friends_empty_screen.dar
 import 'package:veagle/presentation/main/friends/widget/friends_search_row.dart';
 import 'package:veagle/presentation/main/friends/widget/search_friend_card.dart';
 import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 
@@ -60,11 +61,16 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                       const SizedBox(width: 8),
                       Text(LocaleKeys.friends.tr(), style: dmSansBold(color: Colors.white, fontSize: 24),),
                       const Spacer(),
-                      SvgPicture.asset(
-                        AppImages.message,
-                        colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
-                        width: 24,
-                        height: 24,
+                      GestureDetector(
+                        onTap: () {
+                          appRouter.navigate(const ChatListRoute());
+                        },
+                        child: SvgPicture.asset(
+                          AppImages.message,
+                          colorFilter: const ColorFilter.mode(AppColors.accentPrimary, BlendMode.srcIn),
+                          width: 24,
+                          height: 24,
+                        ),
                       ),
                     ],
                   ),

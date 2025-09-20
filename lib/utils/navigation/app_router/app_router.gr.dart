@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 // **************************************************************************
@@ -13,10 +14,7 @@ part of 'app_router.dart';
 /// [AuthScreen]
 class AuthRoute extends PageRouteInfo<void> {
   const AuthRoute({List<PageRouteInfo>? children})
-      : super(
-          AuthRoute.name,
-          initialChildren: children,
-        );
+    : super(AuthRoute.name, initialChildren: children);
 
   static const String name = 'AuthRoute';
 
@@ -29,13 +27,26 @@ class AuthRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ChatListScreen]
+class ChatListRoute extends PageRouteInfo<void> {
+  const ChatListRoute({List<PageRouteInfo>? children})
+    : super(ChatListRoute.name, initialChildren: children);
+
+  static const String name = 'ChatListRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ChatListScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [LoginScreen]
 class LoginRoute extends PageRouteInfo<void> {
   const LoginRoute({List<PageRouteInfo>? children})
-      : super(
-          LoginRoute.name,
-          initialChildren: children,
-        );
+    : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
@@ -55,21 +66,19 @@ class MainRoute extends PageRouteInfo<MainRouteArgs> {
     int initialRouteIndex = MainPageTabs.library,
     List<PageRouteInfo>? children,
   }) : super(
-          MainRoute.name,
-          args: MainRouteArgs(
-            key: key,
-            initialRouteIndex: initialRouteIndex,
-          ),
-          initialChildren: children,
-        );
+         MainRoute.name,
+         args: MainRouteArgs(key: key, initialRouteIndex: initialRouteIndex),
+         initialChildren: children,
+       );
 
   static const String name = 'MainRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args =
-          data.argsAs<MainRouteArgs>(orElse: () => const MainRouteArgs());
+      final args = data.argsAs<MainRouteArgs>(
+        orElse: () => const MainRouteArgs(),
+      );
       return MainScreen(
         key: args.key,
         initialRouteIndex: args.initialRouteIndex,
@@ -95,13 +104,47 @@ class MainRouteArgs {
 }
 
 /// generated route for
+/// [NewChatScreen]
+class NewChatRoute extends PageRouteInfo<NewChatRouteArgs> {
+  NewChatRoute({
+    Key? key,
+    required String friendUUID,
+    List<PageRouteInfo>? children,
+  }) : super(
+         NewChatRoute.name,
+         args: NewChatRouteArgs(key: key, friendUUID: friendUUID),
+         initialChildren: children,
+       );
+
+  static const String name = 'NewChatRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<NewChatRouteArgs>();
+      return NewChatScreen(key: args.key, friendUUID: args.friendUUID);
+    },
+  );
+}
+
+class NewChatRouteArgs {
+  const NewChatRouteArgs({this.key, required this.friendUUID});
+
+  final Key? key;
+
+  final String friendUUID;
+
+  @override
+  String toString() {
+    return 'NewChatRouteArgs{key: $key, friendUUID: $friendUUID}';
+  }
+}
+
+/// generated route for
 /// [SignupScreen]
 class SignupRoute extends PageRouteInfo<void> {
   const SignupRoute({List<PageRouteInfo>? children})
-      : super(
-          SignupRoute.name,
-          initialChildren: children,
-        );
+    : super(SignupRoute.name, initialChildren: children);
 
   static const String name = 'SignupRoute';
 
@@ -117,10 +160,7 @@ class SignupRoute extends PageRouteInfo<void> {
 /// [SplashScreen]
 class SplashRoute extends PageRouteInfo<void> {
   const SplashRoute({List<PageRouteInfo>? children})
-      : super(
-          SplashRoute.name,
-          initialChildren: children,
-        );
+    : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
@@ -140,13 +180,10 @@ class VideoContentRoute extends PageRouteInfo<VideoContentRouteArgs> {
     required String videoUrl,
     List<PageRouteInfo>? children,
   }) : super(
-          VideoContentRoute.name,
-          args: VideoContentRouteArgs(
-            key: key,
-            videoUrl: videoUrl,
-          ),
-          initialChildren: children,
-        );
+         VideoContentRoute.name,
+         args: VideoContentRouteArgs(key: key, videoUrl: videoUrl),
+         initialChildren: children,
+       );
 
   static const String name = 'VideoContentRoute';
 
@@ -154,19 +191,13 @@ class VideoContentRoute extends PageRouteInfo<VideoContentRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<VideoContentRouteArgs>();
-      return VideoContentScreen(
-        key: args.key,
-        videoUrl: args.videoUrl,
-      );
+      return VideoContentScreen(key: args.key, videoUrl: args.videoUrl);
     },
   );
 }
 
 class VideoContentRouteArgs {
-  const VideoContentRouteArgs({
-    this.key,
-    required this.videoUrl,
-  });
+  const VideoContentRouteArgs({this.key, required this.videoUrl});
 
   final Key? key;
 
@@ -187,14 +218,10 @@ class WebRouteRoute extends PageRouteInfo<WebRouteRouteArgs> {
     required Uri url,
     List<PageRouteInfo>? children,
   }) : super(
-          WebRouteRoute.name,
-          args: WebRouteRouteArgs(
-            key: key,
-            title: title,
-            url: url,
-          ),
-          initialChildren: children,
-        );
+         WebRouteRoute.name,
+         args: WebRouteRouteArgs(key: key, title: title, url: url),
+         initialChildren: children,
+       );
 
   static const String name = 'WebRouteRoute';
 
@@ -202,21 +229,13 @@ class WebRouteRoute extends PageRouteInfo<WebRouteRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<WebRouteRouteArgs>();
-      return WebPageScreen(
-        key: args.key,
-        title: args.title,
-        url: args.url,
-      );
+      return WebPageScreen(key: args.key, title: args.title, url: args.url);
     },
   );
 }
 
 class WebRouteRouteArgs {
-  const WebRouteRouteArgs({
-    this.key,
-    required this.title,
-    required this.url,
-  });
+  const WebRouteRouteArgs({this.key, required this.title, required this.url});
 
   final Key? key;
 

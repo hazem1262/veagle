@@ -12,7 +12,8 @@ part of 'notifications_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$NotificationsState {
@@ -33,16 +34,18 @@ mixin _$NotificationsState {
 /// @nodoc
 abstract class $NotificationsStateCopyWith<$Res> {
   factory $NotificationsStateCopyWith(
-          NotificationsState value, $Res Function(NotificationsState) then) =
-      _$NotificationsStateCopyWithImpl<$Res, NotificationsState>;
+    NotificationsState value,
+    $Res Function(NotificationsState) then,
+  ) = _$NotificationsStateCopyWithImpl<$Res, NotificationsState>;
   @useResult
-  $Res call(
-      {bool isLoading,
-      bool isLoadingMore,
-      bool hasMore,
-      List<Notification> notifications,
-      List<int> acceptedRequestsIds,
-      List<int> rejectedRequestsIds});
+  $Res call({
+    bool isLoading,
+    bool isLoadingMore,
+    bool hasMore,
+    List<Notification> notifications,
+    List<int> acceptedRequestsIds,
+    List<int> rejectedRequestsIds,
+  });
 }
 
 /// @nodoc
@@ -67,59 +70,65 @@ class _$NotificationsStateCopyWithImpl<$Res, $Val extends NotificationsState>
     Object? acceptedRequestsIds = null,
     Object? rejectedRequestsIds = null,
   }) {
-    return _then(_value.copyWith(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLoadingMore: null == isLoadingMore
-          ? _value.isLoadingMore
-          : isLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      hasMore: null == hasMore
-          ? _value.hasMore
-          : hasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      notifications: null == notifications
-          ? _value.notifications
-          : notifications // ignore: cast_nullable_to_non_nullable
-              as List<Notification>,
-      acceptedRequestsIds: null == acceptedRequestsIds
-          ? _value.acceptedRequestsIds
-          : acceptedRequestsIds // ignore: cast_nullable_to_non_nullable
-              as List<int>,
-      rejectedRequestsIds: null == rejectedRequestsIds
-          ? _value.rejectedRequestsIds
-          : rejectedRequestsIds // ignore: cast_nullable_to_non_nullable
-              as List<int>,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isLoading: null == isLoading
+                ? _value.isLoading
+                : isLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isLoadingMore: null == isLoadingMore
+                ? _value.isLoadingMore
+                : isLoadingMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            hasMore: null == hasMore
+                ? _value.hasMore
+                : hasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            notifications: null == notifications
+                ? _value.notifications
+                : notifications // ignore: cast_nullable_to_non_nullable
+                      as List<Notification>,
+            acceptedRequestsIds: null == acceptedRequestsIds
+                ? _value.acceptedRequestsIds
+                : acceptedRequestsIds // ignore: cast_nullable_to_non_nullable
+                      as List<int>,
+            rejectedRequestsIds: null == rejectedRequestsIds
+                ? _value.rejectedRequestsIds
+                : rejectedRequestsIds // ignore: cast_nullable_to_non_nullable
+                      as List<int>,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$NotificationsStateImplCopyWith<$Res>
     implements $NotificationsStateCopyWith<$Res> {
-  factory _$$NotificationsStateImplCopyWith(_$NotificationsStateImpl value,
-          $Res Function(_$NotificationsStateImpl) then) =
-      __$$NotificationsStateImplCopyWithImpl<$Res>;
+  factory _$$NotificationsStateImplCopyWith(
+    _$NotificationsStateImpl value,
+    $Res Function(_$NotificationsStateImpl) then,
+  ) = __$$NotificationsStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {bool isLoading,
-      bool isLoadingMore,
-      bool hasMore,
-      List<Notification> notifications,
-      List<int> acceptedRequestsIds,
-      List<int> rejectedRequestsIds});
+  $Res call({
+    bool isLoading,
+    bool isLoadingMore,
+    bool hasMore,
+    List<Notification> notifications,
+    List<int> acceptedRequestsIds,
+    List<int> rejectedRequestsIds,
+  });
 }
 
 /// @nodoc
 class __$$NotificationsStateImplCopyWithImpl<$Res>
     extends _$NotificationsStateCopyWithImpl<$Res, _$NotificationsStateImpl>
     implements _$$NotificationsStateImplCopyWith<$Res> {
-  __$$NotificationsStateImplCopyWithImpl(_$NotificationsStateImpl _value,
-      $Res Function(_$NotificationsStateImpl) _then)
-      : super(_value, _then);
+  __$$NotificationsStateImplCopyWithImpl(
+    _$NotificationsStateImpl _value,
+    $Res Function(_$NotificationsStateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
@@ -133,48 +142,50 @@ class __$$NotificationsStateImplCopyWithImpl<$Res>
     Object? acceptedRequestsIds = null,
     Object? rejectedRequestsIds = null,
   }) {
-    return _then(_$NotificationsStateImpl(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLoadingMore: null == isLoadingMore
-          ? _value.isLoadingMore
-          : isLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      hasMore: null == hasMore
-          ? _value.hasMore
-          : hasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      notifications: null == notifications
-          ? _value._notifications
-          : notifications // ignore: cast_nullable_to_non_nullable
-              as List<Notification>,
-      acceptedRequestsIds: null == acceptedRequestsIds
-          ? _value._acceptedRequestsIds
-          : acceptedRequestsIds // ignore: cast_nullable_to_non_nullable
-              as List<int>,
-      rejectedRequestsIds: null == rejectedRequestsIds
-          ? _value._rejectedRequestsIds
-          : rejectedRequestsIds // ignore: cast_nullable_to_non_nullable
-              as List<int>,
-    ));
+    return _then(
+      _$NotificationsStateImpl(
+        isLoading: null == isLoading
+            ? _value.isLoading
+            : isLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isLoadingMore: null == isLoadingMore
+            ? _value.isLoadingMore
+            : isLoadingMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        hasMore: null == hasMore
+            ? _value.hasMore
+            : hasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        notifications: null == notifications
+            ? _value._notifications
+            : notifications // ignore: cast_nullable_to_non_nullable
+                  as List<Notification>,
+        acceptedRequestsIds: null == acceptedRequestsIds
+            ? _value._acceptedRequestsIds
+            : acceptedRequestsIds // ignore: cast_nullable_to_non_nullable
+                  as List<int>,
+        rejectedRequestsIds: null == rejectedRequestsIds
+            ? _value._rejectedRequestsIds
+            : rejectedRequestsIds // ignore: cast_nullable_to_non_nullable
+                  as List<int>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$NotificationsStateImpl implements _NotificationsState {
-  const _$NotificationsStateImpl(
-      {this.isLoading = false,
-      this.isLoadingMore = false,
-      this.hasMore = false,
-      final List<Notification> notifications = const [],
-      final List<int> acceptedRequestsIds = const [],
-      final List<int> rejectedRequestsIds = const []})
-      : _notifications = notifications,
-        _acceptedRequestsIds = acceptedRequestsIds,
-        _rejectedRequestsIds = rejectedRequestsIds;
+  const _$NotificationsStateImpl({
+    this.isLoading = false,
+    this.isLoadingMore = false,
+    this.hasMore = false,
+    final List<Notification> notifications = const [],
+    final List<int> acceptedRequestsIds = const [],
+    final List<int> rejectedRequestsIds = const [],
+  }) : _notifications = notifications,
+       _acceptedRequestsIds = acceptedRequestsIds,
+       _rejectedRequestsIds = rejectedRequestsIds;
 
   @override
   @JsonKey()
@@ -229,23 +240,30 @@ class _$NotificationsStateImpl implements _NotificationsState {
             (identical(other.isLoadingMore, isLoadingMore) ||
                 other.isLoadingMore == isLoadingMore) &&
             (identical(other.hasMore, hasMore) || other.hasMore == hasMore) &&
-            const DeepCollectionEquality()
-                .equals(other._notifications, _notifications) &&
-            const DeepCollectionEquality()
-                .equals(other._acceptedRequestsIds, _acceptedRequestsIds) &&
-            const DeepCollectionEquality()
-                .equals(other._rejectedRequestsIds, _rejectedRequestsIds));
+            const DeepCollectionEquality().equals(
+              other._notifications,
+              _notifications,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._acceptedRequestsIds,
+              _acceptedRequestsIds,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._rejectedRequestsIds,
+              _rejectedRequestsIds,
+            ));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      isLoading,
-      isLoadingMore,
-      hasMore,
-      const DeepCollectionEquality().hash(_notifications),
-      const DeepCollectionEquality().hash(_acceptedRequestsIds),
-      const DeepCollectionEquality().hash(_rejectedRequestsIds));
+    runtimeType,
+    isLoading,
+    isLoadingMore,
+    hasMore,
+    const DeepCollectionEquality().hash(_notifications),
+    const DeepCollectionEquality().hash(_acceptedRequestsIds),
+    const DeepCollectionEquality().hash(_rejectedRequestsIds),
+  );
 
   /// Create a copy of NotificationsState
   /// with the given fields replaced by the non-null parameter values.
@@ -254,17 +272,20 @@ class _$NotificationsStateImpl implements _NotificationsState {
   @pragma('vm:prefer-inline')
   _$$NotificationsStateImplCopyWith<_$NotificationsStateImpl> get copyWith =>
       __$$NotificationsStateImplCopyWithImpl<_$NotificationsStateImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 }
 
 abstract class _NotificationsState implements NotificationsState {
-  const factory _NotificationsState(
-      {final bool isLoading,
-      final bool isLoadingMore,
-      final bool hasMore,
-      final List<Notification> notifications,
-      final List<int> acceptedRequestsIds,
-      final List<int> rejectedRequestsIds}) = _$NotificationsStateImpl;
+  const factory _NotificationsState({
+    final bool isLoading,
+    final bool isLoadingMore,
+    final bool hasMore,
+    final List<Notification> notifications,
+    final List<int> acceptedRequestsIds,
+    final List<int> rejectedRequestsIds,
+  }) = _$NotificationsStateImpl;
 
   @override
   bool get isLoading;

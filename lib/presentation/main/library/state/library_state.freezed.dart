@@ -12,7 +12,8 @@ part of 'library_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$LibraryState {
@@ -42,25 +43,27 @@ mixin _$LibraryState {
 /// @nodoc
 abstract class $LibraryStateCopyWith<$Res> {
   factory $LibraryStateCopyWith(
-          LibraryState value, $Res Function(LibraryState) then) =
-      _$LibraryStateCopyWithImpl<$Res, LibraryState>;
+    LibraryState value,
+    $Res Function(LibraryState) then,
+  ) = _$LibraryStateCopyWithImpl<$Res, LibraryState>;
   @useResult
-  $Res call(
-      {bool isMyMatchesLoading,
-      bool isMyMatchesLoadingMore,
-      bool isMyMatchesHasMore,
-      bool isSharedWithMeLoading,
-      bool isSharedWithMeLoadingMore,
-      bool isSharedWithMeHasMore,
-      List<Match> matches,
-      List<SharedMatch> sharedMatches,
-      String currentSegment,
-      bool isMyFriendsLoading,
-      bool isMyFriendsLoadingMore,
-      bool isMyFriendsHasMore,
-      List<Friend> myFriends,
-      List<Friend> selectedMyFriends,
-      bool isShareWithFriendsLoading});
+  $Res call({
+    bool isMyMatchesLoading,
+    bool isMyMatchesLoadingMore,
+    bool isMyMatchesHasMore,
+    bool isSharedWithMeLoading,
+    bool isSharedWithMeLoadingMore,
+    bool isSharedWithMeHasMore,
+    List<Match> matches,
+    List<SharedMatch> sharedMatches,
+    String currentSegment,
+    bool isMyFriendsLoading,
+    bool isMyFriendsLoadingMore,
+    bool isMyFriendsHasMore,
+    List<Friend> myFriends,
+    List<Friend> selectedMyFriends,
+    bool isShareWithFriendsLoading,
+  });
 }
 
 /// @nodoc
@@ -94,68 +97,71 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
     Object? selectedMyFriends = null,
     Object? isShareWithFriendsLoading = null,
   }) {
-    return _then(_value.copyWith(
-      isMyMatchesLoading: null == isMyMatchesLoading
-          ? _value.isMyMatchesLoading
-          : isMyMatchesLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyMatchesLoadingMore: null == isMyMatchesLoadingMore
-          ? _value.isMyMatchesLoadingMore
-          : isMyMatchesLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyMatchesHasMore: null == isMyMatchesHasMore
-          ? _value.isMyMatchesHasMore
-          : isMyMatchesHasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isSharedWithMeLoading: null == isSharedWithMeLoading
-          ? _value.isSharedWithMeLoading
-          : isSharedWithMeLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isSharedWithMeLoadingMore: null == isSharedWithMeLoadingMore
-          ? _value.isSharedWithMeLoadingMore
-          : isSharedWithMeLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isSharedWithMeHasMore: null == isSharedWithMeHasMore
-          ? _value.isSharedWithMeHasMore
-          : isSharedWithMeHasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      matches: null == matches
-          ? _value.matches
-          : matches // ignore: cast_nullable_to_non_nullable
-              as List<Match>,
-      sharedMatches: null == sharedMatches
-          ? _value.sharedMatches
-          : sharedMatches // ignore: cast_nullable_to_non_nullable
-              as List<SharedMatch>,
-      currentSegment: null == currentSegment
-          ? _value.currentSegment
-          : currentSegment // ignore: cast_nullable_to_non_nullable
-              as String,
-      isMyFriendsLoading: null == isMyFriendsLoading
-          ? _value.isMyFriendsLoading
-          : isMyFriendsLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyFriendsLoadingMore: null == isMyFriendsLoadingMore
-          ? _value.isMyFriendsLoadingMore
-          : isMyFriendsLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyFriendsHasMore: null == isMyFriendsHasMore
-          ? _value.isMyFriendsHasMore
-          : isMyFriendsHasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      myFriends: null == myFriends
-          ? _value.myFriends
-          : myFriends // ignore: cast_nullable_to_non_nullable
-              as List<Friend>,
-      selectedMyFriends: null == selectedMyFriends
-          ? _value.selectedMyFriends
-          : selectedMyFriends // ignore: cast_nullable_to_non_nullable
-              as List<Friend>,
-      isShareWithFriendsLoading: null == isShareWithFriendsLoading
-          ? _value.isShareWithFriendsLoading
-          : isShareWithFriendsLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isMyMatchesLoading: null == isMyMatchesLoading
+                ? _value.isMyMatchesLoading
+                : isMyMatchesLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isMyMatchesLoadingMore: null == isMyMatchesLoadingMore
+                ? _value.isMyMatchesLoadingMore
+                : isMyMatchesLoadingMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isMyMatchesHasMore: null == isMyMatchesHasMore
+                ? _value.isMyMatchesHasMore
+                : isMyMatchesHasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isSharedWithMeLoading: null == isSharedWithMeLoading
+                ? _value.isSharedWithMeLoading
+                : isSharedWithMeLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isSharedWithMeLoadingMore: null == isSharedWithMeLoadingMore
+                ? _value.isSharedWithMeLoadingMore
+                : isSharedWithMeLoadingMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isSharedWithMeHasMore: null == isSharedWithMeHasMore
+                ? _value.isSharedWithMeHasMore
+                : isSharedWithMeHasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            matches: null == matches
+                ? _value.matches
+                : matches // ignore: cast_nullable_to_non_nullable
+                      as List<Match>,
+            sharedMatches: null == sharedMatches
+                ? _value.sharedMatches
+                : sharedMatches // ignore: cast_nullable_to_non_nullable
+                      as List<SharedMatch>,
+            currentSegment: null == currentSegment
+                ? _value.currentSegment
+                : currentSegment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            isMyFriendsLoading: null == isMyFriendsLoading
+                ? _value.isMyFriendsLoading
+                : isMyFriendsLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isMyFriendsLoadingMore: null == isMyFriendsLoadingMore
+                ? _value.isMyFriendsLoadingMore
+                : isMyFriendsLoadingMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isMyFriendsHasMore: null == isMyFriendsHasMore
+                ? _value.isMyFriendsHasMore
+                : isMyFriendsHasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            myFriends: null == myFriends
+                ? _value.myFriends
+                : myFriends // ignore: cast_nullable_to_non_nullable
+                      as List<Friend>,
+            selectedMyFriends: null == selectedMyFriends
+                ? _value.selectedMyFriends
+                : selectedMyFriends // ignore: cast_nullable_to_non_nullable
+                      as List<Friend>,
+            isShareWithFriendsLoading: null == isShareWithFriendsLoading
+                ? _value.isShareWithFriendsLoading
+                : isShareWithFriendsLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -163,26 +169,28 @@ class _$LibraryStateCopyWithImpl<$Res, $Val extends LibraryState>
 abstract class _$$LibraryStateImplCopyWith<$Res>
     implements $LibraryStateCopyWith<$Res> {
   factory _$$LibraryStateImplCopyWith(
-          _$LibraryStateImpl value, $Res Function(_$LibraryStateImpl) then) =
-      __$$LibraryStateImplCopyWithImpl<$Res>;
+    _$LibraryStateImpl value,
+    $Res Function(_$LibraryStateImpl) then,
+  ) = __$$LibraryStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {bool isMyMatchesLoading,
-      bool isMyMatchesLoadingMore,
-      bool isMyMatchesHasMore,
-      bool isSharedWithMeLoading,
-      bool isSharedWithMeLoadingMore,
-      bool isSharedWithMeHasMore,
-      List<Match> matches,
-      List<SharedMatch> sharedMatches,
-      String currentSegment,
-      bool isMyFriendsLoading,
-      bool isMyFriendsLoadingMore,
-      bool isMyFriendsHasMore,
-      List<Friend> myFriends,
-      List<Friend> selectedMyFriends,
-      bool isShareWithFriendsLoading});
+  $Res call({
+    bool isMyMatchesLoading,
+    bool isMyMatchesLoadingMore,
+    bool isMyMatchesHasMore,
+    bool isSharedWithMeLoading,
+    bool isSharedWithMeLoadingMore,
+    bool isSharedWithMeHasMore,
+    List<Match> matches,
+    List<SharedMatch> sharedMatches,
+    String currentSegment,
+    bool isMyFriendsLoading,
+    bool isMyFriendsLoadingMore,
+    bool isMyFriendsHasMore,
+    List<Friend> myFriends,
+    List<Friend> selectedMyFriends,
+    bool isShareWithFriendsLoading,
+  });
 }
 
 /// @nodoc
@@ -190,8 +198,9 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
     extends _$LibraryStateCopyWithImpl<$Res, _$LibraryStateImpl>
     implements _$$LibraryStateImplCopyWith<$Res> {
   __$$LibraryStateImplCopyWithImpl(
-      _$LibraryStateImpl _value, $Res Function(_$LibraryStateImpl) _then)
-      : super(_value, _then);
+    _$LibraryStateImpl _value,
+    $Res Function(_$LibraryStateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -214,94 +223,96 @@ class __$$LibraryStateImplCopyWithImpl<$Res>
     Object? selectedMyFriends = null,
     Object? isShareWithFriendsLoading = null,
   }) {
-    return _then(_$LibraryStateImpl(
-      isMyMatchesLoading: null == isMyMatchesLoading
-          ? _value.isMyMatchesLoading
-          : isMyMatchesLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyMatchesLoadingMore: null == isMyMatchesLoadingMore
-          ? _value.isMyMatchesLoadingMore
-          : isMyMatchesLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyMatchesHasMore: null == isMyMatchesHasMore
-          ? _value.isMyMatchesHasMore
-          : isMyMatchesHasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isSharedWithMeLoading: null == isSharedWithMeLoading
-          ? _value.isSharedWithMeLoading
-          : isSharedWithMeLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isSharedWithMeLoadingMore: null == isSharedWithMeLoadingMore
-          ? _value.isSharedWithMeLoadingMore
-          : isSharedWithMeLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isSharedWithMeHasMore: null == isSharedWithMeHasMore
-          ? _value.isSharedWithMeHasMore
-          : isSharedWithMeHasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      matches: null == matches
-          ? _value._matches
-          : matches // ignore: cast_nullable_to_non_nullable
-              as List<Match>,
-      sharedMatches: null == sharedMatches
-          ? _value._sharedMatches
-          : sharedMatches // ignore: cast_nullable_to_non_nullable
-              as List<SharedMatch>,
-      currentSegment: null == currentSegment
-          ? _value.currentSegment
-          : currentSegment // ignore: cast_nullable_to_non_nullable
-              as String,
-      isMyFriendsLoading: null == isMyFriendsLoading
-          ? _value.isMyFriendsLoading
-          : isMyFriendsLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyFriendsLoadingMore: null == isMyFriendsLoadingMore
-          ? _value.isMyFriendsLoadingMore
-          : isMyFriendsLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isMyFriendsHasMore: null == isMyFriendsHasMore
-          ? _value.isMyFriendsHasMore
-          : isMyFriendsHasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      myFriends: null == myFriends
-          ? _value._myFriends
-          : myFriends // ignore: cast_nullable_to_non_nullable
-              as List<Friend>,
-      selectedMyFriends: null == selectedMyFriends
-          ? _value._selectedMyFriends
-          : selectedMyFriends // ignore: cast_nullable_to_non_nullable
-              as List<Friend>,
-      isShareWithFriendsLoading: null == isShareWithFriendsLoading
-          ? _value.isShareWithFriendsLoading
-          : isShareWithFriendsLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+    return _then(
+      _$LibraryStateImpl(
+        isMyMatchesLoading: null == isMyMatchesLoading
+            ? _value.isMyMatchesLoading
+            : isMyMatchesLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isMyMatchesLoadingMore: null == isMyMatchesLoadingMore
+            ? _value.isMyMatchesLoadingMore
+            : isMyMatchesLoadingMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isMyMatchesHasMore: null == isMyMatchesHasMore
+            ? _value.isMyMatchesHasMore
+            : isMyMatchesHasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isSharedWithMeLoading: null == isSharedWithMeLoading
+            ? _value.isSharedWithMeLoading
+            : isSharedWithMeLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isSharedWithMeLoadingMore: null == isSharedWithMeLoadingMore
+            ? _value.isSharedWithMeLoadingMore
+            : isSharedWithMeLoadingMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isSharedWithMeHasMore: null == isSharedWithMeHasMore
+            ? _value.isSharedWithMeHasMore
+            : isSharedWithMeHasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        matches: null == matches
+            ? _value._matches
+            : matches // ignore: cast_nullable_to_non_nullable
+                  as List<Match>,
+        sharedMatches: null == sharedMatches
+            ? _value._sharedMatches
+            : sharedMatches // ignore: cast_nullable_to_non_nullable
+                  as List<SharedMatch>,
+        currentSegment: null == currentSegment
+            ? _value.currentSegment
+            : currentSegment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isMyFriendsLoading: null == isMyFriendsLoading
+            ? _value.isMyFriendsLoading
+            : isMyFriendsLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isMyFriendsLoadingMore: null == isMyFriendsLoadingMore
+            ? _value.isMyFriendsLoadingMore
+            : isMyFriendsLoadingMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isMyFriendsHasMore: null == isMyFriendsHasMore
+            ? _value.isMyFriendsHasMore
+            : isMyFriendsHasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        myFriends: null == myFriends
+            ? _value._myFriends
+            : myFriends // ignore: cast_nullable_to_non_nullable
+                  as List<Friend>,
+        selectedMyFriends: null == selectedMyFriends
+            ? _value._selectedMyFriends
+            : selectedMyFriends // ignore: cast_nullable_to_non_nullable
+                  as List<Friend>,
+        isShareWithFriendsLoading: null == isShareWithFriendsLoading
+            ? _value.isShareWithFriendsLoading
+            : isShareWithFriendsLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$LibraryStateImpl implements _LibraryState {
-  const _$LibraryStateImpl(
-      {this.isMyMatchesLoading = false,
-      this.isMyMatchesLoadingMore = false,
-      this.isMyMatchesHasMore = false,
-      this.isSharedWithMeLoading = false,
-      this.isSharedWithMeLoadingMore = false,
-      this.isSharedWithMeHasMore = false,
-      final List<Match> matches = const [],
-      final List<SharedMatch> sharedMatches = const [],
-      this.currentSegment = LocaleKeys.myMatches,
-      this.isMyFriendsLoading = false,
-      this.isMyFriendsLoadingMore = false,
-      this.isMyFriendsHasMore = false,
-      final List<Friend> myFriends = const [],
-      final List<Friend> selectedMyFriends = const [],
-      this.isShareWithFriendsLoading = false})
-      : _matches = matches,
-        _sharedMatches = sharedMatches,
-        _myFriends = myFriends,
-        _selectedMyFriends = selectedMyFriends;
+  const _$LibraryStateImpl({
+    this.isMyMatchesLoading = false,
+    this.isMyMatchesLoadingMore = false,
+    this.isMyMatchesHasMore = false,
+    this.isSharedWithMeLoading = false,
+    this.isSharedWithMeLoadingMore = false,
+    this.isSharedWithMeHasMore = false,
+    final List<Match> matches = const [],
+    final List<SharedMatch> sharedMatches = const [],
+    this.currentSegment = LocaleKeys.myMatches,
+    this.isMyFriendsLoading = false,
+    this.isMyFriendsLoadingMore = false,
+    this.isMyFriendsHasMore = false,
+    final List<Friend> myFriends = const [],
+    final List<Friend> selectedMyFriends = const [],
+    this.isShareWithFriendsLoading = false,
+  }) : _matches = matches,
+       _sharedMatches = sharedMatches,
+       _myFriends = myFriends,
+       _selectedMyFriends = selectedMyFriends;
 
   @override
   @JsonKey()
@@ -392,14 +403,18 @@ class _$LibraryStateImpl implements _LibraryState {
                 other.isMyMatchesHasMore == isMyMatchesHasMore) &&
             (identical(other.isSharedWithMeLoading, isSharedWithMeLoading) ||
                 other.isSharedWithMeLoading == isSharedWithMeLoading) &&
-            (identical(other.isSharedWithMeLoadingMore,
-                    isSharedWithMeLoadingMore) ||
+            (identical(
+                  other.isSharedWithMeLoadingMore,
+                  isSharedWithMeLoadingMore,
+                ) ||
                 other.isSharedWithMeLoadingMore == isSharedWithMeLoadingMore) &&
             (identical(other.isSharedWithMeHasMore, isSharedWithMeHasMore) ||
                 other.isSharedWithMeHasMore == isSharedWithMeHasMore) &&
             const DeepCollectionEquality().equals(other._matches, _matches) &&
-            const DeepCollectionEquality()
-                .equals(other._sharedMatches, _sharedMatches) &&
+            const DeepCollectionEquality().equals(
+              other._sharedMatches,
+              _sharedMatches,
+            ) &&
             (identical(other.currentSegment, currentSegment) ||
                 other.currentSegment == currentSegment) &&
             (identical(other.isMyFriendsLoading, isMyFriendsLoading) ||
@@ -408,33 +423,40 @@ class _$LibraryStateImpl implements _LibraryState {
                 other.isMyFriendsLoadingMore == isMyFriendsLoadingMore) &&
             (identical(other.isMyFriendsHasMore, isMyFriendsHasMore) ||
                 other.isMyFriendsHasMore == isMyFriendsHasMore) &&
-            const DeepCollectionEquality()
-                .equals(other._myFriends, _myFriends) &&
-            const DeepCollectionEquality()
-                .equals(other._selectedMyFriends, _selectedMyFriends) &&
-            (identical(other.isShareWithFriendsLoading,
-                    isShareWithFriendsLoading) ||
+            const DeepCollectionEquality().equals(
+              other._myFriends,
+              _myFriends,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._selectedMyFriends,
+              _selectedMyFriends,
+            ) &&
+            (identical(
+                  other.isShareWithFriendsLoading,
+                  isShareWithFriendsLoading,
+                ) ||
                 other.isShareWithFriendsLoading == isShareWithFriendsLoading));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      isMyMatchesLoading,
-      isMyMatchesLoadingMore,
-      isMyMatchesHasMore,
-      isSharedWithMeLoading,
-      isSharedWithMeLoadingMore,
-      isSharedWithMeHasMore,
-      const DeepCollectionEquality().hash(_matches),
-      const DeepCollectionEquality().hash(_sharedMatches),
-      currentSegment,
-      isMyFriendsLoading,
-      isMyFriendsLoadingMore,
-      isMyFriendsHasMore,
-      const DeepCollectionEquality().hash(_myFriends),
-      const DeepCollectionEquality().hash(_selectedMyFriends),
-      isShareWithFriendsLoading);
+    runtimeType,
+    isMyMatchesLoading,
+    isMyMatchesLoadingMore,
+    isMyMatchesHasMore,
+    isSharedWithMeLoading,
+    isSharedWithMeLoadingMore,
+    isSharedWithMeHasMore,
+    const DeepCollectionEquality().hash(_matches),
+    const DeepCollectionEquality().hash(_sharedMatches),
+    currentSegment,
+    isMyFriendsLoading,
+    isMyFriendsLoadingMore,
+    isMyFriendsHasMore,
+    const DeepCollectionEquality().hash(_myFriends),
+    const DeepCollectionEquality().hash(_selectedMyFriends),
+    isShareWithFriendsLoading,
+  );
 
   /// Create a copy of LibraryState
   /// with the given fields replaced by the non-null parameter values.
@@ -446,22 +468,23 @@ class _$LibraryStateImpl implements _LibraryState {
 }
 
 abstract class _LibraryState implements LibraryState {
-  const factory _LibraryState(
-      {final bool isMyMatchesLoading,
-      final bool isMyMatchesLoadingMore,
-      final bool isMyMatchesHasMore,
-      final bool isSharedWithMeLoading,
-      final bool isSharedWithMeLoadingMore,
-      final bool isSharedWithMeHasMore,
-      final List<Match> matches,
-      final List<SharedMatch> sharedMatches,
-      final String currentSegment,
-      final bool isMyFriendsLoading,
-      final bool isMyFriendsLoadingMore,
-      final bool isMyFriendsHasMore,
-      final List<Friend> myFriends,
-      final List<Friend> selectedMyFriends,
-      final bool isShareWithFriendsLoading}) = _$LibraryStateImpl;
+  const factory _LibraryState({
+    final bool isMyMatchesLoading,
+    final bool isMyMatchesLoadingMore,
+    final bool isMyMatchesHasMore,
+    final bool isSharedWithMeLoading,
+    final bool isSharedWithMeLoadingMore,
+    final bool isSharedWithMeHasMore,
+    final List<Match> matches,
+    final List<SharedMatch> sharedMatches,
+    final String currentSegment,
+    final bool isMyFriendsLoading,
+    final bool isMyFriendsLoadingMore,
+    final bool isMyFriendsHasMore,
+    final List<Friend> myFriends,
+    final List<Friend> selectedMyFriends,
+    final bool isShareWithFriendsLoading,
+  }) = _$LibraryStateImpl;
 
   @override
   bool get isMyMatchesLoading;

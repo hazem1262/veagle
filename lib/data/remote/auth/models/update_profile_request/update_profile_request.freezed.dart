@@ -12,7 +12,8 @@ part of 'update_profile_request.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$UpdateProfileRequest {
@@ -32,22 +33,26 @@ mixin _$UpdateProfileRequest {
 
 /// @nodoc
 abstract class $UpdateProfileRequestCopyWith<$Res> {
-  factory $UpdateProfileRequestCopyWith(UpdateProfileRequest value,
-          $Res Function(UpdateProfileRequest) then) =
-      _$UpdateProfileRequestCopyWithImpl<$Res, UpdateProfileRequest>;
+  factory $UpdateProfileRequestCopyWith(
+    UpdateProfileRequest value,
+    $Res Function(UpdateProfileRequest) then,
+  ) = _$UpdateProfileRequestCopyWithImpl<$Res, UpdateProfileRequest>;
   @useResult
-  $Res call(
-      {String? name,
-      String? phone,
-      String? password,
-      String? passwordConfirmation,
-      String? profileImagePath,
-      String? language});
+  $Res call({
+    String? name,
+    String? phone,
+    String? password,
+    String? passwordConfirmation,
+    String? profileImagePath,
+    String? language,
+  });
 }
 
 /// @nodoc
-class _$UpdateProfileRequestCopyWithImpl<$Res,
-        $Val extends UpdateProfileRequest>
+class _$UpdateProfileRequestCopyWithImpl<
+  $Res,
+  $Val extends UpdateProfileRequest
+>
     implements $UpdateProfileRequestCopyWith<$Res> {
   _$UpdateProfileRequestCopyWithImpl(this._value, this._then);
 
@@ -68,59 +73,65 @@ class _$UpdateProfileRequestCopyWithImpl<$Res,
     Object? profileImagePath = freezed,
     Object? language = freezed,
   }) {
-    return _then(_value.copyWith(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      phone: freezed == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String?,
-      password: freezed == password
-          ? _value.password
-          : password // ignore: cast_nullable_to_non_nullable
-              as String?,
-      passwordConfirmation: freezed == passwordConfirmation
-          ? _value.passwordConfirmation
-          : passwordConfirmation // ignore: cast_nullable_to_non_nullable
-              as String?,
-      profileImagePath: freezed == profileImagePath
-          ? _value.profileImagePath
-          : profileImagePath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      language: freezed == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            phone: freezed == phone
+                ? _value.phone
+                : phone // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            password: freezed == password
+                ? _value.password
+                : password // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            passwordConfirmation: freezed == passwordConfirmation
+                ? _value.passwordConfirmation
+                : passwordConfirmation // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            profileImagePath: freezed == profileImagePath
+                ? _value.profileImagePath
+                : profileImagePath // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            language: freezed == language
+                ? _value.language
+                : language // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$UpdateProfileRequestImplCopyWith<$Res>
     implements $UpdateProfileRequestCopyWith<$Res> {
-  factory _$$UpdateProfileRequestImplCopyWith(_$UpdateProfileRequestImpl value,
-          $Res Function(_$UpdateProfileRequestImpl) then) =
-      __$$UpdateProfileRequestImplCopyWithImpl<$Res>;
+  factory _$$UpdateProfileRequestImplCopyWith(
+    _$UpdateProfileRequestImpl value,
+    $Res Function(_$UpdateProfileRequestImpl) then,
+  ) = __$$UpdateProfileRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {String? name,
-      String? phone,
-      String? password,
-      String? passwordConfirmation,
-      String? profileImagePath,
-      String? language});
+  $Res call({
+    String? name,
+    String? phone,
+    String? password,
+    String? passwordConfirmation,
+    String? profileImagePath,
+    String? language,
+  });
 }
 
 /// @nodoc
 class __$$UpdateProfileRequestImplCopyWithImpl<$Res>
     extends _$UpdateProfileRequestCopyWithImpl<$Res, _$UpdateProfileRequestImpl>
     implements _$$UpdateProfileRequestImplCopyWith<$Res> {
-  __$$UpdateProfileRequestImplCopyWithImpl(_$UpdateProfileRequestImpl _value,
-      $Res Function(_$UpdateProfileRequestImpl) _then)
-      : super(_value, _then);
+  __$$UpdateProfileRequestImplCopyWithImpl(
+    _$UpdateProfileRequestImpl _value,
+    $Res Function(_$UpdateProfileRequestImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of UpdateProfileRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -134,45 +145,48 @@ class __$$UpdateProfileRequestImplCopyWithImpl<$Res>
     Object? profileImagePath = freezed,
     Object? language = freezed,
   }) {
-    return _then(_$UpdateProfileRequestImpl(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      phone: freezed == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String?,
-      password: freezed == password
-          ? _value.password
-          : password // ignore: cast_nullable_to_non_nullable
-              as String?,
-      passwordConfirmation: freezed == passwordConfirmation
-          ? _value.passwordConfirmation
-          : passwordConfirmation // ignore: cast_nullable_to_non_nullable
-              as String?,
-      profileImagePath: freezed == profileImagePath
-          ? _value.profileImagePath
-          : profileImagePath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      language: freezed == language
-          ? _value.language
-          : language // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    return _then(
+      _$UpdateProfileRequestImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        phone: freezed == phone
+            ? _value.phone
+            : phone // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        password: freezed == password
+            ? _value.password
+            : password // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        passwordConfirmation: freezed == passwordConfirmation
+            ? _value.passwordConfirmation
+            : passwordConfirmation // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        profileImagePath: freezed == profileImagePath
+            ? _value.profileImagePath
+            : profileImagePath // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        language: freezed == language
+            ? _value.language
+            : language // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$UpdateProfileRequestImpl implements _UpdateProfileRequest {
-  const _$UpdateProfileRequestImpl(
-      {this.name = null,
-      this.phone = null,
-      this.password = null,
-      this.passwordConfirmation = null,
-      this.profileImagePath = null,
-      this.language = null});
+  const _$UpdateProfileRequestImpl({
+    this.name = null,
+    this.phone = null,
+    this.password = null,
+    this.passwordConfirmation = null,
+    this.profileImagePath = null,
+    this.language = null,
+  });
 
   @override
   @JsonKey()
@@ -216,8 +230,15 @@ class _$UpdateProfileRequestImpl implements _UpdateProfileRequest {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, name, phone, password,
-      passwordConfirmation, profileImagePath, language);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    phone,
+    password,
+    passwordConfirmation,
+    profileImagePath,
+    language,
+  );
 
   /// Create a copy of UpdateProfileRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -225,19 +246,22 @@ class _$UpdateProfileRequestImpl implements _UpdateProfileRequest {
   @override
   @pragma('vm:prefer-inline')
   _$$UpdateProfileRequestImplCopyWith<_$UpdateProfileRequestImpl>
-      get copyWith =>
-          __$$UpdateProfileRequestImplCopyWithImpl<_$UpdateProfileRequestImpl>(
-              this, _$identity);
+  get copyWith =>
+      __$$UpdateProfileRequestImplCopyWithImpl<_$UpdateProfileRequestImpl>(
+        this,
+        _$identity,
+      );
 }
 
 abstract class _UpdateProfileRequest implements UpdateProfileRequest {
-  const factory _UpdateProfileRequest(
-      {final String? name,
-      final String? phone,
-      final String? password,
-      final String? passwordConfirmation,
-      final String? profileImagePath,
-      final String? language}) = _$UpdateProfileRequestImpl;
+  const factory _UpdateProfileRequest({
+    final String? name,
+    final String? phone,
+    final String? password,
+    final String? passwordConfirmation,
+    final String? profileImagePath,
+    final String? language,
+  }) = _$UpdateProfileRequestImpl;
 
   @override
   String? get name;
@@ -257,5 +281,5 @@ abstract class _UpdateProfileRequest implements UpdateProfileRequest {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$UpdateProfileRequestImplCopyWith<_$UpdateProfileRequestImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }

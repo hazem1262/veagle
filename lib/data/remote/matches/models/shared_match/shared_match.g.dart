@@ -12,7 +12,8 @@ _$SharedMatchImpl _$$SharedMatchImplFromJson(Map<String, dynamic> json) =>
       videoRequest: json['video_request'] == null
           ? null
           : VideoRequest.fromJson(
-              json['video_request'] as Map<String, dynamic>),
+              json['video_request'] as Map<String, dynamic>,
+            ),
       sharedBy: json['shared_by'] == null
           ? null
           : SharedBy.fromJson(json['shared_by'] as Map<String, dynamic>),

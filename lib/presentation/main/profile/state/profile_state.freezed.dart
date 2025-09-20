@@ -12,7 +12,8 @@ part of 'profile_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$ProfileState {
@@ -30,8 +31,9 @@ mixin _$ProfileState {
 /// @nodoc
 abstract class $ProfileStateCopyWith<$Res> {
   factory $ProfileStateCopyWith(
-          ProfileState value, $Res Function(ProfileState) then) =
-      _$ProfileStateCopyWithImpl<$Res, ProfileState>;
+    ProfileState value,
+    $Res Function(ProfileState) then,
+  ) = _$ProfileStateCopyWithImpl<$Res, ProfileState>;
   @useResult
   $Res call({bool isLoading, bool isUpdateProfileLoading, User? user});
 
@@ -57,20 +59,23 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState>
     Object? isUpdateProfileLoading = null,
     Object? user = freezed,
   }) {
-    return _then(_value.copyWith(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isUpdateProfileLoading: null == isUpdateProfileLoading
-          ? _value.isUpdateProfileLoading
-          : isUpdateProfileLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      user: freezed == user
-          ? _value.user
-          : user // ignore: cast_nullable_to_non_nullable
-              as User?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isLoading: null == isLoading
+                ? _value.isLoading
+                : isLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isUpdateProfileLoading: null == isUpdateProfileLoading
+                ? _value.isUpdateProfileLoading
+                : isUpdateProfileLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            user: freezed == user
+                ? _value.user
+                : user // ignore: cast_nullable_to_non_nullable
+                      as User?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of ProfileState
@@ -92,8 +97,9 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState>
 abstract class _$$ProfileStateImplCopyWith<$Res>
     implements $ProfileStateCopyWith<$Res> {
   factory _$$ProfileStateImplCopyWith(
-          _$ProfileStateImpl value, $Res Function(_$ProfileStateImpl) then) =
-      __$$ProfileStateImplCopyWithImpl<$Res>;
+    _$ProfileStateImpl value,
+    $Res Function(_$ProfileStateImpl) then,
+  ) = __$$ProfileStateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool isLoading, bool isUpdateProfileLoading, User? user});
@@ -107,8 +113,9 @@ class __$$ProfileStateImplCopyWithImpl<$Res>
     extends _$ProfileStateCopyWithImpl<$Res, _$ProfileStateImpl>
     implements _$$ProfileStateImplCopyWith<$Res> {
   __$$ProfileStateImplCopyWithImpl(
-      _$ProfileStateImpl _value, $Res Function(_$ProfileStateImpl) _then)
-      : super(_value, _then);
+    _$ProfileStateImpl _value,
+    $Res Function(_$ProfileStateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -119,30 +126,33 @@ class __$$ProfileStateImplCopyWithImpl<$Res>
     Object? isUpdateProfileLoading = null,
     Object? user = freezed,
   }) {
-    return _then(_$ProfileStateImpl(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isUpdateProfileLoading: null == isUpdateProfileLoading
-          ? _value.isUpdateProfileLoading
-          : isUpdateProfileLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      user: freezed == user
-          ? _value.user
-          : user // ignore: cast_nullable_to_non_nullable
-              as User?,
-    ));
+    return _then(
+      _$ProfileStateImpl(
+        isLoading: null == isLoading
+            ? _value.isLoading
+            : isLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isUpdateProfileLoading: null == isUpdateProfileLoading
+            ? _value.isUpdateProfileLoading
+            : isUpdateProfileLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        user: freezed == user
+            ? _value.user
+            : user // ignore: cast_nullable_to_non_nullable
+                  as User?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$ProfileStateImpl implements _ProfileState {
-  const _$ProfileStateImpl(
-      {this.isLoading = false,
-      this.isUpdateProfileLoading = false,
-      this.user = null});
+  const _$ProfileStateImpl({
+    this.isLoading = false,
+    this.isUpdateProfileLoading = false,
+    this.user = null,
+  });
 
   @override
   @JsonKey()
@@ -185,10 +195,11 @@ class _$ProfileStateImpl implements _ProfileState {
 }
 
 abstract class _ProfileState implements ProfileState {
-  const factory _ProfileState(
-      {final bool isLoading,
-      final bool isUpdateProfileLoading,
-      final User? user}) = _$ProfileStateImpl;
+  const factory _ProfileState({
+    final bool isLoading,
+    final bool isUpdateProfileLoading,
+    final User? user,
+  }) = _$ProfileStateImpl;
 
   @override
   bool get isLoading;

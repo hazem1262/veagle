@@ -11,12 +11,15 @@ _$NetworkRequestImpl _$$NetworkRequestImplFromJson(Map<String, dynamic> json) =>
       url: json['url'] as String,
       method: $enumDecode(_$RequestMethodEnumMap, json['method']),
       data: json['data'],
-      requestDataType: $enumDecodeNullable(
-              _$RequestDataTypeEnumMap, json['requestDataType']) ??
+      requestDataType:
+          $enumDecodeNullable(
+            _$RequestDataTypeEnumMap,
+            json['requestDataType'],
+          ) ??
           RequestDataType.json,
       responseType:
           $enumDecodeNullable(_$ResponseTypeEnumMap, json['responseType']) ??
-              ResponseType.json,
+          ResponseType.json,
       queryParams: (json['queryParams'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, e as String),
       ),
@@ -24,16 +27,16 @@ _$NetworkRequestImpl _$$NetworkRequestImplFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$$NetworkRequestImplToJson(
-        _$NetworkRequestImpl instance) =>
-    <String, dynamic>{
-      'url': instance.url,
-      'method': _$RequestMethodEnumMap[instance.method]!,
-      'data': instance.data,
-      'requestDataType': _$RequestDataTypeEnumMap[instance.requestDataType]!,
-      'responseType': _$ResponseTypeEnumMap[instance.responseType]!,
-      'queryParams': instance.queryParams,
-      'headers': instance.headers,
-    };
+  _$NetworkRequestImpl instance,
+) => <String, dynamic>{
+  'url': instance.url,
+  'method': _$RequestMethodEnumMap[instance.method]!,
+  'data': instance.data,
+  'requestDataType': _$RequestDataTypeEnumMap[instance.requestDataType]!,
+  'responseType': _$ResponseTypeEnumMap[instance.responseType]!,
+  'queryParams': instance.queryParams,
+  'headers': instance.headers,
+};
 
 const _$RequestMethodEnumMap = {
   RequestMethod.get: 'get',

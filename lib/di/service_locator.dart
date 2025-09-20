@@ -9,6 +9,8 @@ import 'package:veagle/data/remote/matches/matches_repository.dart';
 import 'package:veagle/data/remote/notifications/i_notifications_repository.dart';
 import 'package:veagle/data/remote/notifications/notifications_repository.dart';
 import 'package:veagle/data/utils/network_manager.dart';
+import 'package:veagle/utils/chat/chat_sdk_contract.dart' show ChatSdkContract;
+import 'package:veagle/utils/chat/get_stream_sdk.dart' show GetStreamSdk;
 
 final getIt = GetIt.instance;
 
@@ -20,5 +22,6 @@ class ServiceLocator {
     getIt.registerLazySingleton<INotificationsRepository>(() => NotificationsRepository());
     getIt.registerLazySingleton<IMatchesRepository>(() => MatchesRepository());
     getIt.registerLazySingleton<SharedPrefsManager>(() => SharedPrefsManager()..init());
+    getIt.registerLazySingleton<ChatSdkContract>(() => GetStreamSdk());
   }
 }

@@ -12,7 +12,8 @@ part of 'notification.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 Notification _$NotificationFromJson(Map<String, dynamic> json) {
   return _Notification.fromJson(json);
@@ -48,17 +49,19 @@ mixin _$Notification {
 /// @nodoc
 abstract class $NotificationCopyWith<$Res> {
   factory $NotificationCopyWith(
-          Notification value, $Res Function(Notification) then) =
-      _$NotificationCopyWithImpl<$Res, Notification>;
+    Notification value,
+    $Res Function(Notification) then,
+  ) = _$NotificationCopyWithImpl<$Res, Notification>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'id') int id,
-      @JsonKey(name: 'type') String? type,
-      @JsonKey(name: 'title') String? title,
-      @JsonKey(name: 'body') String? body,
-      @JsonKey(name: 'data') Map<String, dynamic>? data,
-      @JsonKey(name: 'is_read') bool? isRead,
-      @JsonKey(name: 'created_at') DateTime? createdAt});
+  $Res call({
+    @JsonKey(name: 'id') int id,
+    @JsonKey(name: 'type') String? type,
+    @JsonKey(name: 'title') String? title,
+    @JsonKey(name: 'body') String? body,
+    @JsonKey(name: 'data') Map<String, dynamic>? data,
+    @JsonKey(name: 'is_read') bool? isRead,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  });
 }
 
 /// @nodoc
@@ -84,36 +87,39 @@ class _$NotificationCopyWithImpl<$Res, $Val extends Notification>
     Object? isRead = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      type: freezed == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      title: freezed == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String?,
-      body: freezed == body
-          ? _value.body
-          : body // ignore: cast_nullable_to_non_nullable
-              as String?,
-      data: freezed == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as Map<String, dynamic>?,
-      isRead: freezed == isRead
-          ? _value.isRead
-          : isRead // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            title: freezed == title
+                ? _value.title
+                : title // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            body: freezed == body
+                ? _value.body
+                : body // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            data: freezed == data
+                ? _value.data
+                : data // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+            isRead: freezed == isRead
+                ? _value.isRead
+                : isRead // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -121,18 +127,20 @@ class _$NotificationCopyWithImpl<$Res, $Val extends Notification>
 abstract class _$$NotificationImplCopyWith<$Res>
     implements $NotificationCopyWith<$Res> {
   factory _$$NotificationImplCopyWith(
-          _$NotificationImpl value, $Res Function(_$NotificationImpl) then) =
-      __$$NotificationImplCopyWithImpl<$Res>;
+    _$NotificationImpl value,
+    $Res Function(_$NotificationImpl) then,
+  ) = __$$NotificationImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'id') int id,
-      @JsonKey(name: 'type') String? type,
-      @JsonKey(name: 'title') String? title,
-      @JsonKey(name: 'body') String? body,
-      @JsonKey(name: 'data') Map<String, dynamic>? data,
-      @JsonKey(name: 'is_read') bool? isRead,
-      @JsonKey(name: 'created_at') DateTime? createdAt});
+  $Res call({
+    @JsonKey(name: 'id') int id,
+    @JsonKey(name: 'type') String? type,
+    @JsonKey(name: 'title') String? title,
+    @JsonKey(name: 'body') String? body,
+    @JsonKey(name: 'data') Map<String, dynamic>? data,
+    @JsonKey(name: 'is_read') bool? isRead,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  });
 }
 
 /// @nodoc
@@ -140,8 +148,9 @@ class __$$NotificationImplCopyWithImpl<$Res>
     extends _$NotificationCopyWithImpl<$Res, _$NotificationImpl>
     implements _$$NotificationImplCopyWith<$Res> {
   __$$NotificationImplCopyWithImpl(
-      _$NotificationImpl _value, $Res Function(_$NotificationImpl) _then)
-      : super(_value, _then);
+    _$NotificationImpl _value,
+    $Res Function(_$NotificationImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of Notification
   /// with the given fields replaced by the non-null parameter values.
@@ -156,51 +165,53 @@ class __$$NotificationImplCopyWithImpl<$Res>
     Object? isRead = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(_$NotificationImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      type: freezed == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      title: freezed == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String?,
-      body: freezed == body
-          ? _value.body
-          : body // ignore: cast_nullable_to_non_nullable
-              as String?,
-      data: freezed == data
-          ? _value._data
-          : data // ignore: cast_nullable_to_non_nullable
-              as Map<String, dynamic>?,
-      isRead: freezed == isRead
-          ? _value.isRead
-          : isRead // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ));
+    return _then(
+      _$NotificationImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        title: freezed == title
+            ? _value.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        body: freezed == body
+            ? _value.body
+            : body // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        data: freezed == data
+            ? _value._data
+            : data // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+        isRead: freezed == isRead
+            ? _value.isRead
+            : isRead // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$NotificationImpl implements _Notification {
-  const _$NotificationImpl(
-      {@JsonKey(name: 'id') required this.id,
-      @JsonKey(name: 'type') this.type,
-      @JsonKey(name: 'title') this.title,
-      @JsonKey(name: 'body') this.body,
-      @JsonKey(name: 'data') final Map<String, dynamic>? data,
-      @JsonKey(name: 'is_read') this.isRead,
-      @JsonKey(name: 'created_at') this.createdAt})
-      : _data = data;
+  const _$NotificationImpl({
+    @JsonKey(name: 'id') required this.id,
+    @JsonKey(name: 'type') this.type,
+    @JsonKey(name: 'title') this.title,
+    @JsonKey(name: 'body') this.body,
+    @JsonKey(name: 'data') final Map<String, dynamic>? data,
+    @JsonKey(name: 'is_read') this.isRead,
+    @JsonKey(name: 'created_at') this.createdAt,
+  }) : _data = data;
 
   factory _$NotificationImpl.fromJson(Map<String, dynamic> json) =>
       _$$NotificationImplFromJson(json);
@@ -257,8 +268,16 @@ class _$NotificationImpl implements _Notification {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, type, title, body,
-      const DeepCollectionEquality().hash(_data), isRead, createdAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    type,
+    title,
+    body,
+    const DeepCollectionEquality().hash(_data),
+    isRead,
+    createdAt,
+  );
 
   /// Create a copy of Notification
   /// with the given fields replaced by the non-null parameter values.
@@ -270,22 +289,20 @@ class _$NotificationImpl implements _Notification {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$NotificationImplToJson(
-      this,
-    );
+    return _$$NotificationImplToJson(this);
   }
 }
 
 abstract class _Notification implements Notification {
-  const factory _Notification(
-          {@JsonKey(name: 'id') required final int id,
-          @JsonKey(name: 'type') final String? type,
-          @JsonKey(name: 'title') final String? title,
-          @JsonKey(name: 'body') final String? body,
-          @JsonKey(name: 'data') final Map<String, dynamic>? data,
-          @JsonKey(name: 'is_read') final bool? isRead,
-          @JsonKey(name: 'created_at') final DateTime? createdAt}) =
-      _$NotificationImpl;
+  const factory _Notification({
+    @JsonKey(name: 'id') required final int id,
+    @JsonKey(name: 'type') final String? type,
+    @JsonKey(name: 'title') final String? title,
+    @JsonKey(name: 'body') final String? body,
+    @JsonKey(name: 'data') final Map<String, dynamic>? data,
+    @JsonKey(name: 'is_read') final bool? isRead,
+    @JsonKey(name: 'created_at') final DateTime? createdAt,
+  }) = _$NotificationImpl;
 
   factory _Notification.fromJson(Map<String, dynamic> json) =
       _$NotificationImpl.fromJson;

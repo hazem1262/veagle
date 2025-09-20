@@ -12,7 +12,8 @@ part of 'api_error.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 ApiError _$ApiErrorFromJson(Map<String, dynamic> json) {
   return _ApiError.fromJson(json);
@@ -43,11 +44,12 @@ abstract class $ApiErrorCopyWith<$Res> {
   factory $ApiErrorCopyWith(ApiError value, $Res Function(ApiError) then) =
       _$ApiErrorCopyWithImpl<$Res, ApiError>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'Code') int? code,
-      @JsonKey(name: 'Title') String? title,
-      @JsonKey(name: 'Message') String? message,
-      Map<String, dynamic>? errors});
+  $Res call({
+    @JsonKey(name: 'Code') int? code,
+    @JsonKey(name: 'Title') String? title,
+    @JsonKey(name: 'Message') String? message,
+    Map<String, dynamic>? errors,
+  });
 }
 
 /// @nodoc
@@ -70,24 +72,27 @@ class _$ApiErrorCopyWithImpl<$Res, $Val extends ApiError>
     Object? message = freezed,
     Object? errors = freezed,
   }) {
-    return _then(_value.copyWith(
-      code: freezed == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as int?,
-      title: freezed == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String?,
-      message: freezed == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String?,
-      errors: freezed == errors
-          ? _value.errors
-          : errors // ignore: cast_nullable_to_non_nullable
-              as Map<String, dynamic>?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            code: freezed == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            title: freezed == title
+                ? _value.title
+                : title // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            message: freezed == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            errors: freezed == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -95,15 +100,17 @@ class _$ApiErrorCopyWithImpl<$Res, $Val extends ApiError>
 abstract class _$$ApiErrorImplCopyWith<$Res>
     implements $ApiErrorCopyWith<$Res> {
   factory _$$ApiErrorImplCopyWith(
-          _$ApiErrorImpl value, $Res Function(_$ApiErrorImpl) then) =
-      __$$ApiErrorImplCopyWithImpl<$Res>;
+    _$ApiErrorImpl value,
+    $Res Function(_$ApiErrorImpl) then,
+  ) = __$$ApiErrorImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'Code') int? code,
-      @JsonKey(name: 'Title') String? title,
-      @JsonKey(name: 'Message') String? message,
-      Map<String, dynamic>? errors});
+  $Res call({
+    @JsonKey(name: 'Code') int? code,
+    @JsonKey(name: 'Title') String? title,
+    @JsonKey(name: 'Message') String? message,
+    Map<String, dynamic>? errors,
+  });
 }
 
 /// @nodoc
@@ -111,8 +118,9 @@ class __$$ApiErrorImplCopyWithImpl<$Res>
     extends _$ApiErrorCopyWithImpl<$Res, _$ApiErrorImpl>
     implements _$$ApiErrorImplCopyWith<$Res> {
   __$$ApiErrorImplCopyWithImpl(
-      _$ApiErrorImpl _value, $Res Function(_$ApiErrorImpl) _then)
-      : super(_value, _then);
+    _$ApiErrorImpl _value,
+    $Res Function(_$ApiErrorImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of ApiError
   /// with the given fields replaced by the non-null parameter values.
@@ -124,36 +132,38 @@ class __$$ApiErrorImplCopyWithImpl<$Res>
     Object? message = freezed,
     Object? errors = freezed,
   }) {
-    return _then(_$ApiErrorImpl(
-      code: freezed == code
-          ? _value.code
-          : code // ignore: cast_nullable_to_non_nullable
-              as int?,
-      title: freezed == title
-          ? _value.title
-          : title // ignore: cast_nullable_to_non_nullable
-              as String?,
-      message: freezed == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String?,
-      errors: freezed == errors
-          ? _value._errors
-          : errors // ignore: cast_nullable_to_non_nullable
-              as Map<String, dynamic>?,
-    ));
+    return _then(
+      _$ApiErrorImpl(
+        code: freezed == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        title: freezed == title
+            ? _value.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        message: freezed == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        errors: freezed == errors
+            ? _value._errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$ApiErrorImpl implements _ApiError {
-  const _$ApiErrorImpl(
-      {@JsonKey(name: 'Code') this.code,
-      @JsonKey(name: 'Title') this.title,
-      @JsonKey(name: 'Message') this.message,
-      final Map<String, dynamic>? errors})
-      : _errors = errors;
+  const _$ApiErrorImpl({
+    @JsonKey(name: 'Code') this.code,
+    @JsonKey(name: 'Title') this.title,
+    @JsonKey(name: 'Message') this.message,
+    final Map<String, dynamic>? errors,
+  }) : _errors = errors;
 
   factory _$ApiErrorImpl.fromJson(Map<String, dynamic> json) =>
       _$$ApiErrorImplFromJson(json);
@@ -195,8 +205,13 @@ class _$ApiErrorImpl implements _ApiError {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, code, title, message,
-      const DeepCollectionEquality().hash(_errors));
+  int get hashCode => Object.hash(
+    runtimeType,
+    code,
+    title,
+    message,
+    const DeepCollectionEquality().hash(_errors),
+  );
 
   /// Create a copy of ApiError
   /// with the given fields replaced by the non-null parameter values.
@@ -208,18 +223,17 @@ class _$ApiErrorImpl implements _ApiError {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ApiErrorImplToJson(
-      this,
-    );
+    return _$$ApiErrorImplToJson(this);
   }
 }
 
 abstract class _ApiError implements ApiError {
-  const factory _ApiError(
-      {@JsonKey(name: 'Code') final int? code,
-      @JsonKey(name: 'Title') final String? title,
-      @JsonKey(name: 'Message') final String? message,
-      final Map<String, dynamic>? errors}) = _$ApiErrorImpl;
+  const factory _ApiError({
+    @JsonKey(name: 'Code') final int? code,
+    @JsonKey(name: 'Title') final String? title,
+    @JsonKey(name: 'Message') final String? message,
+    final Map<String, dynamic>? errors,
+  }) = _$ApiErrorImpl;
 
   factory _ApiError.fromJson(Map<String, dynamic> json) =
       _$ApiErrorImpl.fromJson;

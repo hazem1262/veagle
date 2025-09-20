@@ -12,7 +12,8 @@ part of 'match.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 Match _$MatchFromJson(Map<String, dynamic> json) {
   return _Match.fromJson(json);
@@ -48,14 +49,15 @@ abstract class $MatchCopyWith<$Res> {
   factory $MatchCopyWith(Match value, $Res Function(Match) then) =
       _$MatchCopyWithImpl<$Res, Match>;
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'court') Court? court,
-      @JsonKey(name: 'combined_video_path') String? videoPath,
-      @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
-      @JsonKey(name: 'start_date') DateTime? startDate,
-      @JsonKey(name: 'end_date') DateTime? endDate,
-      @JsonKey(name: 'created_at') DateTime? createdAt});
+  $Res call({
+    int id,
+    @JsonKey(name: 'court') Court? court,
+    @JsonKey(name: 'combined_video_path') String? videoPath,
+    @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
+    @JsonKey(name: 'start_date') DateTime? startDate,
+    @JsonKey(name: 'end_date') DateTime? endDate,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  });
 
   $CourtCopyWith<$Res>? get court;
 }
@@ -83,36 +85,39 @@ class _$MatchCopyWithImpl<$Res, $Val extends Match>
     Object? endDate = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      court: freezed == court
-          ? _value.court
-          : court // ignore: cast_nullable_to_non_nullable
-              as Court?,
-      videoPath: freezed == videoPath
-          ? _value.videoPath
-          : videoPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      thumbnailPath: freezed == thumbnailPath
-          ? _value.thumbnailPath
-          : thumbnailPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      startDate: freezed == startDate
-          ? _value.startDate
-          : startDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      endDate: freezed == endDate
-          ? _value.endDate
-          : endDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            court: freezed == court
+                ? _value.court
+                : court // ignore: cast_nullable_to_non_nullable
+                      as Court?,
+            videoPath: freezed == videoPath
+                ? _value.videoPath
+                : videoPath // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            thumbnailPath: freezed == thumbnailPath
+                ? _value.thumbnailPath
+                : thumbnailPath // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            startDate: freezed == startDate
+                ? _value.startDate
+                : startDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            endDate: freezed == endDate
+                ? _value.endDate
+                : endDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of Match
@@ -133,18 +138,20 @@ class _$MatchCopyWithImpl<$Res, $Val extends Match>
 /// @nodoc
 abstract class _$$MatchImplCopyWith<$Res> implements $MatchCopyWith<$Res> {
   factory _$$MatchImplCopyWith(
-          _$MatchImpl value, $Res Function(_$MatchImpl) then) =
-      __$$MatchImplCopyWithImpl<$Res>;
+    _$MatchImpl value,
+    $Res Function(_$MatchImpl) then,
+  ) = __$$MatchImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'court') Court? court,
-      @JsonKey(name: 'combined_video_path') String? videoPath,
-      @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
-      @JsonKey(name: 'start_date') DateTime? startDate,
-      @JsonKey(name: 'end_date') DateTime? endDate,
-      @JsonKey(name: 'created_at') DateTime? createdAt});
+  $Res call({
+    int id,
+    @JsonKey(name: 'court') Court? court,
+    @JsonKey(name: 'combined_video_path') String? videoPath,
+    @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
+    @JsonKey(name: 'start_date') DateTime? startDate,
+    @JsonKey(name: 'end_date') DateTime? endDate,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  });
 
   @override
   $CourtCopyWith<$Res>? get court;
@@ -155,8 +162,9 @@ class __$$MatchImplCopyWithImpl<$Res>
     extends _$MatchCopyWithImpl<$Res, _$MatchImpl>
     implements _$$MatchImplCopyWith<$Res> {
   __$$MatchImplCopyWithImpl(
-      _$MatchImpl _value, $Res Function(_$MatchImpl) _then)
-      : super(_value, _then);
+    _$MatchImpl _value,
+    $Res Function(_$MatchImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of Match
   /// with the given fields replaced by the non-null parameter values.
@@ -171,50 +179,53 @@ class __$$MatchImplCopyWithImpl<$Res>
     Object? endDate = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(_$MatchImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      court: freezed == court
-          ? _value.court
-          : court // ignore: cast_nullable_to_non_nullable
-              as Court?,
-      videoPath: freezed == videoPath
-          ? _value.videoPath
-          : videoPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      thumbnailPath: freezed == thumbnailPath
-          ? _value.thumbnailPath
-          : thumbnailPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      startDate: freezed == startDate
-          ? _value.startDate
-          : startDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      endDate: freezed == endDate
-          ? _value.endDate
-          : endDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ));
+    return _then(
+      _$MatchImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        court: freezed == court
+            ? _value.court
+            : court // ignore: cast_nullable_to_non_nullable
+                  as Court?,
+        videoPath: freezed == videoPath
+            ? _value.videoPath
+            : videoPath // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        thumbnailPath: freezed == thumbnailPath
+            ? _value.thumbnailPath
+            : thumbnailPath // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        startDate: freezed == startDate
+            ? _value.startDate
+            : startDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        endDate: freezed == endDate
+            ? _value.endDate
+            : endDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$MatchImpl implements _Match {
-  const _$MatchImpl(
-      {required this.id,
-      @JsonKey(name: 'court') this.court,
-      @JsonKey(name: 'combined_video_path') this.videoPath,
-      @JsonKey(name: 'thumbnail_path') this.thumbnailPath,
-      @JsonKey(name: 'start_date') this.startDate,
-      @JsonKey(name: 'end_date') this.endDate,
-      @JsonKey(name: 'created_at') this.createdAt});
+  const _$MatchImpl({
+    required this.id,
+    @JsonKey(name: 'court') this.court,
+    @JsonKey(name: 'combined_video_path') this.videoPath,
+    @JsonKey(name: 'thumbnail_path') this.thumbnailPath,
+    @JsonKey(name: 'start_date') this.startDate,
+    @JsonKey(name: 'end_date') this.endDate,
+    @JsonKey(name: 'created_at') this.createdAt,
+  });
 
   factory _$MatchImpl.fromJson(Map<String, dynamic> json) =>
       _$$MatchImplFromJson(json);
@@ -265,8 +276,16 @@ class _$MatchImpl implements _Match {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, court, videoPath,
-      thumbnailPath, startDate, endDate, createdAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    court,
+    videoPath,
+    thumbnailPath,
+    startDate,
+    endDate,
+    createdAt,
+  );
 
   /// Create a copy of Match
   /// with the given fields replaced by the non-null parameter values.
@@ -278,21 +297,20 @@ class _$MatchImpl implements _Match {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MatchImplToJson(
-      this,
-    );
+    return _$$MatchImplToJson(this);
   }
 }
 
 abstract class _Match implements Match {
-  const factory _Match(
-      {required final int id,
-      @JsonKey(name: 'court') final Court? court,
-      @JsonKey(name: 'combined_video_path') final String? videoPath,
-      @JsonKey(name: 'thumbnail_path') final String? thumbnailPath,
-      @JsonKey(name: 'start_date') final DateTime? startDate,
-      @JsonKey(name: 'end_date') final DateTime? endDate,
-      @JsonKey(name: 'created_at') final DateTime? createdAt}) = _$MatchImpl;
+  const factory _Match({
+    required final int id,
+    @JsonKey(name: 'court') final Court? court,
+    @JsonKey(name: 'combined_video_path') final String? videoPath,
+    @JsonKey(name: 'thumbnail_path') final String? thumbnailPath,
+    @JsonKey(name: 'start_date') final DateTime? startDate,
+    @JsonKey(name: 'end_date') final DateTime? endDate,
+    @JsonKey(name: 'created_at') final DateTime? createdAt,
+  }) = _$MatchImpl;
 
   factory _Match.fromJson(Map<String, dynamic> json) = _$MatchImpl.fromJson;
 

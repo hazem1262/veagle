@@ -12,7 +12,8 @@ part of 'register_request.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 RegisterRequest _$RegisterRequestFromJson(Map<String, dynamic> json) {
   return _RegisterRequest.fromJson(json);
@@ -44,15 +45,17 @@ mixin _$RegisterRequest {
 /// @nodoc
 abstract class $RegisterRequestCopyWith<$Res> {
   factory $RegisterRequestCopyWith(
-          RegisterRequest value, $Res Function(RegisterRequest) then) =
-      _$RegisterRequestCopyWithImpl<$Res, RegisterRequest>;
+    RegisterRequest value,
+    $Res Function(RegisterRequest) then,
+  ) = _$RegisterRequestCopyWithImpl<$Res, RegisterRequest>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'phone') String phone,
-      @JsonKey(name: 'name') String name,
-      @JsonKey(name: 'email') String email,
-      @JsonKey(name: 'password') String password,
-      @JsonKey(name: 'password_confirmation') String passwordConfirmation});
+  $Res call({
+    @JsonKey(name: 'phone') String phone,
+    @JsonKey(name: 'name') String name,
+    @JsonKey(name: 'email') String email,
+    @JsonKey(name: 'password') String password,
+    @JsonKey(name: 'password_confirmation') String passwordConfirmation,
+  });
 }
 
 /// @nodoc
@@ -76,45 +79,50 @@ class _$RegisterRequestCopyWithImpl<$Res, $Val extends RegisterRequest>
     Object? password = null,
     Object? passwordConfirmation = null,
   }) {
-    return _then(_value.copyWith(
-      phone: null == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      email: null == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String,
-      password: null == password
-          ? _value.password
-          : password // ignore: cast_nullable_to_non_nullable
-              as String,
-      passwordConfirmation: null == passwordConfirmation
-          ? _value.passwordConfirmation
-          : passwordConfirmation // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            phone: null == phone
+                ? _value.phone
+                : phone // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            email: null == email
+                ? _value.email
+                : email // ignore: cast_nullable_to_non_nullable
+                      as String,
+            password: null == password
+                ? _value.password
+                : password // ignore: cast_nullable_to_non_nullable
+                      as String,
+            passwordConfirmation: null == passwordConfirmation
+                ? _value.passwordConfirmation
+                : passwordConfirmation // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$RegisterRequestImplCopyWith<$Res>
     implements $RegisterRequestCopyWith<$Res> {
-  factory _$$RegisterRequestImplCopyWith(_$RegisterRequestImpl value,
-          $Res Function(_$RegisterRequestImpl) then) =
-      __$$RegisterRequestImplCopyWithImpl<$Res>;
+  factory _$$RegisterRequestImplCopyWith(
+    _$RegisterRequestImpl value,
+    $Res Function(_$RegisterRequestImpl) then,
+  ) = __$$RegisterRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'phone') String phone,
-      @JsonKey(name: 'name') String name,
-      @JsonKey(name: 'email') String email,
-      @JsonKey(name: 'password') String password,
-      @JsonKey(name: 'password_confirmation') String passwordConfirmation});
+  $Res call({
+    @JsonKey(name: 'phone') String phone,
+    @JsonKey(name: 'name') String name,
+    @JsonKey(name: 'email') String email,
+    @JsonKey(name: 'password') String password,
+    @JsonKey(name: 'password_confirmation') String passwordConfirmation,
+  });
 }
 
 /// @nodoc
@@ -122,8 +130,9 @@ class __$$RegisterRequestImplCopyWithImpl<$Res>
     extends _$RegisterRequestCopyWithImpl<$Res, _$RegisterRequestImpl>
     implements _$$RegisterRequestImplCopyWith<$Res> {
   __$$RegisterRequestImplCopyWithImpl(
-      _$RegisterRequestImpl _value, $Res Function(_$RegisterRequestImpl) _then)
-      : super(_value, _then);
+    _$RegisterRequestImpl _value,
+    $Res Function(_$RegisterRequestImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of RegisterRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -136,41 +145,43 @@ class __$$RegisterRequestImplCopyWithImpl<$Res>
     Object? password = null,
     Object? passwordConfirmation = null,
   }) {
-    return _then(_$RegisterRequestImpl(
-      phone: null == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      email: null == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String,
-      password: null == password
-          ? _value.password
-          : password // ignore: cast_nullable_to_non_nullable
-              as String,
-      passwordConfirmation: null == passwordConfirmation
-          ? _value.passwordConfirmation
-          : passwordConfirmation // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$RegisterRequestImpl(
+        phone: null == phone
+            ? _value.phone
+            : phone // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        email: null == email
+            ? _value.email
+            : email // ignore: cast_nullable_to_non_nullable
+                  as String,
+        password: null == password
+            ? _value.password
+            : password // ignore: cast_nullable_to_non_nullable
+                  as String,
+        passwordConfirmation: null == passwordConfirmation
+            ? _value.passwordConfirmation
+            : passwordConfirmation // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$RegisterRequestImpl implements _RegisterRequest {
-  const _$RegisterRequestImpl(
-      {@JsonKey(name: 'phone') required this.phone,
-      @JsonKey(name: 'name') required this.name,
-      @JsonKey(name: 'email') required this.email,
-      @JsonKey(name: 'password') required this.password,
-      @JsonKey(name: 'password_confirmation')
-      required this.passwordConfirmation});
+  const _$RegisterRequestImpl({
+    @JsonKey(name: 'phone') required this.phone,
+    @JsonKey(name: 'name') required this.name,
+    @JsonKey(name: 'email') required this.email,
+    @JsonKey(name: 'password') required this.password,
+    @JsonKey(name: 'password_confirmation') required this.passwordConfirmation,
+  });
 
   factory _$RegisterRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$RegisterRequestImplFromJson(json);
@@ -213,7 +224,13 @@ class _$RegisterRequestImpl implements _RegisterRequest {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-      runtimeType, phone, name, email, password, passwordConfirmation);
+    runtimeType,
+    phone,
+    name,
+    email,
+    password,
+    passwordConfirmation,
+  );
 
   /// Create a copy of RegisterRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -222,24 +239,25 @@ class _$RegisterRequestImpl implements _RegisterRequest {
   @pragma('vm:prefer-inline')
   _$$RegisterRequestImplCopyWith<_$RegisterRequestImpl> get copyWith =>
       __$$RegisterRequestImplCopyWithImpl<_$RegisterRequestImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$RegisterRequestImplToJson(
-      this,
-    );
+    return _$$RegisterRequestImplToJson(this);
   }
 }
 
 abstract class _RegisterRequest implements RegisterRequest {
-  const factory _RegisterRequest(
-      {@JsonKey(name: 'phone') required final String phone,
-      @JsonKey(name: 'name') required final String name,
-      @JsonKey(name: 'email') required final String email,
-      @JsonKey(name: 'password') required final String password,
-      @JsonKey(name: 'password_confirmation')
-      required final String passwordConfirmation}) = _$RegisterRequestImpl;
+  const factory _RegisterRequest({
+    @JsonKey(name: 'phone') required final String phone,
+    @JsonKey(name: 'name') required final String name,
+    @JsonKey(name: 'email') required final String email,
+    @JsonKey(name: 'password') required final String password,
+    @JsonKey(name: 'password_confirmation')
+    required final String passwordConfirmation,
+  }) = _$RegisterRequestImpl;
 
   factory _RegisterRequest.fromJson(Map<String, dynamic> json) =
       _$RegisterRequestImpl.fromJson;

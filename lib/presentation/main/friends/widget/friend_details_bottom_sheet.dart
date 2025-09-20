@@ -12,7 +12,6 @@ import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/utils.dart';
 
-
 void showFriendDetailsBottomSheet({required Friend friend}) {
   showModalBottomSheet(
     context: appRouter.navigatorKey.currentContext!,
@@ -101,7 +100,8 @@ class FriendDetailsBottomSheetContent extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: VeagleSolidButton(
                   onPressed: () {
-
+                    appRouter.maybePop();
+                    appRouter.navigate(NewChatRoute(friendUUID: friend.uuid??''));
                   },
                   title: LocaleKeys.message.tr(),
                   width: double.infinity,

@@ -12,7 +12,8 @@ part of 'video_request.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 VideoRequest _$VideoRequestFromJson(Map<String, dynamic> json) {
   return _VideoRequest.fromJson(json);
@@ -47,17 +48,19 @@ mixin _$VideoRequest {
 /// @nodoc
 abstract class $VideoRequestCopyWith<$Res> {
   factory $VideoRequestCopyWith(
-          VideoRequest value, $Res Function(VideoRequest) then) =
-      _$VideoRequestCopyWithImpl<$Res, VideoRequest>;
+    VideoRequest value,
+    $Res Function(VideoRequest) then,
+  ) = _$VideoRequestCopyWithImpl<$Res, VideoRequest>;
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'court') Court? court,
-      @JsonKey(name: 'combined_video_path') String? combinedVideoPath,
-      @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
-      @JsonKey(name: 'start_date') DateTime? startDate,
-      @JsonKey(name: 'end_date') DateTime? endDate,
-      @JsonKey(name: 'created_at') DateTime? createdAt});
+  $Res call({
+    int id,
+    @JsonKey(name: 'court') Court? court,
+    @JsonKey(name: 'combined_video_path') String? combinedVideoPath,
+    @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
+    @JsonKey(name: 'start_date') DateTime? startDate,
+    @JsonKey(name: 'end_date') DateTime? endDate,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  });
 
   $CourtCopyWith<$Res>? get court;
 }
@@ -85,36 +88,39 @@ class _$VideoRequestCopyWithImpl<$Res, $Val extends VideoRequest>
     Object? endDate = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      court: freezed == court
-          ? _value.court
-          : court // ignore: cast_nullable_to_non_nullable
-              as Court?,
-      combinedVideoPath: freezed == combinedVideoPath
-          ? _value.combinedVideoPath
-          : combinedVideoPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      thumbnailPath: freezed == thumbnailPath
-          ? _value.thumbnailPath
-          : thumbnailPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      startDate: freezed == startDate
-          ? _value.startDate
-          : startDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      endDate: freezed == endDate
-          ? _value.endDate
-          : endDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            court: freezed == court
+                ? _value.court
+                : court // ignore: cast_nullable_to_non_nullable
+                      as Court?,
+            combinedVideoPath: freezed == combinedVideoPath
+                ? _value.combinedVideoPath
+                : combinedVideoPath // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            thumbnailPath: freezed == thumbnailPath
+                ? _value.thumbnailPath
+                : thumbnailPath // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            startDate: freezed == startDate
+                ? _value.startDate
+                : startDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            endDate: freezed == endDate
+                ? _value.endDate
+                : endDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of VideoRequest
@@ -136,18 +142,20 @@ class _$VideoRequestCopyWithImpl<$Res, $Val extends VideoRequest>
 abstract class _$$VideoRequestImplCopyWith<$Res>
     implements $VideoRequestCopyWith<$Res> {
   factory _$$VideoRequestImplCopyWith(
-          _$VideoRequestImpl value, $Res Function(_$VideoRequestImpl) then) =
-      __$$VideoRequestImplCopyWithImpl<$Res>;
+    _$VideoRequestImpl value,
+    $Res Function(_$VideoRequestImpl) then,
+  ) = __$$VideoRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'court') Court? court,
-      @JsonKey(name: 'combined_video_path') String? combinedVideoPath,
-      @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
-      @JsonKey(name: 'start_date') DateTime? startDate,
-      @JsonKey(name: 'end_date') DateTime? endDate,
-      @JsonKey(name: 'created_at') DateTime? createdAt});
+  $Res call({
+    int id,
+    @JsonKey(name: 'court') Court? court,
+    @JsonKey(name: 'combined_video_path') String? combinedVideoPath,
+    @JsonKey(name: 'thumbnail_path') String? thumbnailPath,
+    @JsonKey(name: 'start_date') DateTime? startDate,
+    @JsonKey(name: 'end_date') DateTime? endDate,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  });
 
   @override
   $CourtCopyWith<$Res>? get court;
@@ -158,8 +166,9 @@ class __$$VideoRequestImplCopyWithImpl<$Res>
     extends _$VideoRequestCopyWithImpl<$Res, _$VideoRequestImpl>
     implements _$$VideoRequestImplCopyWith<$Res> {
   __$$VideoRequestImplCopyWithImpl(
-      _$VideoRequestImpl _value, $Res Function(_$VideoRequestImpl) _then)
-      : super(_value, _then);
+    _$VideoRequestImpl _value,
+    $Res Function(_$VideoRequestImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of VideoRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -174,50 +183,53 @@ class __$$VideoRequestImplCopyWithImpl<$Res>
     Object? endDate = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(_$VideoRequestImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      court: freezed == court
-          ? _value.court
-          : court // ignore: cast_nullable_to_non_nullable
-              as Court?,
-      combinedVideoPath: freezed == combinedVideoPath
-          ? _value.combinedVideoPath
-          : combinedVideoPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      thumbnailPath: freezed == thumbnailPath
-          ? _value.thumbnailPath
-          : thumbnailPath // ignore: cast_nullable_to_non_nullable
-              as String?,
-      startDate: freezed == startDate
-          ? _value.startDate
-          : startDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      endDate: freezed == endDate
-          ? _value.endDate
-          : endDate // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ));
+    return _then(
+      _$VideoRequestImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        court: freezed == court
+            ? _value.court
+            : court // ignore: cast_nullable_to_non_nullable
+                  as Court?,
+        combinedVideoPath: freezed == combinedVideoPath
+            ? _value.combinedVideoPath
+            : combinedVideoPath // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        thumbnailPath: freezed == thumbnailPath
+            ? _value.thumbnailPath
+            : thumbnailPath // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        startDate: freezed == startDate
+            ? _value.startDate
+            : startDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        endDate: freezed == endDate
+            ? _value.endDate
+            : endDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$VideoRequestImpl implements _VideoRequest {
-  const _$VideoRequestImpl(
-      {required this.id,
-      @JsonKey(name: 'court') this.court,
-      @JsonKey(name: 'combined_video_path') this.combinedVideoPath,
-      @JsonKey(name: 'thumbnail_path') this.thumbnailPath,
-      @JsonKey(name: 'start_date') this.startDate,
-      @JsonKey(name: 'end_date') this.endDate,
-      @JsonKey(name: 'created_at') this.createdAt});
+  const _$VideoRequestImpl({
+    required this.id,
+    @JsonKey(name: 'court') this.court,
+    @JsonKey(name: 'combined_video_path') this.combinedVideoPath,
+    @JsonKey(name: 'thumbnail_path') this.thumbnailPath,
+    @JsonKey(name: 'start_date') this.startDate,
+    @JsonKey(name: 'end_date') this.endDate,
+    @JsonKey(name: 'created_at') this.createdAt,
+  });
 
   factory _$VideoRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$VideoRequestImplFromJson(json);
@@ -268,8 +280,16 @@ class _$VideoRequestImpl implements _VideoRequest {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, court, combinedVideoPath,
-      thumbnailPath, startDate, endDate, createdAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    court,
+    combinedVideoPath,
+    thumbnailPath,
+    startDate,
+    endDate,
+    createdAt,
+  );
 
   /// Create a copy of VideoRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -281,22 +301,20 @@ class _$VideoRequestImpl implements _VideoRequest {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$VideoRequestImplToJson(
-      this,
-    );
+    return _$$VideoRequestImplToJson(this);
   }
 }
 
 abstract class _VideoRequest implements VideoRequest {
-  const factory _VideoRequest(
-          {required final int id,
-          @JsonKey(name: 'court') final Court? court,
-          @JsonKey(name: 'combined_video_path') final String? combinedVideoPath,
-          @JsonKey(name: 'thumbnail_path') final String? thumbnailPath,
-          @JsonKey(name: 'start_date') final DateTime? startDate,
-          @JsonKey(name: 'end_date') final DateTime? endDate,
-          @JsonKey(name: 'created_at') final DateTime? createdAt}) =
-      _$VideoRequestImpl;
+  const factory _VideoRequest({
+    required final int id,
+    @JsonKey(name: 'court') final Court? court,
+    @JsonKey(name: 'combined_video_path') final String? combinedVideoPath,
+    @JsonKey(name: 'thumbnail_path') final String? thumbnailPath,
+    @JsonKey(name: 'start_date') final DateTime? startDate,
+    @JsonKey(name: 'end_date') final DateTime? endDate,
+    @JsonKey(name: 'created_at') final DateTime? createdAt,
+  }) = _$VideoRequestImpl;
 
   factory _VideoRequest.fromJson(Map<String, dynamic> json) =
       _$VideoRequestImpl.fromJson;

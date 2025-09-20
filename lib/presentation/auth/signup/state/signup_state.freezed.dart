@@ -12,7 +12,8 @@ part of 'signup_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$SignupState {
@@ -30,8 +31,9 @@ mixin _$SignupState {
 /// @nodoc
 abstract class $SignupStateCopyWith<$Res> {
   factory $SignupStateCopyWith(
-          SignupState value, $Res Function(SignupState) then) =
-      _$SignupStateCopyWithImpl<$Res, SignupState>;
+    SignupState value,
+    $Res Function(SignupState) then,
+  ) = _$SignupStateCopyWithImpl<$Res, SignupState>;
   @useResult
   $Res call({bool isLoading, bool showPassword, bool showConfirmPassword});
 }
@@ -55,20 +57,23 @@ class _$SignupStateCopyWithImpl<$Res, $Val extends SignupState>
     Object? showPassword = null,
     Object? showConfirmPassword = null,
   }) {
-    return _then(_value.copyWith(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      showPassword: null == showPassword
-          ? _value.showPassword
-          : showPassword // ignore: cast_nullable_to_non_nullable
-              as bool,
-      showConfirmPassword: null == showConfirmPassword
-          ? _value.showConfirmPassword
-          : showConfirmPassword // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isLoading: null == isLoading
+                ? _value.isLoading
+                : isLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            showPassword: null == showPassword
+                ? _value.showPassword
+                : showPassword // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            showConfirmPassword: null == showConfirmPassword
+                ? _value.showConfirmPassword
+                : showConfirmPassword // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -76,8 +81,9 @@ class _$SignupStateCopyWithImpl<$Res, $Val extends SignupState>
 abstract class _$$SignupStateImplCopyWith<$Res>
     implements $SignupStateCopyWith<$Res> {
   factory _$$SignupStateImplCopyWith(
-          _$SignupStateImpl value, $Res Function(_$SignupStateImpl) then) =
-      __$$SignupStateImplCopyWithImpl<$Res>;
+    _$SignupStateImpl value,
+    $Res Function(_$SignupStateImpl) then,
+  ) = __$$SignupStateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool isLoading, bool showPassword, bool showConfirmPassword});
@@ -88,8 +94,9 @@ class __$$SignupStateImplCopyWithImpl<$Res>
     extends _$SignupStateCopyWithImpl<$Res, _$SignupStateImpl>
     implements _$$SignupStateImplCopyWith<$Res> {
   __$$SignupStateImplCopyWithImpl(
-      _$SignupStateImpl _value, $Res Function(_$SignupStateImpl) _then)
-      : super(_value, _then);
+    _$SignupStateImpl _value,
+    $Res Function(_$SignupStateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of SignupState
   /// with the given fields replaced by the non-null parameter values.
@@ -100,30 +107,33 @@ class __$$SignupStateImplCopyWithImpl<$Res>
     Object? showPassword = null,
     Object? showConfirmPassword = null,
   }) {
-    return _then(_$SignupStateImpl(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      showPassword: null == showPassword
-          ? _value.showPassword
-          : showPassword // ignore: cast_nullable_to_non_nullable
-              as bool,
-      showConfirmPassword: null == showConfirmPassword
-          ? _value.showConfirmPassword
-          : showConfirmPassword // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+    return _then(
+      _$SignupStateImpl(
+        isLoading: null == isLoading
+            ? _value.isLoading
+            : isLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        showPassword: null == showPassword
+            ? _value.showPassword
+            : showPassword // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        showConfirmPassword: null == showConfirmPassword
+            ? _value.showConfirmPassword
+            : showConfirmPassword // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$SignupStateImpl implements _SignupState {
-  const _$SignupStateImpl(
-      {this.isLoading = false,
-      this.showPassword = false,
-      this.showConfirmPassword = false});
+  const _$SignupStateImpl({
+    this.isLoading = false,
+    this.showPassword = false,
+    this.showConfirmPassword = false,
+  });
 
   @override
   @JsonKey()
@@ -167,10 +177,11 @@ class _$SignupStateImpl implements _SignupState {
 }
 
 abstract class _SignupState implements SignupState {
-  const factory _SignupState(
-      {final bool isLoading,
-      final bool showPassword,
-      final bool showConfirmPassword}) = _$SignupStateImpl;
+  const factory _SignupState({
+    final bool isLoading,
+    final bool showPassword,
+    final bool showConfirmPassword,
+  }) = _$SignupStateImpl;
 
   @override
   bool get isLoading;

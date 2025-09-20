@@ -12,7 +12,8 @@ part of 'friends_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$FriendsState {
@@ -34,17 +35,19 @@ mixin _$FriendsState {
 /// @nodoc
 abstract class $FriendsStateCopyWith<$Res> {
   factory $FriendsStateCopyWith(
-          FriendsState value, $Res Function(FriendsState) then) =
-      _$FriendsStateCopyWithImpl<$Res, FriendsState>;
+    FriendsState value,
+    $Res Function(FriendsState) then,
+  ) = _$FriendsStateCopyWithImpl<$Res, FriendsState>;
   @useResult
-  $Res call(
-      {bool isLoading,
-      bool isLoadingMore,
-      bool hasMore,
-      List<Friend> friends,
-      bool isSearchLoading,
-      Friend? searchedFriend,
-      bool isSentRequestLoading});
+  $Res call({
+    bool isLoading,
+    bool isLoadingMore,
+    bool hasMore,
+    List<Friend> friends,
+    bool isSearchLoading,
+    Friend? searchedFriend,
+    bool isSentRequestLoading,
+  });
 
   $FriendCopyWith<$Res>? get searchedFriend;
 }
@@ -72,36 +75,39 @@ class _$FriendsStateCopyWithImpl<$Res, $Val extends FriendsState>
     Object? searchedFriend = freezed,
     Object? isSentRequestLoading = null,
   }) {
-    return _then(_value.copyWith(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLoadingMore: null == isLoadingMore
-          ? _value.isLoadingMore
-          : isLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      hasMore: null == hasMore
-          ? _value.hasMore
-          : hasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      friends: null == friends
-          ? _value.friends
-          : friends // ignore: cast_nullable_to_non_nullable
-              as List<Friend>,
-      isSearchLoading: null == isSearchLoading
-          ? _value.isSearchLoading
-          : isSearchLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      searchedFriend: freezed == searchedFriend
-          ? _value.searchedFriend
-          : searchedFriend // ignore: cast_nullable_to_non_nullable
-              as Friend?,
-      isSentRequestLoading: null == isSentRequestLoading
-          ? _value.isSentRequestLoading
-          : isSentRequestLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            isLoading: null == isLoading
+                ? _value.isLoading
+                : isLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isLoadingMore: null == isLoadingMore
+                ? _value.isLoadingMore
+                : isLoadingMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            hasMore: null == hasMore
+                ? _value.hasMore
+                : hasMore // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            friends: null == friends
+                ? _value.friends
+                : friends // ignore: cast_nullable_to_non_nullable
+                      as List<Friend>,
+            isSearchLoading: null == isSearchLoading
+                ? _value.isSearchLoading
+                : isSearchLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            searchedFriend: freezed == searchedFriend
+                ? _value.searchedFriend
+                : searchedFriend // ignore: cast_nullable_to_non_nullable
+                      as Friend?,
+            isSentRequestLoading: null == isSentRequestLoading
+                ? _value.isSentRequestLoading
+                : isSentRequestLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of FriendsState
@@ -123,18 +129,20 @@ class _$FriendsStateCopyWithImpl<$Res, $Val extends FriendsState>
 abstract class _$$FriendsStateImplCopyWith<$Res>
     implements $FriendsStateCopyWith<$Res> {
   factory _$$FriendsStateImplCopyWith(
-          _$FriendsStateImpl value, $Res Function(_$FriendsStateImpl) then) =
-      __$$FriendsStateImplCopyWithImpl<$Res>;
+    _$FriendsStateImpl value,
+    $Res Function(_$FriendsStateImpl) then,
+  ) = __$$FriendsStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {bool isLoading,
-      bool isLoadingMore,
-      bool hasMore,
-      List<Friend> friends,
-      bool isSearchLoading,
-      Friend? searchedFriend,
-      bool isSentRequestLoading});
+  $Res call({
+    bool isLoading,
+    bool isLoadingMore,
+    bool hasMore,
+    List<Friend> friends,
+    bool isSearchLoading,
+    Friend? searchedFriend,
+    bool isSentRequestLoading,
+  });
 
   @override
   $FriendCopyWith<$Res>? get searchedFriend;
@@ -145,8 +153,9 @@ class __$$FriendsStateImplCopyWithImpl<$Res>
     extends _$FriendsStateCopyWithImpl<$Res, _$FriendsStateImpl>
     implements _$$FriendsStateImplCopyWith<$Res> {
   __$$FriendsStateImplCopyWithImpl(
-      _$FriendsStateImpl _value, $Res Function(_$FriendsStateImpl) _then)
-      : super(_value, _then);
+    _$FriendsStateImpl _value,
+    $Res Function(_$FriendsStateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of FriendsState
   /// with the given fields replaced by the non-null parameter values.
@@ -161,51 +170,53 @@ class __$$FriendsStateImplCopyWithImpl<$Res>
     Object? searchedFriend = freezed,
     Object? isSentRequestLoading = null,
   }) {
-    return _then(_$FriendsStateImpl(
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isLoadingMore: null == isLoadingMore
-          ? _value.isLoadingMore
-          : isLoadingMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      hasMore: null == hasMore
-          ? _value.hasMore
-          : hasMore // ignore: cast_nullable_to_non_nullable
-              as bool,
-      friends: null == friends
-          ? _value._friends
-          : friends // ignore: cast_nullable_to_non_nullable
-              as List<Friend>,
-      isSearchLoading: null == isSearchLoading
-          ? _value.isSearchLoading
-          : isSearchLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      searchedFriend: freezed == searchedFriend
-          ? _value.searchedFriend
-          : searchedFriend // ignore: cast_nullable_to_non_nullable
-              as Friend?,
-      isSentRequestLoading: null == isSentRequestLoading
-          ? _value.isSentRequestLoading
-          : isSentRequestLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
+    return _then(
+      _$FriendsStateImpl(
+        isLoading: null == isLoading
+            ? _value.isLoading
+            : isLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isLoadingMore: null == isLoadingMore
+            ? _value.isLoadingMore
+            : isLoadingMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        hasMore: null == hasMore
+            ? _value.hasMore
+            : hasMore // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        friends: null == friends
+            ? _value._friends
+            : friends // ignore: cast_nullable_to_non_nullable
+                  as List<Friend>,
+        isSearchLoading: null == isSearchLoading
+            ? _value.isSearchLoading
+            : isSearchLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        searchedFriend: freezed == searchedFriend
+            ? _value.searchedFriend
+            : searchedFriend // ignore: cast_nullable_to_non_nullable
+                  as Friend?,
+        isSentRequestLoading: null == isSentRequestLoading
+            ? _value.isSentRequestLoading
+            : isSentRequestLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$FriendsStateImpl implements _FriendsState {
-  const _$FriendsStateImpl(
-      {this.isLoading = false,
-      this.isLoadingMore = false,
-      this.hasMore = false,
-      final List<Friend> friends = const [],
-      this.isSearchLoading = false,
-      this.searchedFriend = null,
-      this.isSentRequestLoading = false})
-      : _friends = friends;
+  const _$FriendsStateImpl({
+    this.isLoading = false,
+    this.isLoadingMore = false,
+    this.hasMore = false,
+    final List<Friend> friends = const [],
+    this.isSearchLoading = false,
+    this.searchedFriend = null,
+    this.isSentRequestLoading = false,
+  }) : _friends = friends;
 
   @override
   @JsonKey()
@@ -261,14 +272,15 @@ class _$FriendsStateImpl implements _FriendsState {
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      isLoading,
-      isLoadingMore,
-      hasMore,
-      const DeepCollectionEquality().hash(_friends),
-      isSearchLoading,
-      searchedFriend,
-      isSentRequestLoading);
+    runtimeType,
+    isLoading,
+    isLoadingMore,
+    hasMore,
+    const DeepCollectionEquality().hash(_friends),
+    isSearchLoading,
+    searchedFriend,
+    isSentRequestLoading,
+  );
 
   /// Create a copy of FriendsState
   /// with the given fields replaced by the non-null parameter values.
@@ -280,14 +292,15 @@ class _$FriendsStateImpl implements _FriendsState {
 }
 
 abstract class _FriendsState implements FriendsState {
-  const factory _FriendsState(
-      {final bool isLoading,
-      final bool isLoadingMore,
-      final bool hasMore,
-      final List<Friend> friends,
-      final bool isSearchLoading,
-      final Friend? searchedFriend,
-      final bool isSentRequestLoading}) = _$FriendsStateImpl;
+  const factory _FriendsState({
+    final bool isLoading,
+    final bool isLoadingMore,
+    final bool hasMore,
+    final List<Friend> friends,
+    final bool isSearchLoading,
+    final Friend? searchedFriend,
+    final bool isSentRequestLoading,
+  }) = _$FriendsStateImpl;
 
   @override
   bool get isLoading;

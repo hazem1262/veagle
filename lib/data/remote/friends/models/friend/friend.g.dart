@@ -7,20 +7,20 @@ part of 'friend.dart';
 // **************************************************************************
 
 _$FriendImpl _$$FriendImplFromJson(Map<String, dynamic> json) => _$FriendImpl(
-      id: (json['id'] as num?)?.toInt(),
-      uuid: json['uuid'] as String?,
-      name: json['name'] as String?,
-      phone: json['phone'] as String?,
-      photo: json['photo'] as String?,
-      createdAt: json['created_at'] == null
-          ? null
-          : DateTime.parse(json['created_at'] as String),
-      actionAt: json['action_at'] == null
-          ? null
-          : DateTime.parse(json['action_at'] as String),
-      status: json['status'] as String?,
-      statusTranslation: json['status_translation'] as String?,
-    );
+  id: (json['id'] as num?)?.toInt(),
+  uuid: json['uuid'] as String?,
+  name: json['name'] as String?,
+  phone: json['phone'] as String?,
+  photo: json['photo'] as String?,
+  createdAt: json['created_at'] == null
+      ? null
+      : DateTime.parse(json['created_at'] as String),
+  actionAt: json['action_at'] == null
+      ? null
+      : DateTime.parse(json['action_at'] as String),
+  status: json['status'] as String?,
+  statusTranslation: json['status_translation'] as String?,
+);
 
 Map<String, dynamic> _$$FriendImplToJson(_$FriendImpl instance) =>
     <String, dynamic>{

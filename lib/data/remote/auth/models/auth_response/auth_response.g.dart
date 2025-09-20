@@ -13,7 +13,4 @@ _$AuthResponseImpl _$$AuthResponseImplFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$$AuthResponseImplToJson(_$AuthResponseImpl instance) =>
-    <String, dynamic>{
-      'token': instance.token,
-      'player': instance.user,
-    };
+    <String, dynamic>{'token': instance.token, 'player': instance.user};

@@ -7,11 +7,11 @@ part of 'meta.dart';
 // **************************************************************************
 
 _$MetaImpl _$$MetaImplFromJson(Map<String, dynamic> json) => _$MetaImpl(
-      currentPage: (json['current_page'] as num?)?.toInt(),
-      lastPage: (json['last_page'] as num?)?.toInt(),
-      perPage: (json['per_page'] as num?)?.toInt(),
-      total: (json['total'] as num?)?.toInt(),
-    );
+  currentPage: (json['current_page'] as num?)?.toInt(),
+  lastPage: (json['last_page'] as num?)?.toInt(),
+  perPage: (json['per_page'] as num?)?.toInt(),
+  total: (json['total'] as num?)?.toInt(),
+);
 
 Map<String, dynamic> _$$MetaImplToJson(_$MetaImpl instance) =>
     <String, dynamic>{

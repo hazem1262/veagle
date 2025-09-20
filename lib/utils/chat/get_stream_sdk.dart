@@ -1,0 +1,37 @@
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:veagle/utils/chat/chat_sdk_contract.dart';
+
+
+final chatClient = StreamChatClient(
+  'kd4kavk9tf7h',
+  logLevel: Level.INFO,
+);
+
+class GetStreamSdk implements ChatSdkContract {
+
+  @override
+  Future<void> logIn({required String userId, required String userToken}) async {
+    await chatClient.connectUser(
+      User(id: userId),
+      userToken,
+    );
+  }
+
+  @override
+  Future<void> initialize(String apiKey) {
+    // TODO: implement initialize
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<String> receiveMessage() {
+    // TODO: implement receiveMessage
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> sendMessage(String message) {
+    // TODO: implement sendMessage
+    throw UnimplementedError();
+  }
+}

@@ -12,7 +12,8 @@ part of 'shared_by.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 SharedBy _$SharedByFromJson(Map<String, dynamic> json) {
   return _SharedBy.fromJson(json);
@@ -43,11 +44,12 @@ abstract class $SharedByCopyWith<$Res> {
   factory $SharedByCopyWith(SharedBy value, $Res Function(SharedBy) then) =
       _$SharedByCopyWithImpl<$Res, SharedBy>;
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'uuid') String? uuid,
-      @JsonKey(name: 'photo') String? photo});
+  $Res call({
+    int id,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'uuid') String? uuid,
+    @JsonKey(name: 'photo') String? photo,
+  });
 }
 
 /// @nodoc
@@ -70,24 +72,27 @@ class _$SharedByCopyWithImpl<$Res, $Val extends SharedBy>
     Object? uuid = freezed,
     Object? photo = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      uuid: freezed == uuid
-          ? _value.uuid
-          : uuid // ignore: cast_nullable_to_non_nullable
-              as String?,
-      photo: freezed == photo
-          ? _value.photo
-          : photo // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            uuid: freezed == uuid
+                ? _value.uuid
+                : uuid // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            photo: freezed == photo
+                ? _value.photo
+                : photo // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -95,15 +100,17 @@ class _$SharedByCopyWithImpl<$Res, $Val extends SharedBy>
 abstract class _$$SharedByImplCopyWith<$Res>
     implements $SharedByCopyWith<$Res> {
   factory _$$SharedByImplCopyWith(
-          _$SharedByImpl value, $Res Function(_$SharedByImpl) then) =
-      __$$SharedByImplCopyWithImpl<$Res>;
+    _$SharedByImpl value,
+    $Res Function(_$SharedByImpl) then,
+  ) = __$$SharedByImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'uuid') String? uuid,
-      @JsonKey(name: 'photo') String? photo});
+  $Res call({
+    int id,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'uuid') String? uuid,
+    @JsonKey(name: 'photo') String? photo,
+  });
 }
 
 /// @nodoc
@@ -111,8 +118,9 @@ class __$$SharedByImplCopyWithImpl<$Res>
     extends _$SharedByCopyWithImpl<$Res, _$SharedByImpl>
     implements _$$SharedByImplCopyWith<$Res> {
   __$$SharedByImplCopyWithImpl(
-      _$SharedByImpl _value, $Res Function(_$SharedByImpl) _then)
-      : super(_value, _then);
+    _$SharedByImpl _value,
+    $Res Function(_$SharedByImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of SharedBy
   /// with the given fields replaced by the non-null parameter values.
@@ -124,35 +132,38 @@ class __$$SharedByImplCopyWithImpl<$Res>
     Object? uuid = freezed,
     Object? photo = freezed,
   }) {
-    return _then(_$SharedByImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      uuid: freezed == uuid
-          ? _value.uuid
-          : uuid // ignore: cast_nullable_to_non_nullable
-              as String?,
-      photo: freezed == photo
-          ? _value.photo
-          : photo // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    return _then(
+      _$SharedByImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        uuid: freezed == uuid
+            ? _value.uuid
+            : uuid // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        photo: freezed == photo
+            ? _value.photo
+            : photo // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$SharedByImpl implements _SharedBy {
-  const _$SharedByImpl(
-      {required this.id,
-      @JsonKey(name: 'name') this.name,
-      @JsonKey(name: 'uuid') this.uuid,
-      @JsonKey(name: 'photo') this.photo});
+  const _$SharedByImpl({
+    required this.id,
+    @JsonKey(name: 'name') this.name,
+    @JsonKey(name: 'uuid') this.uuid,
+    @JsonKey(name: 'photo') this.photo,
+  });
 
   factory _$SharedByImpl.fromJson(Map<String, dynamic> json) =>
       _$$SharedByImplFromJson(json);
@@ -199,18 +210,17 @@ class _$SharedByImpl implements _SharedBy {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SharedByImplToJson(
-      this,
-    );
+    return _$$SharedByImplToJson(this);
   }
 }
 
 abstract class _SharedBy implements SharedBy {
-  const factory _SharedBy(
-      {required final int id,
-      @JsonKey(name: 'name') final String? name,
-      @JsonKey(name: 'uuid') final String? uuid,
-      @JsonKey(name: 'photo') final String? photo}) = _$SharedByImpl;
+  const factory _SharedBy({
+    required final int id,
+    @JsonKey(name: 'name') final String? name,
+    @JsonKey(name: 'uuid') final String? uuid,
+    @JsonKey(name: 'photo') final String? photo,
+  }) = _$SharedByImpl;
 
   factory _SharedBy.fromJson(Map<String, dynamic> json) =
       _$SharedByImpl.fromJson;
