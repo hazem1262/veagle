@@ -75,7 +75,7 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
 
   @override
   void dispose() {
-    chatSdkContract.logOut();
+    // chatSdkContract.logOut();
     super.dispose();
   }
 }

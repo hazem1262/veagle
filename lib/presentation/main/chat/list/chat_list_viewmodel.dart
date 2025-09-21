@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
@@ -34,7 +35,11 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
       unSafeCall: () => authRepository.getChatToken(),
       onSuccess: (response) async {
         final ChatToken token = response.data as ChatToken;
-        await chatSdkContract.logIn(userId: token.userId, userToken: token.token);
+        try {
+          await chatSdkContract.logIn(userId: token.userId, userToken: token.token);
+        } catch(e) {
+          debugPrint('Error logging in user: $e');
+        }
         streamChannelListController = StreamChannelListController(
           client: chatClient,
           filter: Filter.and([
@@ -52,7 +57,7 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
   @override
   void dispose() {
     streamChannelListController.dispose();
-    chatSdkContract.logOut();
+    // chatSdkContract.logOut();
     super.dispose();
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/presentation/main/chat/new_chat/state/new_chat_state.dart';
 import 'package:veagle/utils/chat/get_stream_sdk.dart';
+import 'package:veagle/utils/theme/app_colors.dart';
 
 import 'new_chat_viewmodel.dart';
 
@@ -37,24 +38,29 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
   Widget build(BuildContext context) {
     NewChatState state = ref.watch(newChatViewModelProvider);
 
-    return state.isLoading ? const Scaffold(
-      body: Center(
+    return Scaffold(
+      backgroundColor: AppColors.globe,
+      body: state.isLoading ? const Center(
         child: CircularProgressIndicator(),
-      ),
-    ) : StreamChatConfiguration(
-      data: StreamChatConfigurationData(),
-      child: StreamChat(
-        client: chatClient,
-        child: StreamChannel(
-          channel: viewModel.channel,
-          child: Scaffold(
-            appBar: const StreamChannelHeader(),
-            body:StreamChannel(
-                channel: viewModel.channel,
-                child: const StreamMessageListView()
-            ),
-            bottomNavigationBar: const SafeArea(
-              child: StreamMessageInput(),
+      ) : StreamChatConfiguration(
+        data: StreamChatConfigurationData(),
+        child: StreamChat(
+          client: chatClient,
+          streamChatThemeData: StreamChatThemeData(
+              colorTheme: StreamColorTheme.dark()
+          ),
+          child: StreamChannel(
+            channel: viewModel.channel,
+            child: Scaffold(
+              backgroundColor: AppColors.globe,
+              appBar: const StreamChannelHeader(),
+              body: StreamChannel(
+                  channel: viewModel.channel,
+                  child: const StreamMessageListView()
+              ),
+              bottomNavigationBar: const SafeArea(
+                child: StreamMessageInput(),
+              ),
             ),
           ),
         ),

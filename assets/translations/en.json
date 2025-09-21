@@ -79,5 +79,6 @@
   "forgotPasswordMsg": "An email will be sent to you to reset your password",
   "emailAddress": "Email Address",
   "enterEmail": "Enter Email",
-  "reset": "Reset"
+  "reset": "Reset",
+  "chatListTitle": "Conversations"
 }
