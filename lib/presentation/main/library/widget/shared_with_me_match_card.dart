@@ -114,4 +114,4 @@ class SharedWithMeMatchCard extends StatelessWidget {
   }
 }
 
-const double sharedCardHeight = 90;
+const double sharedCardHeight = 100;
