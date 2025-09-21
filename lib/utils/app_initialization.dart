@@ -7,6 +7,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:veagle/firebase_options.dart';
 import 'package:veagle/utils/notifications/local_notifications.dart';
 import 'package:veagle/utils/notifications/push_notifications.dart';
+import 'package:app_badge_plus/app_badge_plus.dart';
 
 class AppInitialization {
   static Future<void> initializeApp() async {
@@ -19,6 +20,7 @@ class AppInitialization {
     );
     initPushNotifications();
     initLocalNotification();
+    AppBadgePlus.updateBadge(0);
     if (kReleaseMode || kProfileMode) {
       // this should skip printing in release mode
       debugPrint = (String? message, {int? wrapWidth}) {};
