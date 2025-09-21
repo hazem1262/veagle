@@ -4,12 +4,12 @@ import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
-import 'package:veagle/utils/ui/components/veagle_check_button.dart';
 import 'package:veagle/utils/ui/shared_widgets/bottom_sheet_decorator.dart';
 
 Future<void> showSelectImageOptionsSheet({
   required Function onCameraSelected,
-  required Function onGallerySelected
+  required Function onGallerySelected,
+  required Function onDeleteCurrentPhoto
 }) {
   return showModalBottomSheet(
     context: appRouter.navigatorKey.currentContext!,
@@ -18,6 +18,7 @@ Future<void> showSelectImageOptionsSheet({
     builder: (context) => CameraOptionsBottomSheet(
       onCameraSelected: onCameraSelected,
       onGallerySelected: onGallerySelected,
+      onDeleteCurrentPhoto: onDeleteCurrentPhoto
     ),
   );
 }
@@ -26,10 +27,12 @@ class CameraOptionsBottomSheet extends StatelessWidget {
   const CameraOptionsBottomSheet({
     super.key,
     required this.onCameraSelected,
-    required this.onGallerySelected
+    required this.onGallerySelected,
+    required this.onDeleteCurrentPhoto
   });
   final Function onCameraSelected;
   final Function onGallerySelected;
+  final Function onDeleteCurrentPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -39,32 +42,50 @@ class CameraOptionsBottomSheet extends StatelessWidget {
           const SizedBox(height: 8,),
           const BottomSheetDecorator(),
           const SizedBox(height: 16,),
-          Text(LocaleKeys.selectOption.tr(), style: dmSansMedium(color: Colors.white, fontSize: 17),),
-          const SizedBox(height: 12,),
-          const Divider(color: AppColors.dividerLight,),
-          const SizedBox(height: 16,),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
               children: [
-                VeagleCheckButton(
-                  title: LocaleKeys.camera.tr(),
-                  onPressed: () {
-                    appRouter.maybePop();
-                    onCameraSelected();
-                  },
-                  isSelected: false,
-                ),
-                const SizedBox(height: 8,),
-                VeagleCheckButton(
-                  title: LocaleKeys.gallery.tr(),
+                TextButton(
                   onPressed: () {
                     appRouter.maybePop();
                     onGallerySelected();
                   },
-                  isSelected: false,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.image, color: Colors.white,),
+                      const SizedBox(width: 8,),
+                      Text(LocaleKeys.gallery.tr(), style: dmSansRegular(color: Colors.white, fontSize: 17),)
+                    ],
+                  )
                 ),
-                const SizedBox(height: 40,),
+                TextButton(
+                    onPressed: () {
+                      appRouter.maybePop();
+                      onCameraSelected();
+                    },
+                    child: Row(
+                      children: [
+                        const Icon(Icons.camera_alt_outlined, color: Colors.white),
+                        const SizedBox(width: 8,),
+                        Text(LocaleKeys.camera.tr(), style: dmSansRegular(color: Colors.white, fontSize: 17),)
+                      ],
+                    )
+                ),
+                TextButton(
+                    onPressed: () {
+                      appRouter.maybePop();
+                      onDeleteCurrentPhoto();
+                    },
+                    child: Row(
+                      children: [
+                        const Icon(Icons.delete_outline, color: Colors.redAccent,),
+                        const SizedBox(width: 8,),
+                        Text(LocaleKeys.removePhoto.tr(), style: dmSansRegular(color: Colors.redAccent, fontSize: 17),)
+                      ],
+                    )
+                ),
+                const SizedBox(height: 24,),
                 SizedBox(height: MediaQuery.of(context).padding.bottom,)
               ],
             ),

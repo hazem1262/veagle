@@ -74,4 +74,8 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
   void updateLanguage({required String language}) async {
     authRepository.updateDeviceLanguage(lang: language);
   }
+
+  void removeProfilePhoto() {
+
+  }
 }

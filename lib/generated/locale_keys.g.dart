@@ -78,6 +78,7 @@ abstract class  LocaleKeys {
   static const selectOption = 'selectOption';
   static const camera = 'camera';
   static const gallery = 'gallery';
+  static const removePhoto = 'removePhoto';
   static const forgotPassword = 'forgotPassword';
   static const forgotPasswordMsg = 'forgotPasswordMsg';
   static const emailAddress = 'emailAddress';
