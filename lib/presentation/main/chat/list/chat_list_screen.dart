@@ -67,7 +67,6 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
                   child: StreamChannelListView(
                     controller: viewModel.streamChannelListController,
                     onChannelTap: (channel) async {
-
                       final chatMembers = channel.state?.members.where((member) => member.userId != chatClient.state.currentUser!.id).toList();
                       if(chatMembers?.isNotEmpty == true) {
                         appRouter.navigate(NewChatRoute(friendUUID: chatMembers?.first.user?.id??''));

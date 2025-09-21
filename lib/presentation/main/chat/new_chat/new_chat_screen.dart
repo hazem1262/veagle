@@ -37,29 +37,32 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
   @override
   Widget build(BuildContext context) {
     NewChatState state = ref.watch(newChatViewModelProvider);
-
-    return Scaffold(
-      backgroundColor: AppColors.globe,
-      body: state.isLoading ? const Center(
-        child: CircularProgressIndicator(),
-      ) : StreamChatConfiguration(
-        data: StreamChatConfigurationData(),
-        child: StreamChat(
-          client: chatClient,
-          streamChatThemeData: StreamChatThemeData(
-              colorTheme: StreamColorTheme.dark()
-          ),
-          child: StreamChannel(
+    return StreamChatConfiguration(
+      data: StreamChatConfigurationData(),
+      child: StreamChat(
+        client: chatClient,
+        streamChatThemeData: StreamChatThemeData(
+            colorTheme: StreamColorTheme.dark()
+        ),
+        child: Scaffold(
+          backgroundColor: AppColors.globe,
+          body: state.isLoading ? const Center(
+            child: CircularProgressIndicator(),
+          ) : StreamChannel(
             channel: viewModel.channel,
             child: Scaffold(
               backgroundColor: AppColors.globe,
-              appBar: const StreamChannelHeader(),
+              appBar: const StreamChannelHeader(
+
+              ),
               body: StreamChannel(
                   channel: viewModel.channel,
                   child: const StreamMessageListView()
               ),
               bottomNavigationBar: const SafeArea(
-                child: StreamMessageInput(),
+                child: StreamMessageInput(
+                  showCommandsButton: false,
+                ),
               ),
             ),
           ),

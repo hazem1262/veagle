@@ -10,7 +10,10 @@ final chatClient = StreamChatClient(
 class GetStreamSdk implements ChatSdkContract {
 
   @override
-  Future<void> logIn({required String userId, required String userToken}) async {
+  Future<void> logIn({
+    required String userId,
+    required String userToken
+  }) async {
     await chatClient.connectUser(
       User(id: userId),
       userToken,
