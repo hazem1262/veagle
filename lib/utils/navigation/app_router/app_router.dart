@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:veagle/presentation/auth/auth/auth_screen.dart';
+import 'package:veagle/presentation/auth/forgot_password/forgot_password_screen.dart';
 import 'package:veagle/presentation/auth/login/login_screen.dart';
 import 'package:veagle/presentation/auth/signup/signup_screen.dart';
 import 'package:veagle/presentation/auth/splash/splash_screen.dart';
@@ -32,5 +33,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: VideoContentRoute.page),
     AutoRoute(page: ChatListRoute.page),
     AutoRoute(page: NewChatRoute.page),
+    AutoRoute(page: ForgotPasswordRoute.page),
   ];
 }

@@ -82,7 +82,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ) : null,
             ),
 
-            const SizedBox(height: 56,),
+            const SizedBox(height: 24,),
+            Align(
+              alignment: Alignment.centerRight,
+              child: GestureDetector(
+                onTap: () {
+                  appRouter.navigate(const ForgotPasswordRoute());
+                },
+                child: Text(LocaleKeys.forgotPassword.tr(), style: dmSansRegular(color: AppColors.accentPrimary, fontSize: 14),)
+              ),
+            ),
+            const SizedBox(height: 24,),
             SizedBox(
               width: double.infinity,
               child: VeagleSolidButton(

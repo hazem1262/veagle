@@ -5,6 +5,7 @@ import 'package:veagle/data/utils/api_response/api_response.dart';
 
 abstract class IAuthRepository {
   Future<ApiResponse> login({required LoginRequest request,});
+  Future<ApiResponse> forgotPassword({required String email,});
   Future<ApiResponse> register({required RegisterRequest request,});
   Future<ApiResponse> getProfile();
   Future<ApiResponse> updateProfile({required UpdateProfileRequest request,});

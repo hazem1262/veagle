@@ -48,8 +48,8 @@
   "addFriendsMsg": "أضف الأصدقاء، شارك المقاطع، وأشعل الدردشة.",
   "myMatches": "مبارياتي",
   "sharedWithMe": "مشاركات معي",
-  "libraryEmptyMessage1": "لم تسجل أي فيديو بعد.",
-  "libraryEmptyMessage2": "يرجى الحصول على موافقة مشغّلنا لعرض تسجيلاتك.",
+  "libraryEmptyMessage1": "اطلب من مشرف الملعب تصدير آخر مباراة لك",
+  "libraryEmptyMessage2": "لقطاتك المميزة تستحق أن تُحفظ وتُشارك!",
   "court": "الملعب",
   "search": "بحث",
   "noFriendsYet": "لا يوجد أصدقاء بعد!",
@@ -73,5 +73,10 @@
   "copyMessage": "تم نسخ الرقم التعريفي",
   "selectOption": "اختر خياراً",
   "camera": "كاميرا",
-  "gallery": "المعرض"
+  "gallery": "المعرض",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "forgotPasswordMsg": "سيتم إرسال بريد إلكتروني إليك لإعادة تعيين كلمة المرور",
+  "emailAddress": "عنوان البريد الإلكتروني",
+  "enterEmail": "أدخل البريد الإلكتروني",
+  "reset": "إعادة تعيين"
 }

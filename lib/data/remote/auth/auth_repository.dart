@@ -3,6 +3,7 @@ import 'package:veagle/data/remote/auth/models/login_request/login_request.dart'
 import 'package:veagle/data/remote/auth/models/register_request/register_request.dart';
 import 'package:veagle/data/remote/auth/models/update_profile_request/update_profile_request.dart';
 import 'package:veagle/data/remote/auth/service/delete_account_service.dart';
+import 'package:veagle/data/remote/auth/service/forgot_password_service.dart';
 import 'package:veagle/data/remote/auth/service/login_service.dart';
 import 'package:veagle/data/remote/auth/service/logout_service.dart';
 import 'package:veagle/data/remote/auth/service/profile_service.dart';
@@ -21,6 +22,7 @@ class AuthRepository implements IAuthRepository {
   final DeleteAccountService _deleteAccountService = DeleteAccountService();
   final UpdateNotificationsTokenService _updateNotificationsTokenService = UpdateNotificationsTokenService();
   final UpdateLanguageService _updateLanguageService = UpdateLanguageService();
+  final ForgotPasswordService _forgotPasswordService = ForgotPasswordService();
 
   @override
   Future<ApiResponse> login({required LoginRequest request}) {
@@ -60,5 +62,10 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<ApiResponse> updateDeviceLanguage({required String lang}) {
     return _updateLanguageService.updateLanguage(lang: lang);
+  }
+
+  @override
+  Future<ApiResponse> forgotPassword({required String email}) {
+    return _forgotPasswordService.forgotPassword(email: email);
   }
 }

@@ -48,8 +48,8 @@
   "addFriendsMsg": "Add friends, share clips, spark the chat.",
   "myMatches": "My Matches",
   "sharedWithMe": "Shared With Me",
-  "libraryEmptyMessage1": "You haven't recorded any videos yet.",
-  "libraryEmptyMessage2": "Please get approval from the our operator to view your recordings.",
+  "libraryEmptyMessage1": "Ask the court operator to export your latest match",
+  "libraryEmptyMessage2": "your best moments are waiting to be saved and shared!",
   "court": "Court",
   "search": "Search",
   "noFriendsYet": "No friends yet!",
@@ -73,5 +73,10 @@
   "copyMessage": "UUID Copied To Clipboard",
   "selectOption": "Select option",
   "camera": "Camera",
-  "gallery": "Gallery"
+  "gallery": "Gallery",
+  "forgotPassword": "Forgot Password?",
+  "forgotPasswordMsg": "An email will be sent to you to reset your password",
+  "emailAddress": "Email Address",
+  "enterEmail": "Enter Email",
+  "reset": "Reset"
 }

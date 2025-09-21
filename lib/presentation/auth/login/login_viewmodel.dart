@@ -11,7 +11,6 @@ import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
-
 final AutoDisposeStateNotifierProvider<LoginViewModel, LoginState> loginViewModelProvider = StateNotifierProvider.autoDispose<LoginViewModel, LoginState>((ref) {
   return LoginViewModel(
     authRepository: getIt.get(),
