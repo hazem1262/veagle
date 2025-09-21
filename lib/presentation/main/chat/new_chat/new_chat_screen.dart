@@ -32,6 +32,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
               child: StreamChannel(
                 channel: channel!,
                 child: Scaffold(
+                  appBar: const StreamChannelHeader(),
                   body:StreamChannel(
                       channel: channel,
                       child: const StreamMessageListView()
