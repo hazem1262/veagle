@@ -1,11 +1,81 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:veagle/data/remote/auth/i_auth_repository.dart';
+import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
 import 'package:veagle/data/utils/response_handler.dart';
+import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/chat/new_chat/state/new_chat_state.dart';
+import 'package:veagle/utils/chat/chat_sdk_contract.dart';
+import 'package:veagle/utils/chat/get_stream_sdk.dart';
 
 final AutoDisposeStateNotifierProvider<NewChatViewModel, NewChatState> newChatViewModelProvider = StateNotifierProvider.autoDispose<NewChatViewModel, NewChatState>((ref) {
-  return NewChatViewModel();
+  return NewChatViewModel(
+    authRepository: getIt.get(),
+    chatSdkContract: getIt.get(),
+  );
 });
 
 class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler {
-  NewChatViewModel() : super(const NewChatState());
+  NewChatViewModel({
+    required this.authRepository,
+    required this.chatSdkContract
+  }) : super(const NewChatState());
+
+  final IAuthRepository authRepository;
+  final ChatSdkContract chatSdkContract;
+  late Channel channel;
+
+  init(String friendId) {
+    connectUser(friendId);
+  }
+
+  void connectUser(String friendId) {
+    state = state.copyWith(isLoading: true);
+    safeResponse(
+        unSafeCall: () => authRepository.getChatToken(),
+        onSuccess: (response) async {
+          final ChatToken token = response.data as ChatToken;
+          try {
+            await chatSdkContract.logIn(userId: token.userId, userToken: token.token);
+          } catch(e) {
+            debugPrint('Error logging in user: $e');
+          }
+
+          channel = await openDirectMessageChannel(friendId);
+          state = state.copyWith(isLoading: false);
+        },
+        onFailed: (e) {}
+    );
+  }
+
+  Future<Channel> openDirectMessageChannel(String friendId,) async {
+    try {
+      final me = chatClient.state.currentUser?.id;
+      if (me == null) {
+        throw StateError('No connected user. Call client.connectUser(...) first.');
+      }
+      debugPrint('Opening channel with $friendId');
+      // Distinct 1:1 channel: no explicit id + members => Stream dedupes by members.
+      final channel = chatClient.channel(
+        'messaging',
+        extraData: {
+          'members': [me, friendId],
+        },
+      );
+
+      // `watch()` will create (if absent) and start streaming events.
+      await channel.watch();
+      return channel;
+    } catch(e,s) {
+      debugPrint('Error opening channel with $friendId: $e\n$s');
+      rethrow;
+    }
+  }
+
+  @override
+  void dispose() {
+    chatSdkContract.logOut();
+    super.dispose();
+  }
 }

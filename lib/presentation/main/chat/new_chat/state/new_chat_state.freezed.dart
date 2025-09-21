@@ -112,7 +112,7 @@ class __$$NewChatStateImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$NewChatStateImpl implements _NewChatState {
-  const _$NewChatStateImpl({this.isLoading = false, this.isError = false});
+  const _$NewChatStateImpl({this.isLoading = true, this.isError = false});
 
   @override
   @JsonKey()
