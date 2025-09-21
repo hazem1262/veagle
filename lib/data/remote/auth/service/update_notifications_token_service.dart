@@ -9,18 +9,13 @@ import 'package:device_info_plus/device_info_plus.dart';
 
 class UpdateNotificationsTokenService extends BaseService {
   Future<ApiResponse> updateToken() async {
-    String? apnsToken;
-    if(Platform.isIOS) {
-      apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-    } else if(Platform.isAndroid) {
-      apnsToken = await FirebaseMessaging.instance.getToken();
-    }
+    String? fcmToken = await FirebaseMessaging.instance.getToken();
     NetworkRequest request = NetworkRequest(
         url: EndPoints.updateFCMToken,
         method: RequestMethod.post,
         headers: await authenticatedHeaders,
       data: {
-          "token" : apnsToken,
+          "token" : fcmToken,
           "platform": Platform.isIOS ? "ios" : "android",
           "device_id" : await getDeviceId(),
       }
