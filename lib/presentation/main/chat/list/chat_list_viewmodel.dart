@@ -1,11 +1,58 @@
+import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:veagle/data/remote/auth/i_auth_repository.dart';
+import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
 import 'package:veagle/data/utils/response_handler.dart';
+import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/chat/list/state/chat_list_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:veagle/utils/chat/chat_sdk_contract.dart';
+import 'package:veagle/utils/chat/get_stream_sdk.dart';
 
 final AutoDisposeStateNotifierProvider<ChatListViewModel, ChatListState> chatListViewModelProvider = StateNotifierProvider.autoDispose<ChatListViewModel, ChatListState>((ref) {
-  return ChatListViewModel();
+  return ChatListViewModel(
+    authRepository: getIt.get(),
+    chatSdkContract: getIt.get()
+  );
 });
 
 class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandler {
-  ChatListViewModel() : super(const ChatListState());
+  ChatListViewModel({
+    required this.authRepository,
+    required this.chatSdkContract
+  }) : super(const ChatListState());
+  final IAuthRepository authRepository;
+  final ChatSdkContract chatSdkContract;
+  late StreamChannelListController streamChannelListController;
+
+  init() {
+    connectUser();
+  }
+
+  void connectUser() {
+    state = state.copyWith(isLoading: true);
+    safeResponse(
+      unSafeCall: () => authRepository.getChatToken(),
+      onSuccess: (response) async {
+        final ChatToken token = response.data as ChatToken;
+        await chatSdkContract.logIn(userId: token.userId, userToken: token.token);
+        streamChannelListController = StreamChannelListController(
+          client: chatClient,
+          filter: Filter.and([
+            Filter.equal('type', 'messaging'),
+            Filter.in_('members', [chatClient.state.currentUser!.id]),
+          ]),
+          limit: 20,
+        );
+        state = state.copyWith(isLoading: false);
+      },
+      onFailed: (e) {}
+    );
+  }
+
+  @override
+  void dispose() {
+    streamChannelListController.dispose();
+    chatSdkContract.logOut();
+    super.dispose();
+  }
 }

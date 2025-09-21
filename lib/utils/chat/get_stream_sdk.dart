@@ -34,4 +34,9 @@ class GetStreamSdk implements ChatSdkContract {
     // TODO: implement sendMessage
     throw UnimplementedError();
   }
+
+  @override
+  Future<void> logOut() {
+    return chatClient.disconnectUser();
+  }
 }

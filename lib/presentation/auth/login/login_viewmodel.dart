@@ -15,7 +15,6 @@ final AutoDisposeStateNotifierProvider<LoginViewModel, LoginState> loginViewMode
   return LoginViewModel(
     authRepository: getIt.get(),
     sharedPrefsManager: getIt.get(),
-    chatSdkContract: getIt.get()
   );
 });
 
@@ -23,12 +22,10 @@ class LoginViewModel extends StateNotifier<LoginState> with ResponseHandler {
   LoginViewModel({
     required this.authRepository,
     required this.sharedPrefsManager,
-    required this.chatSdkContract
   }) : super(const LoginState());
 
   final IAuthRepository authRepository;
   final SharedPrefsManager sharedPrefsManager;
-  final ChatSdkContract chatSdkContract;
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
@@ -64,7 +61,6 @@ class LoginViewModel extends StateNotifier<LoginState> with ResponseHandler {
         if (apiResponse.data != null) {
           AuthResponse authResponse = apiResponse.data as AuthResponse;
           sharedPrefsManager.setToken(authResponse.token);
-          chatSdkContract.logIn(userId: authResponse.user.uuid, userToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiY2Q5ODAwOGYtOGEyZC00ZTY1LWI4NGEtZDRkZDI2ODI4NmE4IiwiZXhwIjoxNzg5OTE3Mzg2fQ.h94tqLOuYi-aFEs05IRTC153HtDCKGpBUmgQHeSfo6k");
           appRouter.replaceAll([MainRoute()]);
         }
       },
