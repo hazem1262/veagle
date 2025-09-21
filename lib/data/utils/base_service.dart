@@ -7,9 +7,15 @@ class BaseService {
   final NetworkManager networkManager = getIt.get<NetworkManager>();
   final SharedPrefsManager sharedPrefsManager = getIt.get<SharedPrefsManager>();
 
-  Future<Map<String, String>> get authenticatedHeaders async {
+  Map<String, String> get baseHeaders {
     return {
       'Accept-Language': isArabic ? 'ar' : 'en',
+    };
+  }
+
+  Future<Map<String, String>> get authenticatedHeaders async {
+    return {
+      ...baseHeaders,
       'Authorization': ' Bearer ${await sharedPrefsManager.getToken()}',
     };
   }

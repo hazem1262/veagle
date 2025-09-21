@@ -11,6 +11,7 @@ class SignupService extends BaseService {
       url: EndPoints.signup,
       method: RequestMethod.post,
       data: signupRequest.toJson(),
+      headers: baseHeaders
     );
 
     ApiResponse response = await networkManager.perform(request: request);

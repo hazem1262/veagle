@@ -8,9 +8,10 @@ import 'package:veagle/data/utils/network_request/network_request.dart';
 class LoginService extends BaseService {
   Future<ApiResponse> login({required LoginRequest loginRequest}) async {
     NetworkRequest request = NetworkRequest(
-        url: EndPoints.login,
-        method: RequestMethod.post,
-        data: loginRequest.toJson()
+      url: EndPoints.login,
+      method: RequestMethod.post,
+      data: loginRequest.toJson(),
+      headers: baseHeaders
     );
 
     ApiResponse response = await networkManager.perform(request: request);
