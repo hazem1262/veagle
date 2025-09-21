@@ -5,6 +5,7 @@ import 'package:veagle/data/remote/auth/models/update_profile_request/update_pro
 import 'package:veagle/data/remote/auth/service/delete_account_service.dart';
 import 'package:veagle/data/remote/auth/service/delete_profile_picture_service.dart';
 import 'package:veagle/data/remote/auth/service/forgot_password_service.dart';
+import 'package:veagle/data/remote/auth/service/get_chat_token_service.dart';
 import 'package:veagle/data/remote/auth/service/login_service.dart';
 import 'package:veagle/data/remote/auth/service/logout_service.dart';
 import 'package:veagle/data/remote/auth/service/profile_service.dart';
@@ -25,6 +26,7 @@ class AuthRepository implements IAuthRepository {
   final UpdateLanguageService _updateLanguageService = UpdateLanguageService();
   final ForgotPasswordService _forgotPasswordService = ForgotPasswordService();
   final DeleteProfilePictureService _deleteProfilePictureService = DeleteProfilePictureService();
+  final GetChatTokenService _getChatTokenService = GetChatTokenService();
 
   @override
   Future<ApiResponse> login({required LoginRequest request}) {
@@ -74,5 +76,10 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<ApiResponse> deleteProfilePicture() {
     return _deleteProfilePictureService.deleteProfilePicture();
+  }
+
+  @override
+  Future<ApiResponse> getChatToken() {
+    return _getChatTokenService.getChatToken();
   }
 }

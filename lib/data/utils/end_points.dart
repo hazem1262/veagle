@@ -7,6 +7,7 @@ abstract class EndPoints {
   static const String deleteProfilePicture = 'player/remove-photo';
   static const String signup = 'player/register';
   static const String profile = 'player/me';
+  static const String chatToken = 'player/chat/token';
   static const String myMatches = 'player/videos';
   static const String sharedWithMeMatches = 'player/video-shares';
   static const String friends = 'player/friendships';
