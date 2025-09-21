@@ -5,7 +5,6 @@ import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/state/main_state.dart';
 
-
 final AutoDisposeStateNotifierProvider<MainViewModel, MainState> mainViewModelProvider = StateNotifierProvider.autoDispose<MainViewModel, MainState>((ref) {
   return MainViewModel(authRepository: getIt.get());
 });

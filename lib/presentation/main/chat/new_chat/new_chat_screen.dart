@@ -1,10 +1,13 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/utils/chat/get_stream_sdk.dart';
 
+import 'new_chat_viewmodel.dart';
+
 @RoutePage()
-class NewChatScreen extends StatefulWidget {
+class NewChatScreen extends ConsumerStatefulWidget {
   const NewChatScreen({
     super.key,
     required this.friendUUID
@@ -12,11 +15,19 @@ class NewChatScreen extends StatefulWidget {
   final String friendUUID;
 
   @override
-  State<NewChatScreen> createState() => _NewChatScreenState();
+  ConsumerState<NewChatScreen> createState() => _NewChatScreenState();
 }
 
-class _NewChatScreenState extends State<NewChatScreen> {
+class _NewChatScreenState extends ConsumerState<NewChatScreen> {
 
+  late NewChatViewModel viewModel;
+
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = ref.read(newChatViewModelProvider.notifier);
+  }
 
   @override
   Widget build(BuildContext context) {
