@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -34,10 +36,25 @@ void initPushNotifications() async {
 }
 
 Future<void> requestPermissions() async {
-  // final notificationSettings = await FirebaseMessaging.instance.requestPermission();
+  if (Platform.isIOS) {
+    final settings = await FirebaseMessaging.instance.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+      provisional: false, // make sure sounds & banners are allowed
+    );
 
-  final status = await Permission.notification.request();
-  debugPrint('Notification permission status: $status');
+    // Ensure notifications show while the app is in foreground too:
+    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+      alert: true, badge: true, sound: true,
+    );
+    debugPrint('Notification permission status: ${settings.authorizationStatus}');
+  } else {
+    // Android
+    // On API < 33 this will no-op (permission is granted at install time).
+    final status = await Permission.notification.request();
+    debugPrint('Notification permission status: $status');
+  }
 }
 
 Future<void> myBackgroundMessageHandler(RemoteMessage message) async {

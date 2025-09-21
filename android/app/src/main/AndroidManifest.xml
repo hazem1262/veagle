@@ -9,6 +9,7 @@
             <data android:scheme="http" />
         </intent>
     </queries>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:label="veagle"
         android:hardwareAccelerated="true"
