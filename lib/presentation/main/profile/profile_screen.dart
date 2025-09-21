@@ -95,9 +95,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onGallerySelected: () {
                           viewModel.updateUserProfile(source: ImageSource.gallery);
                         },
-                        onDeleteCurrentPhoto: () {
+                        onDeleteCurrentPhoto: state.user?.photo != null ? () {
                           viewModel.removeProfilePhoto();
-                        }
+                        } : null
                       );
                     },
                   ),

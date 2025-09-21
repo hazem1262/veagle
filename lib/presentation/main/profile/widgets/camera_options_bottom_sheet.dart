@@ -9,7 +9,7 @@ import 'package:veagle/utils/ui/shared_widgets/bottom_sheet_decorator.dart';
 Future<void> showSelectImageOptionsSheet({
   required Function onCameraSelected,
   required Function onGallerySelected,
-  required Function onDeleteCurrentPhoto
+  Function? onDeleteCurrentPhoto
 }) {
   return showModalBottomSheet(
     context: appRouter.navigatorKey.currentContext!,
@@ -28,11 +28,11 @@ class CameraOptionsBottomSheet extends StatelessWidget {
     super.key,
     required this.onCameraSelected,
     required this.onGallerySelected,
-    required this.onDeleteCurrentPhoto
+    this.onDeleteCurrentPhoto
   });
   final Function onCameraSelected;
   final Function onGallerySelected;
-  final Function onDeleteCurrentPhoto;
+  final Function? onDeleteCurrentPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -72,10 +72,10 @@ class CameraOptionsBottomSheet extends StatelessWidget {
                       ],
                     )
                 ),
-                TextButton(
+                if(onDeleteCurrentPhoto != null) TextButton(
                     onPressed: () {
                       appRouter.maybePop();
-                      onDeleteCurrentPhoto();
+                      onDeleteCurrentPhoto!();
                     },
                     child: Row(
                       children: [

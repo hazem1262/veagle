@@ -11,6 +11,7 @@ abstract class IAuthRepository {
   Future<ApiResponse> updateProfile({required UpdateProfileRequest request,});
   Future<ApiResponse> logout();
   Future<ApiResponse> deleteAccount();
+  Future<ApiResponse> deleteProfilePicture();
   Future<ApiResponse> updateFCMToken();
   Future<ApiResponse> updateDeviceLanguage({required String lang});
 }

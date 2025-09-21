@@ -4,6 +4,7 @@ abstract class EndPoints {
   static const String forgotPassword = 'player/forgot-password';
   static const String logout = 'player/logout';
   static const String deleteAccount = 'player/account';
+  static const String deleteProfilePicture = 'player/remove-photo';
   static const String signup = 'player/register';
   static const String profile = 'player/me';
   static const String myMatches = 'player/videos';

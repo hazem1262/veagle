@@ -76,6 +76,15 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
   }
 
   void removeProfilePhoto() {
-
+    state = state.copyWith(isUpdateProfileLoading: true);
+    safeResponse(
+        unSafeCall: () => authRepository.deleteProfilePicture(),
+        onSuccess: (apiResponse) {
+          state = state.copyWith(isUpdateProfileLoading: false, user: state.user?.copyWith(photo: null));
+        },
+        onFailed: (error) {
+          state = state.copyWith(isUpdateProfileLoading: false);
+        }
+    );
   }
 }
