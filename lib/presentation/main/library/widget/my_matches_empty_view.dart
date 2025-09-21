@@ -10,23 +10,26 @@ class MyMatchesEmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Image.asset(
-          AppImages.libraryEmptyView,
-          height: 160,
-          fit: BoxFit.fitHeight,
-        ),
-        const SizedBox(height: 24,),
-        Text(LocaleKeys.libraryEmptyMessage1.tr(), style: dmSansMedium(color: AppColors.textSecondary, fontSize: 17),),
-        const SizedBox(height: 8,),
-        Text(
-          LocaleKeys.libraryEmptyMessage2.tr(),
-          style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14),
-          textAlign: TextAlign.center,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(
+            AppImages.libraryEmptyView,
+            height: 160,
+            fit: BoxFit.fitHeight,
+          ),
+          const SizedBox(height: 24,),
+          Text(LocaleKeys.libraryEmptyMessage1.tr(), style: dmSansMedium(color: AppColors.textSecondary, fontSize: 17), textAlign: TextAlign.center,),
+          const SizedBox(height: 8,),
+          Text(
+            LocaleKeys.libraryEmptyMessage2.tr(),
+            style: dmSansRegular(color: AppColors.textTertiary, fontSize: 14),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 }
