@@ -10,6 +10,7 @@ import 'package:veagle/presentation/auth/login/state/login_state.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/arabic_to_english_Nnumber_formatter.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
@@ -59,6 +60,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             VeagleTextField(
               controller: viewModel.phoneController,
               hint: LocaleKeys.enterYourNumber.tr(),
+              inputFormatters: [ArabicToEnglishNumberFormatter()],
               keyboardType: TextInputType.phone,
               prefixIcon: isArabic ? null : const PhoneSuffix(),
               suffixIcon: isArabic ? const Directionality(

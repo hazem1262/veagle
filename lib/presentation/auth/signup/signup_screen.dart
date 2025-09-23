@@ -12,6 +12,7 @@ import 'package:veagle/utils/const/const.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/arabic_to_english_Nnumber_formatter.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_button.dart';
 import 'package:veagle/utils/ui/components/veagle_text_field.dart';
@@ -80,6 +81,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 controller: viewModel.phoneController,
                 hint: LocaleKeys.enterYourNumber.tr(),
                 keyboardType: TextInputType.phone,
+                inputFormatters: [ArabicToEnglishNumberFormatter()],
                 prefixIcon: isArabic ? null : const PhoneSuffix(),
                 suffixIcon: isArabic ? const Directionality(
                     textDirection: TextDirection.ltr,
