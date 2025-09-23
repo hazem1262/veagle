@@ -56,9 +56,10 @@ Future<void> requestPermissions() async {
     );
 
     // Ensure notifications show while the app is in foreground too:
-    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    // as app depend on local notifications to show in foreground, no need to set this
+    /*await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true, badge: true, sound: true,
-    );
+    );*/
     debugPrint('Notification permission status: ${settings.authorizationStatus}');
   } else {
     // Android
