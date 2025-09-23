@@ -101,6 +101,7 @@ class NetworkManager {
     // TODO ('add more error handlers, Validation, authorization,...')
     throw ApiError(
       code: error.response?.statusCode,
+      message: error.response?.data["message"],
       errors: error.response?.data["errors"] != null ? Map<String, dynamic>.from((error.response?.data["errors"] as Map<String, dynamic>)) : null
     );
   }

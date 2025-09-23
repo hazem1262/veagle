@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/friends/i_friends_repository.dart';
 import 'package:veagle/data/remote/friends/models/friend/friend.dart';
@@ -64,7 +65,8 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
       },
       onFailed: (e) {
         state = state.copyWith(isSearchLoading: false);
-      }
+      },
+      errorColor: Colors.orange
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/utils/api_error/api_error.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
@@ -12,7 +13,8 @@ mixin ResponseHandler {
     Function(ApiResponse)? onSuccess,
     Function(Object e)? onFailed,
     bool showErrorToast = true,
-    bool skipAuthorization = false
+    bool skipAuthorization = false,
+    errorColor = Colors.red,
   }) async {
     try {
       final asyncResponse = unSafeCall();
@@ -27,11 +29,11 @@ mixin ResponseHandler {
       if(e is ApiError && e.errors?.keys.isNotEmpty == true) {
         if(showErrorToast) {
           final errorMessageKey = e.errors?.keys.first;
-          showErrorMsg(e.errors?[errorMessageKey].first);
+          showErrorMsg(errorMsg: e.errors?[errorMessageKey].first, errorColor: errorColor);
         }
       } else if(e is ApiError && e.message != null) {
         if(showErrorToast) {
-          showErrorMsg(e.message!);
+          showErrorMsg(errorMsg: e.message!, errorColor: errorColor);
         }
       }
 

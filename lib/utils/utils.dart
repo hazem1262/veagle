@@ -19,13 +19,16 @@ Future<void> openLink({required String url}) async {
   }
 }
 
-showErrorMsg(String errorMsg) {
+showErrorMsg({
+  required String errorMsg,
+  errorColor = Colors.red,
+}) {
   Fluttertoast.showToast(
     msg: errorMsg,
     toastLength: Toast.LENGTH_LONG,
     gravity: ToastGravity.TOP,
     timeInSecForIosWeb: 4,
-    backgroundColor: Colors.red,
+    backgroundColor: errorColor,
     textColor: Colors.white,
     fontSize: 16.0,
   );
