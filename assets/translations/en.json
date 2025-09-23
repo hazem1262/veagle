@@ -80,5 +80,6 @@
   "emailAddress": "Email Address",
   "enterEmail": "Enter Email",
   "reset": "Reset",
-  "chatListTitle": "Conversations"
+  "chatListTitle": "Conversations",
+  "searchFriendHint": "Enter Player’s UUID"
 }

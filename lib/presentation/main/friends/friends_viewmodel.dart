@@ -28,6 +28,8 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
     searchController.addListener(() {
       if(searchController.text.isEmpty) {
         state = state.copyWith(searchedFriend: null);
+      } else {
+        state = state.copyWith();
       }
     });
   }

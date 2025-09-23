@@ -80,5 +80,6 @@
   "emailAddress": "عنوان البريد الإلكتروني",
   "enterEmail": "أدخل البريد الإلكتروني",
   "reset": "إعادة تعيين",
-  "chatListTitle": "المحاداثات"
+  "chatListTitle": "المحاداثات",
+  "searchFriendHint": "ادخل الرقم التعريفي للاعب"
 }

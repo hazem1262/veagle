@@ -85,5 +85,6 @@ abstract class  LocaleKeys {
   static const enterEmail = 'enterEmail';
   static const reset = 'reset';
   static const chatListTitle = 'chatListTitle';
+  static const searchFriendHint = 'searchFriendHint';
 
 }

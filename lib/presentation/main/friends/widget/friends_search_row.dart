@@ -25,13 +25,19 @@ class FriendsSearchRow extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(child: VeagleTextField(
           fillColor: AppColors.island,
-          hint: LocaleKeys.search.tr(),
+          hint: LocaleKeys.searchFriendHint.tr(),
           height: 48,
           controller: searchController,
           onSubmit: (_) {
             onSubmit();
           },
           maxLines: 1,
+          suffixIcon: searchController.text.isNotEmpty ? IconButton(
+            icon: const Icon(Icons.clear, color: Colors.white,),
+            onPressed: () {
+              searchController.clear();
+            },
+          ) : null,
         )),
         const SizedBox(width: 12),
         GestureDetector(
