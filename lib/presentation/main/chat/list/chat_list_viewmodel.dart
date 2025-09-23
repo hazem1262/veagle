@@ -9,6 +9,8 @@ import 'package:veagle/presentation/main/chat/list/state/chat_list_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 import 'package:veagle/utils/chat/get_stream_sdk.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
+import 'package:veagle/utils/utils.dart';
 
 final AutoDisposeStateNotifierProvider<ChatListViewModel, ChatListState> chatListViewModelProvider = StateNotifierProvider.autoDispose<ChatListViewModel, ChatListState>((ref) {
   return ChatListViewModel(
@@ -59,7 +61,9 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
         );
         state = state.copyWith(isLoading: false);
       },
-      onFailed: (e) {}
+      onFailed: (e) {
+        appRouter.maybePop();
+      }
     );
   }
 

@@ -57,7 +57,7 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
                       const VeagleAppBar(),
                       const SizedBox(width: 16,),
                       Padding(
-                        padding: const EdgeInsets.only(top: 24.0),
+                        padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
                         child: Text(LocaleKeys.chatListTitle.tr(), style: dmSansBold(color: Colors.white, fontSize: 17),),
                       )
                     ],
