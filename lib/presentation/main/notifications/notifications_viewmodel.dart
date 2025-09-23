@@ -137,7 +137,7 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
       acceptedRequestsIds: [...state.acceptedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => matchesRepository.acceptShareVideo(matchId: int.parse(notification.data?[not.NotificationKeys.videoRequestId] ?? '0')),
+      unSafeCall: () => matchesRepository.acceptShareVideo(matchId: int.parse((notification.data?[not.NotificationKeys.videoRequestId]).toString())),
       onSuccess: (response) {
         List<int> updatedAcceptedIds = List.from(state.acceptedRequestsIds)..remove(notification.id);
         List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
@@ -161,7 +161,7 @@ class NotificationsViewModel extends StateNotifier<NotificationsState> with Resp
       rejectedRequestsIds: [...state.rejectedRequestsIds, notification.id],
     );
     safeResponse(
-      unSafeCall: () => matchesRepository.rejectShareVideo(matchId: notification.data?[not.NotificationKeys.videoRequestId] ?? ''),
+      unSafeCall: () => matchesRepository.rejectShareVideo(matchId: int.parse((notification.data?[not.NotificationKeys.videoRequestId]).toString())),
       onSuccess: (response) {
         List<int> updatedRejectedIds = List.from(state.rejectedRequestsIds)..remove(notification.id);
         List<not.Notification> updatedNotifications = List.from(state.notifications)..removeWhere((n) => n.id == notification.id);
