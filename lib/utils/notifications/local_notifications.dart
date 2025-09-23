@@ -26,7 +26,9 @@ void initLocalNotification() async {
   );
 
   debugPrint("local notification status: $results");
+}
 
+void checkIfAppWasOpenedFromLocalNotification() async {
   final NotificationAppLaunchDetails? notificationAppLaunchDetails = await flutterLocalNotificationsPlugin.getNotificationAppLaunchDetails();
 
   if (notificationAppLaunchDetails != null) {
@@ -35,7 +37,6 @@ void initLocalNotification() async {
     }
   }
 }
-
 void localNotificationsBackgroundMessageHandler(NotificationResponse? notificationResponse) async {
   debugPrint("localNotificationsBackgroundMessageHandler");
   debugPrint("inside back ground handler");

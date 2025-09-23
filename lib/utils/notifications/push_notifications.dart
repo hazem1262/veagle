@@ -30,11 +30,22 @@ void initPushNotifications() async {
     badge: true,
     sound: true,
   );*/
-  FirebaseMessaging.onMessageOpenedApp.listen((remoteMessage) {
-    handleNotificationClickedOrAppOpenedFromNotification(remoteMessage.data);
-  });
 }
 
+void checkIfAppWasOpenedFromNotification() async {
+  // Check if the app was opened from a notification
+  RemoteMessage? initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+  if (initialMessage != null) {
+    debugPrint('App opened from a notification: ${initialMessage.data}');
+    handleNotificationClickedOrAppOpenedFromNotification(initialMessage.data);
+  }
+
+  // Also handle the case when the app is in background and opened via notification
+  FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+    debugPrint('App opened from a notification while in background: ${message.data}');
+    handleNotificationClickedOrAppOpenedFromNotification(message.data);
+  });
+}
 Future<void> requestPermissions() async {
   if (Platform.isIOS) {
     final settings = await FirebaseMessaging.instance.requestPermission(

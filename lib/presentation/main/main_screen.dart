@@ -11,6 +11,8 @@ import 'package:veagle/presentation/main/notifications/notifications_screen.dart
 import 'package:veagle/presentation/main/profile/profile_screen.dart';
 import 'package:veagle/presentation/main/state/main_state.dart';
 import 'package:veagle/utils/const/images.dart';
+import 'package:veagle/utils/notifications/local_notifications.dart';
+import 'package:veagle/utils/notifications/push_notifications.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
 
@@ -36,6 +38,10 @@ class _MainScreenState extends ConsumerState<MainScreen> {
     Future(() {
       viewModel.init();
       viewModel.onTabChanged(widget.initialRouteIndex);
+    });
+    Future.delayed(const Duration(seconds: 1), () {
+      checkIfAppWasOpenedFromNotification();
+      checkIfAppWasOpenedFromLocalNotification();
     });
   }
 
