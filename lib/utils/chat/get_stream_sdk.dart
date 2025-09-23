@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 
