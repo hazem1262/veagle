@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
 import 'package:veagle/data/utils/response_handler.dart';
@@ -13,17 +14,20 @@ final AutoDisposeStateNotifierProvider<NewChatViewModel, NewChatState> newChatVi
   return NewChatViewModel(
     authRepository: getIt.get(),
     chatSdkContract: getIt.get(),
+    sharedPrefsManager: getIt.get(),
   );
 });
 
 class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler {
   NewChatViewModel({
     required this.authRepository,
-    required this.chatSdkContract
+    required this.chatSdkContract,
+    required this.sharedPrefsManager,
   }) : super(const NewChatState());
 
   final IAuthRepository authRepository;
   final ChatSdkContract chatSdkContract;
+  final SharedPrefsManager sharedPrefsManager;
   late Channel channel;
 
   init(String friendId) {
@@ -37,7 +41,11 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
         onSuccess: (response) async {
           final ChatToken token = response.data as ChatToken;
           try {
-            await chatSdkContract.logIn(userId: token.userId, userToken: token.token);
+            await chatSdkContract.logIn(
+                userId: token.userId,
+                userToken: token.token,
+                userProfilePic: (await sharedPrefsManager.getUserProfile())?.photo
+            );
           } catch(e) {
             debugPrint('Error logging in user: $e');
           }

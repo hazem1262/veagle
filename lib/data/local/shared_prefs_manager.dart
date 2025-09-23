@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:veagle/data/remote/auth/models/user/user.dart';
 
 class SharedPrefsManager {
   Future<void> init() async {
@@ -21,8 +24,21 @@ class SharedPrefsManager {
     return _prefs.getString(SharedPrefsKeys.token);
   }
 
+  Future<void> setUserProfile(User user) async {
+    await _prefs.setString(SharedPrefsKeys.user, jsonEncode(user));
+  }
+
+  Future<User?> getUserProfile() async {
+    final userString = await _prefs.getString(SharedPrefsKeys.user);
+    if(userString != null) {
+      return User.fromJson(jsonDecode(userString));
+    }
+    return null;
+  }
+
 }
 
 abstract class SharedPrefsKeys {
   static const String token = 'token';
+  static const String user = 'user';
 }

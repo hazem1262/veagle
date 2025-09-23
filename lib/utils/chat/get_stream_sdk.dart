@@ -1,4 +1,3 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 
@@ -13,10 +12,11 @@ class GetStreamSdk implements ChatSdkContract {
   @override
   Future<void> logIn({
     required String userId,
-    required String userToken
+    required String userToken,
+    required String? userProfilePic
   }) async {
     await chatClient.connectUser(
-      User(id: userId),
+      User(id: userId, image: userProfilePic),
       userToken,
     );
   }
@@ -42,5 +42,12 @@ class GetStreamSdk implements ChatSdkContract {
   @override
   Future<void> logOut() {
     return chatClient.disconnectUser();
+  }
+
+  @override
+  Future<void> updateUser({required String userId, required String userToken, required String userProfilePic}) async {
+    await chatClient.updateUser(
+      User(id: userId, image: userProfilePic),
+    );
   }
 }

@@ -61,6 +61,7 @@ class LoginViewModel extends StateNotifier<LoginState> with ResponseHandler {
         if (apiResponse.data != null) {
           AuthResponse authResponse = apiResponse.data as AuthResponse;
           sharedPrefsManager.setToken(authResponse.token);
+          sharedPrefsManager.setUserProfile(authResponse.user);
           appRouter.replaceAll([MainRoute()]);
         }
       },

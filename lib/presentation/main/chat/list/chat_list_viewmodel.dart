@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
 import 'package:veagle/data/utils/response_handler.dart';
@@ -12,17 +13,21 @@ import 'package:veagle/utils/chat/get_stream_sdk.dart';
 final AutoDisposeStateNotifierProvider<ChatListViewModel, ChatListState> chatListViewModelProvider = StateNotifierProvider.autoDispose<ChatListViewModel, ChatListState>((ref) {
   return ChatListViewModel(
     authRepository: getIt.get(),
-    chatSdkContract: getIt.get()
+    chatSdkContract: getIt.get(),
+    sharedPrefsManager: getIt.get(),
   );
 });
 
 class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandler {
   ChatListViewModel({
     required this.authRepository,
-    required this.chatSdkContract
+    required this.chatSdkContract,
+    required this.sharedPrefsManager,
   }) : super(const ChatListState());
   final IAuthRepository authRepository;
   final ChatSdkContract chatSdkContract;
+  final SharedPrefsManager sharedPrefsManager;
+
   late StreamChannelListController streamChannelListController;
 
   init() {
@@ -36,7 +41,11 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
       onSuccess: (response) async {
         final ChatToken token = response.data as ChatToken;
         try {
-          await chatSdkContract.logIn(userId: token.userId, userToken: token.token);
+          await chatSdkContract.logIn(
+            userId: token.userId,
+            userToken: token.token,
+            userProfilePic: (await sharedPrefsManager.getUserProfile())?.photo
+          );
         } catch(e) {
           debugPrint('Error logging in user: $e');
         }

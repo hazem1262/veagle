@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/presentation/main/chat/new_chat/state/new_chat_state.dart';
 import 'package:veagle/utils/chat/get_stream_sdk.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 
 import 'new_chat_viewmodel.dart';
@@ -44,25 +45,35 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
         streamChatThemeData: StreamChatThemeData(
             colorTheme: StreamColorTheme.dark()
         ),
-        child: Scaffold(
-          backgroundColor: AppColors.globe,
-          body: state.isLoading ? const Center(
-            child: CircularProgressIndicator(),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: state.isLoading ? const ColoredBox(
+            color: AppColors.globe,
+            child:Center(
+              child: CircularProgressIndicator(),
+            )
           ) : StreamChannel(
             channel: viewModel.channel,
             child: Scaffold(
               backgroundColor: AppColors.globe,
-              appBar: const StreamChannelHeader(
-
+              resizeToAvoidBottomInset: true,
+              appBar: StreamChannelHeader(
+                onBackPressed: () {
+                  appRouter.maybePop();
+                },
               ),
-              body: StreamChannel(
-                  channel: viewModel.channel,
-                  child: const StreamMessageListView()
-              ),
-              bottomNavigationBar: const SafeArea(
-                child: StreamMessageInput(
-                  showCommandsButton: false,
-                ),
+              body: Column(
+                children: [
+                  Expanded(child: StreamChannel(
+                      channel: viewModel.channel,
+                      child: const StreamMessageListView()
+                  )),
+                  const SafeArea(
+                    child: StreamMessageInput(
+                      showCommandsButton: false,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
