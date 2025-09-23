@@ -15,6 +15,7 @@ class GetStreamSdk implements ChatSdkContract {
     required String userToken,
     required String? userProfilePic
   }) async {
+    chatClient.closeConnection();
     await chatClient.connectUser(
       User(id: userId, image: userProfilePic),
       userToken,
