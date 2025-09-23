@@ -29,7 +29,12 @@ mixin ResponseHandler {
           final errorMessageKey = e.errors?.keys.first;
           showErrorMsg(e.errors?[errorMessageKey].first);
         }
+      } else if(e is ApiError && e.message != null) {
+        if(showErrorToast) {
+          showErrorMsg(e.message!);
+        }
       }
+
       onFailed?.call(e);
     }
   }

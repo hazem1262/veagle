@@ -9,6 +9,7 @@ import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/chat/new_chat/state/new_chat_state.dart';
 import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 import 'package:veagle/utils/chat/get_stream_sdk.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 final AutoDisposeStateNotifierProvider<NewChatViewModel, NewChatState> newChatViewModelProvider = StateNotifierProvider.autoDispose<NewChatViewModel, NewChatState>((ref) {
   return NewChatViewModel(
@@ -53,7 +54,9 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
           channel = await openDirectMessageChannel(friendId);
           state = state.copyWith(isLoading: false);
         },
-        onFailed: (e) {}
+        onFailed: (e) {
+          appRouter.maybePop();
+        }
     );
   }
 

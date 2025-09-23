@@ -31,4 +31,5 @@ abstract class NotificationAction {
   static const String friendRequest = 'friend_request';
   static const String videoShareRequest = 'video_shared_request';
   static const String videoReady = 'video_ready';
+  static const String chatMessage = 'chat_message';
 }

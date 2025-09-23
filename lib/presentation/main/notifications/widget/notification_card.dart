@@ -39,6 +39,8 @@ class NotificationCard extends StatelessWidget {
               videoUrl: notification.data?[NotificationKeys.videoUrl],
             ));
           }
+        } else if(notification.type == NotificationAction.chatMessage) {
+          appRouter.navigate(NewChatRoute(friendUUID: notification.data?[NotificationKeys.senderUuid]));
         }
       },
       child: Container(
