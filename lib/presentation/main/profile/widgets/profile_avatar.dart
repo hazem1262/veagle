@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
+import 'package:veagle/utils/ui/components/veagle_image.dart';
 
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({
@@ -71,16 +72,12 @@ Widget buildImageOrPlaceholder({
   debugPrint("ImageUrl: $imageUrl");
   if (imageUrl != null && imageUrl.isNotEmpty) {
     return ClipOval(
-      child: Image.network(
-        imageUrl,
+      child: VeagleImage(
+        imageUrl: imageUrl,
         width: size,
         height: size,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => _placeholder(size: size),
-        loadingBuilder: (context, child, progress) {
-          if (progress == null) return child;
-          return _placeholder(size: size, showSpinner: true);
-        },
+        placeHolderImage: AppImages.userProfilePlaceholder,
       ),
     );
   }

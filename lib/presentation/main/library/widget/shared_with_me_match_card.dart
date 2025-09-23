@@ -10,6 +10,7 @@ import 'package:veagle/utils/extensions/string_extensions.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_image.dart';
 
 class SharedWithMeMatchCard extends StatelessWidget {
   const SharedWithMeMatchCard({
@@ -45,19 +46,12 @@ class SharedWithMeMatchCard extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: const BorderRadius.only(topLeft: Radius.circular(16), bottomLeft: Radius.circular(16)),
-                    child: Image.network(
-                      match.videoRequest?.thumbnailPath??'',
+                    child: VeagleImage(
+                      imageUrl: match.videoRequest?.thumbnailPath??'',
                       width: MediaQuery.of(context).size.width * .3,
                       height: sharedCardHeight,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Image.asset(
-                          AppImages.matchPlaceholder,
-                          width: MediaQuery.of(context).size.width * .3,
-                          height: sharedCardHeight,
-                          fit: BoxFit.cover,
-                        );
-                      },
+                      placeHolderImage: AppImages.matchPlaceholder,
                     ),
                   ),
                   if(match.videoRequest?.startDate != null && match.videoRequest?.endDate != null)
@@ -71,7 +65,6 @@ class SharedWithMeMatchCard extends StatelessWidget {
                         ),
                       ),
                     )
-
                 ],
               ),
             ),

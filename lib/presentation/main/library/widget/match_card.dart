@@ -10,6 +10,7 @@ import 'package:veagle/utils/extensions/string_extensions.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
 import 'package:veagle/utils/theme/app_theme.dart';
+import 'package:veagle/utils/ui/components/veagle_image.dart';
 import 'package:veagle/utils/utils.dart';
 
 class MatchCard extends StatelessWidget {
@@ -32,19 +33,12 @@ class MatchCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.network(
-              match.thumbnailPath??'',
+            child: VeagleImage(
+              imageUrl: match.thumbnailPath??'',
               width: double.infinity,
               height: cardHeight,
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Image.asset(
-                  AppImages.matchPlaceholder,
-                  width: double.infinity,
-                  height: cardHeight,
-                  fit: BoxFit.cover,
-                );
-              },
+              placeHolderImage: AppImages.matchPlaceholder,
             ),
           ),
           ClipRRect(

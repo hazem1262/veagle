@@ -5,6 +5,7 @@ abstract class AppImages {
   static const String _gifFolder = 'gif';
 
   static const String authBg = '$_assetsFolder/$_imagesFolder/auth_bg.jpg';
+  static const String placeholder = '$_assetsFolder/$_imagesFolder/placeholder.jpg';
   static const String profileBg = '$_assetsFolder/$_imagesFolder/profile_bg.jpg';
   static const String authOverlay = '$_assetsFolder/$_imagesFolder/auth_overlay.png';
   static const String libraryOverlay = '$_assetsFolder/$_imagesFolder/library_overlay.png';
