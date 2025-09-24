@@ -1,3 +1,4 @@
+import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
 import 'package:veagle/data/remote/auth/models/login_request/login_request.dart';
 import 'package:veagle/data/remote/auth/models/register_request/register_request.dart';
@@ -14,6 +15,9 @@ import 'package:veagle/data/remote/auth/service/update_language_service.dart';
 import 'package:veagle/data/remote/auth/service/update_notifications_token_service.dart';
 import 'package:veagle/data/remote/auth/service/update_profile_service.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
+import 'package:veagle/di/service_locator.dart';
+
+import 'models/chat_token_response/chat_token_response.dart';
 
 class AuthRepository implements IAuthRepository {
   final LoginService _loginService = LoginService();
@@ -27,6 +31,7 @@ class AuthRepository implements IAuthRepository {
   final ForgotPasswordService _forgotPasswordService = ForgotPasswordService();
   final DeleteProfilePictureService _deleteProfilePictureService = DeleteProfilePictureService();
   final GetChatTokenService _getChatTokenService = GetChatTokenService();
+  final SharedPrefsManager sharedPrefsManager = getIt.get<SharedPrefsManager>();
 
   @override
   Future<ApiResponse> login({required LoginRequest request}) {
@@ -79,7 +84,15 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  Future<ApiResponse> getChatToken() {
-    return _getChatTokenService.getChatToken();
+  Future<ApiResponse> getChatToken({forceRefresh = false}) async {
+    ChatTokenResponse? chatTokenResponse = await sharedPrefsManager.getChatToken();
+    if(chatTokenResponse != null && !forceRefresh) {
+      return ApiResponse(data: chatTokenResponse);
+    }
+    final response = await _getChatTokenService.getChatToken();
+    if(response.data != null && response.data is ChatTokenResponse) {
+      await sharedPrefsManager.setChatToken(response.data);
+    }
+    return response;
   }
 }

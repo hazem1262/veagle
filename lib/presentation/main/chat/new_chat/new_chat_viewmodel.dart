@@ -30,15 +30,14 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
   final ChatSdkContract chatSdkContract;
   final SharedPrefsManager sharedPrefsManager;
   late Channel channel;
-
   init(String friendId) {
-    connectUser(friendId);
+    connectUser(friendId: friendId);
   }
 
-  void connectUser(String friendId) {
+  void connectUser({required String friendId, forceRefresh = false}) async {
     state = state.copyWith(isLoading: true);
     safeResponse(
-        unSafeCall: () => authRepository.getChatToken(),
+        unSafeCall: () => authRepository.getChatToken(forceRefresh: forceRefresh),
         onSuccess: (response) async {
           final ChatTokenResponse tokenResponse = response.data;
           try {
@@ -49,6 +48,9 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
             );
           } catch(e) {
             debugPrint('Error logging in user: $e');
+            if(e is StreamWebSocketError && e.data?.statusCode == 401) {
+              connectUser(friendId: friendId, forceRefresh: true);
+            }
           }
 
           channel = await openDirectMessageChannel(friendId);

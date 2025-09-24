@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 
@@ -15,11 +16,16 @@ class GetStreamSdk implements ChatSdkContract {
     required String userToken,
     required String? userProfilePic
   }) async {
-    chatClient.closeConnection();
-    await chatClient.connectUser(
-      User(id: userId, image: userProfilePic),
-      userToken,
-    );
+    try {
+      chatClient.closeConnection();
+      await chatClient.connectUser(
+        User(id: userId, image: userProfilePic),
+        userToken,
+      );
+    } catch(e) {
+      debugPrint('Error connecting user: $e');
+      rethrow;
+    }
   }
 
   @override

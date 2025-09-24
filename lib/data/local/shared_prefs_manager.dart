@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:veagle/data/remote/auth/models/chat_token_response/chat_token_response.dart';
 import 'package:veagle/data/remote/auth/models/user/user.dart';
 
 class SharedPrefsManager {
@@ -36,9 +37,21 @@ class SharedPrefsManager {
     return null;
   }
 
+  Future<void> setChatToken(ChatTokenResponse chatTokenResponse) async {
+    await _prefs.setString(SharedPrefsKeys.chatToken, jsonEncode(chatTokenResponse));
+  }
+
+  Future<ChatTokenResponse?> getChatToken() async {
+    final chatTokenResponseString = await _prefs.getString(SharedPrefsKeys.chatToken);
+    if(chatTokenResponseString != null) {
+      return ChatTokenResponse.fromJson(jsonDecode(chatTokenResponseString));
+    }
+    return null;
+  }
 }
 
 abstract class SharedPrefsKeys {
   static const String token = 'token';
   static const String user = 'user';
+  static const String chatToken = 'chatToken';
 }

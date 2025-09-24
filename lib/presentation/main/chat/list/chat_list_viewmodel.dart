@@ -35,10 +35,10 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
     connectUser();
   }
 
-  void connectUser() {
+  void connectUser({forceRefresh = false}) async {
     state = state.copyWith(isLoading: true);
     safeResponse(
-      unSafeCall: () => authRepository.getChatToken(),
+      unSafeCall: () => authRepository.getChatToken(forceRefresh: forceRefresh),
       onSuccess: (response) async {
         final ChatTokenResponse tokenResponse = response.data;
         try {
@@ -49,6 +49,9 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
           );
         } catch(e) {
           debugPrint('Error logging in user: $e');
+          if(e is StreamWebSocketError && e.data?.statusCode == 401) {
+            connectUser(forceRefresh: true);
+          }
         }
         streamChannelListController = StreamChannelListController(
           client: chatClient,
