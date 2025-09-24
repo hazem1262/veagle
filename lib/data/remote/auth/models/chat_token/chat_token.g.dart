@@ -9,8 +9,13 @@ part of 'chat_token.dart';
 _$ChatTokenImpl _$$ChatTokenImplFromJson(Map<String, dynamic> json) =>
     _$ChatTokenImpl(
       token: json['token'] as String,
-      userId: json['user_id'] as String,
+      expiresAt: json['expires_at'] as num,
+      expiresAtFormatted: json['expires_at_formatted'] as String,
     );
 
 Map<String, dynamic> _$$ChatTokenImplToJson(_$ChatTokenImpl instance) =>
-    <String, dynamic>{'token': instance.token, 'user_id': instance.userId};
+    <String, dynamic>{
+      'token': instance.token,
+      'expires_at': instance.expiresAt,
+      'expires_at_formatted': instance.expiresAtFormatted,
+    };

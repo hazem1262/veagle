@@ -23,8 +23,10 @@ ChatToken _$ChatTokenFromJson(Map<String, dynamic> json) {
 mixin _$ChatToken {
   @JsonKey(name: 'token')
   String get token => throw _privateConstructorUsedError;
-  @JsonKey(name: 'user_id')
-  String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'expires_at')
+  num get expiresAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'expires_at_formatted')
+  String get expiresAtFormatted => throw _privateConstructorUsedError;
 
   /// Serializes this ChatToken to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -43,7 +45,8 @@ abstract class $ChatTokenCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(name: 'token') String token,
-    @JsonKey(name: 'user_id') String userId,
+    @JsonKey(name: 'expires_at') num expiresAt,
+    @JsonKey(name: 'expires_at_formatted') String expiresAtFormatted,
   });
 }
 
@@ -61,16 +64,24 @@ class _$ChatTokenCopyWithImpl<$Res, $Val extends ChatToken>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? token = null, Object? userId = null}) {
+  $Res call({
+    Object? token = null,
+    Object? expiresAt = null,
+    Object? expiresAtFormatted = null,
+  }) {
     return _then(
       _value.copyWith(
             token: null == token
                 ? _value.token
                 : token // ignore: cast_nullable_to_non_nullable
                       as String,
-            userId: null == userId
-                ? _value.userId
-                : userId // ignore: cast_nullable_to_non_nullable
+            expiresAt: null == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as num,
+            expiresAtFormatted: null == expiresAtFormatted
+                ? _value.expiresAtFormatted
+                : expiresAtFormatted // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -89,7 +100,8 @@ abstract class _$$ChatTokenImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(name: 'token') String token,
-    @JsonKey(name: 'user_id') String userId,
+    @JsonKey(name: 'expires_at') num expiresAt,
+    @JsonKey(name: 'expires_at_formatted') String expiresAtFormatted,
   });
 }
 
@@ -106,16 +118,24 @@ class __$$ChatTokenImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? token = null, Object? userId = null}) {
+  $Res call({
+    Object? token = null,
+    Object? expiresAt = null,
+    Object? expiresAtFormatted = null,
+  }) {
     return _then(
       _$ChatTokenImpl(
         token: null == token
             ? _value.token
             : token // ignore: cast_nullable_to_non_nullable
                   as String,
-        userId: null == userId
-            ? _value.userId
-            : userId // ignore: cast_nullable_to_non_nullable
+        expiresAt: null == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as num,
+        expiresAtFormatted: null == expiresAtFormatted
+            ? _value.expiresAtFormatted
+            : expiresAtFormatted // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -127,7 +147,8 @@ class __$$ChatTokenImplCopyWithImpl<$Res>
 class _$ChatTokenImpl implements _ChatToken {
   const _$ChatTokenImpl({
     @JsonKey(name: 'token') required this.token,
-    @JsonKey(name: 'user_id') required this.userId,
+    @JsonKey(name: 'expires_at') required this.expiresAt,
+    @JsonKey(name: 'expires_at_formatted') required this.expiresAtFormatted,
   });
 
   factory _$ChatTokenImpl.fromJson(Map<String, dynamic> json) =>
@@ -137,12 +158,15 @@ class _$ChatTokenImpl implements _ChatToken {
   @JsonKey(name: 'token')
   final String token;
   @override
-  @JsonKey(name: 'user_id')
-  final String userId;
+  @JsonKey(name: 'expires_at')
+  final num expiresAt;
+  @override
+  @JsonKey(name: 'expires_at_formatted')
+  final String expiresAtFormatted;
 
   @override
   String toString() {
-    return 'ChatToken(token: $token, userId: $userId)';
+    return 'ChatToken(token: $token, expiresAt: $expiresAt, expiresAtFormatted: $expiresAtFormatted)';
   }
 
   @override
@@ -151,12 +175,16 @@ class _$ChatTokenImpl implements _ChatToken {
         (other.runtimeType == runtimeType &&
             other is _$ChatTokenImpl &&
             (identical(other.token, token) || other.token == token) &&
-            (identical(other.userId, userId) || other.userId == userId));
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
+            (identical(other.expiresAtFormatted, expiresAtFormatted) ||
+                other.expiresAtFormatted == expiresAtFormatted));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, token, userId);
+  int get hashCode =>
+      Object.hash(runtimeType, token, expiresAt, expiresAtFormatted);
 
   /// Create a copy of ChatToken
   /// with the given fields replaced by the non-null parameter values.
@@ -175,7 +203,9 @@ class _$ChatTokenImpl implements _ChatToken {
 abstract class _ChatToken implements ChatToken {
   const factory _ChatToken({
     @JsonKey(name: 'token') required final String token,
-    @JsonKey(name: 'user_id') required final String userId,
+    @JsonKey(name: 'expires_at') required final num expiresAt,
+    @JsonKey(name: 'expires_at_formatted')
+    required final String expiresAtFormatted,
   }) = _$ChatTokenImpl;
 
   factory _ChatToken.fromJson(Map<String, dynamic> json) =
@@ -185,8 +215,11 @@ abstract class _ChatToken implements ChatToken {
   @JsonKey(name: 'token')
   String get token;
   @override
-  @JsonKey(name: 'user_id')
-  String get userId;
+  @JsonKey(name: 'expires_at')
+  num get expiresAt;
+  @override
+  @JsonKey(name: 'expires_at_formatted')
+  String get expiresAtFormatted;
 
   /// Create a copy of ChatToken
   /// with the given fields replaced by the non-null parameter values.

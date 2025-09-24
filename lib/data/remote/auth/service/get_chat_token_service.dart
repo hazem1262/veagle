@@ -1,4 +1,4 @@
-import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
+import 'package:veagle/data/remote/auth/models/chat_token_response/chat_token_response.dart';
 import 'package:veagle/data/utils/api_response/api_response.dart';
 import 'package:veagle/data/utils/base_service.dart';
 import 'package:veagle/data/utils/end_points.dart';
@@ -15,7 +15,7 @@ class GetChatTokenService extends BaseService {
     ApiResponse response = await networkManager.perform(request: request);
 
     if (response.data != null) {
-      ChatToken token = ChatToken.fromJson(response.data);
+      ChatTokenResponse token = ChatTokenResponse.fromJson(response.data);
       final parsedResponse = response.copyWith(data: token);
       return parsedResponse;
     }

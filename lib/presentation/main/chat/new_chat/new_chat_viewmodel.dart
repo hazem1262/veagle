@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
-import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
+import 'package:veagle/data/remote/auth/models/chat_token_response/chat_token_response.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/chat/new_chat/state/new_chat_state.dart';
@@ -40,11 +40,11 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
     safeResponse(
         unSafeCall: () => authRepository.getChatToken(),
         onSuccess: (response) async {
-          final ChatToken token = response.data as ChatToken;
+          final ChatTokenResponse tokenResponse = response.data;
           try {
             await chatSdkContract.logIn(
-                userId: token.userId,
-                userToken: token.token,
+                userId: tokenResponse.userId,
+                userToken: tokenResponse.chatToken.token,
                 userProfilePic: (await sharedPrefsManager.getUserProfile())?.photo
             );
           } catch(e) {

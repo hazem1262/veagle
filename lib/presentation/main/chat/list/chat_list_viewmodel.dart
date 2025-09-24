@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'package:veagle/data/local/shared_prefs_manager.dart';
 import 'package:veagle/data/remote/auth/i_auth_repository.dart';
-import 'package:veagle/data/remote/auth/models/chat_token/chat_token.dart';
+import 'package:veagle/data/remote/auth/models/chat_token_response/chat_token_response.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/chat/list/state/chat_list_state.dart';
@@ -10,7 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 import 'package:veagle/utils/chat/get_stream_sdk.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
-import 'package:veagle/utils/utils.dart';
 
 final AutoDisposeStateNotifierProvider<ChatListViewModel, ChatListState> chatListViewModelProvider = StateNotifierProvider.autoDispose<ChatListViewModel, ChatListState>((ref) {
   return ChatListViewModel(
@@ -41,11 +40,11 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
     safeResponse(
       unSafeCall: () => authRepository.getChatToken(),
       onSuccess: (response) async {
-        final ChatToken token = response.data as ChatToken;
+        final ChatTokenResponse tokenResponse = response.data;
         try {
           await chatSdkContract.logIn(
-            userId: token.userId,
-            userToken: token.token,
+            userId: tokenResponse.userId,
+            userToken: tokenResponse.chatToken.token,
             userProfilePic: (await sharedPrefsManager.getUserProfile())?.photo
           );
         } catch(e) {
