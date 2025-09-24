@@ -23,7 +23,12 @@ class VeagleImage extends StatelessWidget {
 
   Widget getPlaceHolder() => Padding(
     padding: placeHolderPadding,
-    child: Image.asset(placeHolderImage),
+    child: Image.asset(
+        placeHolderImage,
+      width: width,
+      height: height,
+      fit: fit,
+    ),
   );
 
   @override
