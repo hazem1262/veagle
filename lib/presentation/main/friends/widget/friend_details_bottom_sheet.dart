@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/friends/models/friend/friend.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/friends/widget/block_friend_bottom_sheet.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
@@ -98,17 +99,38 @@ class FriendDetailsBottomSheetContent extends StatelessWidget {
               const SizedBox(height: 46,),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: VeagleSolidButton(
-                  onPressed: () {
-                    appRouter.maybePop();
-                    appRouter.navigate(NewChatRoute(friendUUID: friend.uuid??''));
-                  },
-                  title: LocaleKeys.message.tr(),
-                  width: double.infinity,
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                    child: SvgPicture.asset(AppImages.message, colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn), width: 16, height: 16,),
-                  ),
+                child: Row(
+                  children: [
+                    VeagleSolidButton(
+                      onPressed: () {
+                        showBlockFriendBottomSheet(friend: friend);
+                      },
+                      title: LocaleKeys.block.tr(),
+                      backgroundColor: AppColors.onIsland,
+                      width: 160,
+                      style: dmSansRegular(color: Colors.white, fontSize: 17),
+                      prefixIcon: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                        child: SvgPicture.asset(AppImages.block2, colorFilter: const ColorFilter.mode(AppColors.deepCarminePink, BlendMode.srcIn), width: 20, height: 20,),
+                      ),
+                    ),
+                    const SizedBox(width: 16,),
+                    Expanded(
+                      flex: 2,
+                      child: VeagleSolidButton(
+                        onPressed: () {
+                          appRouter.maybePop();
+                          appRouter.navigate(NewChatRoute(friendUUID: friend.uuid??''));
+                        },
+                        title: LocaleKeys.message.tr(),
+                        width: double.infinity,
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: SvgPicture.asset(AppImages.message, colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn), width: 16, height: 16,),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16,),

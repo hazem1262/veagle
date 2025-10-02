@@ -81,5 +81,8 @@
   "enterEmail": "Enter Email",
   "reset": "Reset",
   "chatListTitle": "Conversations",
-  "searchFriendHint": "Enter Player’s UUID"
+  "searchFriendHint": "Enter Player’s UUID",
+  "block": "Block",
+  "blockUserConfirmationMsg": "Are you sure you want to block this user?",
+  "blockUserDescriptionMsg": "This user will no longer be able to send you messages or share recordings with you."
 }

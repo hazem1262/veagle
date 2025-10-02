@@ -86,5 +86,8 @@ abstract class  LocaleKeys {
   static const reset = 'reset';
   static const chatListTitle = 'chatListTitle';
   static const searchFriendHint = 'searchFriendHint';
+  static const block = 'block';
+  static const blockUserConfirmationMsg = 'blockUserConfirmationMsg';
+  static const blockUserDescriptionMsg = 'blockUserDescriptionMsg';
 
 }
