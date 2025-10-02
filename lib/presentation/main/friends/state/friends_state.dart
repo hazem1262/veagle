@@ -13,5 +13,6 @@ class FriendsState with _$FriendsState {
     @Default(false) bool isSearchLoading,
     @Default(null) Friend? searchedFriend,
     @Default(false) bool isSentRequestLoading,
+    @Default(false) bool isBlockFriendLoading,
   }) = _FriendsState;
 }

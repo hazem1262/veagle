@@ -6,4 +6,5 @@ abstract class IFriendsRepository {
   Future<ApiResponse> sendFriendRequest({required String userId});
   Future<ApiResponse> acceptFriendRequest({required String userId});
   Future<ApiResponse> declineFriendRequest({required String userId});
+  Future<ApiResponse> blockFriend({required String userId});
 }

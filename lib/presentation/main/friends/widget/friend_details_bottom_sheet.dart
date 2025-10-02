@@ -103,7 +103,10 @@ class FriendDetailsBottomSheetContent extends StatelessWidget {
                   children: [
                     VeagleSolidButton(
                       onPressed: () {
-                        showBlockFriendBottomSheet(friend: friend);
+                        appRouter.maybePop();
+                        Future(() {
+                          showBlockFriendBottomSheet(friend: friend);
+                        });
                       },
                       title: LocaleKeys.block.tr(),
                       backgroundColor: AppColors.onIsland,

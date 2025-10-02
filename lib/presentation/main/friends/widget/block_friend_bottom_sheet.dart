@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:veagle/data/remote/friends/models/friend/friend.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
+import 'package:veagle/presentation/main/friends/friends_viewmodel.dart';
+import 'package:veagle/presentation/main/friends/state/friends_state.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
@@ -19,12 +22,14 @@ void showBlockFriendBottomSheet({required Friend friend}) {
   );
 }
 
-class BlockFriendBottomSheetContent extends StatelessWidget {
+class BlockFriendBottomSheetContent extends ConsumerWidget {
   const BlockFriendBottomSheetContent({super.key, required this.friend});
   final Friend friend;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, ref) {
+    FriendsState state = ref.watch(friendsViewModelProvider);
+    FriendsViewModel viewModel = ref.read(friendsViewModelProvider.notifier);
     return IntrinsicHeight(
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -72,7 +77,7 @@ class BlockFriendBottomSheetContent extends StatelessWidget {
                   Expanded(
                     child: VeagleSolidButton(
                       onPressed: () {
-
+                        viewModel.sendBlockFriendRequest(friend);
                       },
                       backgroundColor: AppColors.deepCarminePink,
                       title: LocaleKeys.block.tr(),
@@ -81,6 +86,7 @@ class BlockFriendBottomSheetContent extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 12.0),
                         child: SvgPicture.asset(AppImages.block, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn), width: 20, height: 20,),
                       ),
+                      isLoading: state.isBlockFriendLoading,
                     ),
                   ),
                   const SizedBox(width: 16,),

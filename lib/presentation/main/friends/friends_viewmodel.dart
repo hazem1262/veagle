@@ -6,6 +6,7 @@ import 'package:veagle/data/remote/friends/models/friend/friend.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/friends/state/friends_state.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 final AutoDisposeStateNotifierProvider<FriendsViewModel, FriendsState> friendsViewModelProvider = StateNotifierProvider.autoDispose<FriendsViewModel, FriendsState>((ref) {
   return FriendsViewModel(
@@ -85,13 +86,6 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
     }
   }
 
-  @override
-  void dispose() {
-    friendsScrollController.dispose();
-    searchController.dispose();
-    super.dispose();
-  }
-
   void sendFriendRequest(Friend friend) {
     state = state.copyWith(isSentRequestLoading: true);
     safeResponse(
@@ -104,5 +98,27 @@ class FriendsViewModel extends StateNotifier<FriendsState> with ResponseHandler 
         state = state.copyWith(isSentRequestLoading: false);
       }
     );
+  }
+
+  void sendBlockFriendRequest(Friend friend) {
+    state = state.copyWith(isBlockFriendLoading: true);
+    safeResponse(
+        unSafeCall: () => friendsRepository.blockFriend(userId: friend.uuid!),
+        onSuccess: (response) {
+          appRouter.maybePop();
+          state = state.copyWith(isBlockFriendLoading: false);
+          getFriendsList();
+        },
+        onFailed: (e) {
+          state = state.copyWith(isSentRequestLoading: false);
+        }
+    );
+  }
+
+  @override
+  void dispose() {
+    friendsScrollController.dispose();
+    searchController.dispose();
+    super.dispose();
   }
 }
