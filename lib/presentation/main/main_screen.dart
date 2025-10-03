@@ -52,11 +52,11 @@ class _MainScreenState extends ConsumerState<MainScreen> {
       body: PageView(
         controller: viewModel.pagerController,
         physics: const NeverScrollableScrollPhysics(),
-        children: const [
-          LibraryScreen(),
-          FriendsScreen(),
-          NotificationsScreen(),
-          ProfileScreen()
+        children: [
+          LibraryScreen(key: UniqueKey(),),
+          const FriendsScreen(),
+          const NotificationsScreen(),
+          const ProfileScreen()
         ],
       ),
       bottomNavigationBar: Container(

@@ -36,6 +36,7 @@ class LibraryViewModel extends StateNotifier<LibraryState> with ResponseHandler 
 
 
   void init() {
+    state = state.copyWith(currentSegment: LocaleKeys.myMatches);
     getMyMatches();
     myMatchesScrollController.addListener(_onMyMatchesScroll);
     sharedWithMeScrollController.addListener(_onSharedWithMeMatchesScroll);

@@ -39,7 +39,7 @@ class NotificationCard extends StatelessWidget {
             appRouter.navigate(VideoContentRoute(
               videoContentArgs: VideoContentArgs(
                 videoUrl: notification.data?[NotificationKeys.videoUrl],
-                id: notification.data?[NotificationKeys.videoRequestId]
+                id: notification.data?[NotificationKeys.videoRequestId] != null ? int.parse(notification.data![NotificationKeys.videoRequestId]!.toString()) : null
               ),
             ));
           }

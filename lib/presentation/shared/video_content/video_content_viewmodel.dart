@@ -1,9 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:veagle/data/remote/matches/i_matches_repository.dart';
 import 'package:veagle/data/remote/matches/models/report_reason/report_reason.dart';
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
+import 'package:veagle/presentation/main/state/main_state.dart';
 import 'package:veagle/presentation/shared/video_content/state/video_content_state.dart';
+import 'package:veagle/presentation/shared/video_content/widget/reported_successfully_bottom_sheet.dart';
+import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
 final AutoDisposeStateNotifierProvider<VideoContentViewModel, VideoContentState> matchContentViewModelProvider = StateNotifierProvider.autoDispose<VideoContentViewModel, VideoContentState>((ref) {
   return VideoContentViewModel(
@@ -60,7 +64,10 @@ class VideoContentViewModel extends StateNotifier<VideoContentState> with Respon
         onSuccess: (apiResponse) {
           if(mounted) {
             state = state.copyWith(isReportLoading: false);
-            clearSelectedReason();
+            appRouter.replaceAll([MainRoute()]);
+            Future.delayed(const Duration(seconds: 1), () {
+              showReportedSuccessfullyBottomSheet();
+            });
           }
         },
         onFailed: (message) {
