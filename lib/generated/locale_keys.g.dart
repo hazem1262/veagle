@@ -89,5 +89,10 @@ abstract class  LocaleKeys {
   static const block = 'block';
   static const blockUserConfirmationMsg = 'blockUserConfirmationMsg';
   static const blockUserDescriptionMsg = 'blockUserDescriptionMsg';
+  static const reportVideo = 'reportVideo';
+  static const selectReportReason = 'selectReportReason';
+  static const thankYou = 'thankYou';
+  static const reportHeader = 'reportHeader';
+  static const reportMsg = 'reportMsg';
 
 }

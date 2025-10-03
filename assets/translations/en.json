@@ -84,5 +84,10 @@
   "searchFriendHint": "Enter Player’s UUID",
   "block": "Block",
   "blockUserConfirmationMsg": "Are you sure you want to block this user?",
-  "blockUserDescriptionMsg": "This user will no longer be able to send you messages or share recordings with you."
+  "blockUserDescriptionMsg": "This user will no longer be able to send you messages or share recordings with you.",
+  "reportVideo": "Report Video",
+  "selectReportReason": "Select report reason",
+  "thankYou": "Thank you!",
+  "reportHeader": "We’ve received your report.",
+  "reportMsg": "Our team will review the content within 24 hours and take appropriate action if it violates our guidelines."
 }
