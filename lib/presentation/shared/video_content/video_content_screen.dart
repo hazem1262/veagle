@@ -2,13 +2,17 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/library/widget/select_player_bottom_sheet.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/presentation/shared/video_content/state/video_content_state.dart';
 import 'package:veagle/presentation/shared/video_content/video_content_args/video_content_args.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_viewmodel.dart';
+import 'package:veagle/presentation/shared/video_content/widget/report_video_bottom_sheet.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';
@@ -19,25 +23,27 @@ import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/utils.dart';
 
 @RoutePage()
-class VideoContentScreen extends StatefulWidget {
+class VideoContentScreen extends ConsumerStatefulWidget {
   const VideoContentScreen({super.key, required this.videoContentArgs});
 
   final VideoContentArgs videoContentArgs;
 
   @override
-  State<VideoContentScreen> createState() => _VideoContentScreenState();
+  ConsumerState<VideoContentScreen> createState() => _VideoContentScreenState();
 }
 
-class _VideoContentScreenState extends State<VideoContentScreen> {
+class _VideoContentScreenState extends ConsumerState<VideoContentScreen> {
 
   late final player = Player();
   late final _controller = VideoController(player);
-  var _hasError = false;
+
+  late VideoContentViewModel viewModel;
 
 
   @override
   void initState() {
     super.initState();
+    viewModel = ref.read(matchContentViewModelProvider.notifier);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await player.open(
         Media(widget.videoContentArgs.videoUrl,),
@@ -45,9 +51,6 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
     });
 
     player.stream.error.listen((e) {
-      setState(() {
-        _hasError = true;
-      });
       debugPrint('media_kit error: $e');
     });
     player.stream.log.listen((e) => debugPrint('media_kit log: $e'));
@@ -55,6 +58,7 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    VideoContentState state = ref.watch(matchContentViewModelProvider);
     return Scaffold(
       extendBodyBehindAppBar: true,
       backgroundColor: AppColors.globe,
@@ -136,7 +140,10 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
             child: VeagleSolidButton(
               width: double.infinity,
               title: LocaleKeys.reportVideo.tr(),
-              backgroundColor: AppColors.deepCarminePink,
+              onPressed: () {
+                showReportVideoBottomSheet();
+              },
+              backgroundColor: AppColors.onIsland,
               style: dmSansRegular(color: Colors.white, fontSize: 17),
               prefixIcon: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12.0),
