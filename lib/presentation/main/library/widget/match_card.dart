@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/matches/models/match/match.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/library/widget/select_player_bottom_sheet.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_args/video_content_args.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';
@@ -106,7 +107,12 @@ class MatchCard extends StatelessWidget {
               onTap: () {
                 if(match.videoPath != null) {
                   appRouter.navigate(VideoContentRoute(
-                    videoUrl: match.videoPath!,
+                    videoContentArgs: VideoContentArgs(
+                      videoUrl: match.videoPath!,
+                      id: match.id,
+                      court: match.court,
+                      startDate: match.startDate
+                    ),
                   ));
                 }
               },

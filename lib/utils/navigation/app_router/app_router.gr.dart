@@ -193,11 +193,14 @@ class SplashRoute extends PageRouteInfo<void> {
 class VideoContentRoute extends PageRouteInfo<VideoContentRouteArgs> {
   VideoContentRoute({
     Key? key,
-    required String videoUrl,
+    required VideoContentArgs videoContentArgs,
     List<PageRouteInfo>? children,
   }) : super(
          VideoContentRoute.name,
-         args: VideoContentRouteArgs(key: key, videoUrl: videoUrl),
+         args: VideoContentRouteArgs(
+           key: key,
+           videoContentArgs: videoContentArgs,
+         ),
          initialChildren: children,
        );
 
@@ -207,21 +210,24 @@ class VideoContentRoute extends PageRouteInfo<VideoContentRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<VideoContentRouteArgs>();
-      return VideoContentScreen(key: args.key, videoUrl: args.videoUrl);
+      return VideoContentScreen(
+        key: args.key,
+        videoContentArgs: args.videoContentArgs,
+      );
     },
   );
 }
 
 class VideoContentRouteArgs {
-  const VideoContentRouteArgs({this.key, required this.videoUrl});
+  const VideoContentRouteArgs({this.key, required this.videoContentArgs});
 
   final Key? key;
 
-  final String videoUrl;
+  final VideoContentArgs videoContentArgs;
 
   @override
   String toString() {
-    return 'VideoContentRouteArgs{key: $key, videoUrl: $videoUrl}';
+    return 'VideoContentRouteArgs{key: $key, videoContentArgs: $videoContentArgs}';
   }
 }
 

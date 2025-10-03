@@ -9,6 +9,7 @@ import 'package:veagle/presentation/main/chat/list/chat_list_screen.dart';
 import 'package:veagle/presentation/main/chat/new_chat/new_chat_screen.dart';
 import 'package:veagle/presentation/main/main_screen.dart';
 import 'package:veagle/presentation/main/state/main_state.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_args/video_content_args.dart';
 import 'package:veagle/presentation/shared/video_content/video_content_screen.dart';
 import 'package:veagle/presentation/shared/web_page/web_page_screen.dart';
 

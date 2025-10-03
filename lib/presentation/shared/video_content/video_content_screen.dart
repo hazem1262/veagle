@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_args/video_content_args.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 import 'package:veagle/utils/theme/app_colors.dart';
@@ -11,9 +12,9 @@ import 'package:veagle/utils/utils.dart';
 
 @RoutePage()
 class VideoContentScreen extends StatefulWidget {
-  const VideoContentScreen({super.key, required this.videoUrl});
+  const VideoContentScreen({super.key, required this.videoContentArgs});
 
-  final String videoUrl;
+  final VideoContentArgs videoContentArgs;
 
   @override
   State<VideoContentScreen> createState() => _VideoContentScreenState();
@@ -31,7 +32,7 @@ class _VideoContentScreenState extends State<VideoContentScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await player.open(
-        Media(widget.videoUrl,),
+        Media(widget.videoContentArgs.videoUrl,),
       );
     });
 

@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/notifications/models/notification/notification.dart' ;
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_args/video_content_args.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
@@ -36,7 +37,10 @@ class NotificationCard extends StatelessWidget {
         if(notification.type == NotificationAction.videoReady) {
           if(notification.data?[NotificationKeys.videoUrl] != null) {
             appRouter.navigate(VideoContentRoute(
-              videoUrl: notification.data?[NotificationKeys.videoUrl],
+              videoContentArgs: VideoContentArgs(
+                videoUrl: notification.data?[NotificationKeys.videoUrl],
+                id: notification.data?[NotificationKeys.videoRequestId]
+              ),
             ));
           }
         } else if(notification.type == NotificationAction.chatMessage) {

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:veagle/data/remote/matches/models/shared_match/shared_match.dart';
 import 'package:veagle/generated/locale_keys.g.dart';
 import 'package:veagle/presentation/main/profile/widgets/profile_avatar.dart';
+import 'package:veagle/presentation/shared/video_content/video_content_args/video_content_args.dart';
 import 'package:veagle/utils/const/images.dart';
 import 'package:veagle/utils/date/date_utils.dart';
 import 'package:veagle/utils/extensions/string_extensions.dart';
@@ -26,7 +27,12 @@ class SharedWithMeMatchCard extends StatelessWidget {
       onTap: () {
         if(match.videoRequest?.combinedVideoPath != null) {
           appRouter.navigate(VideoContentRoute(
-            videoUrl: match.videoRequest!.combinedVideoPath!,
+            videoContentArgs: VideoContentArgs(
+              videoUrl: match.videoRequest!.combinedVideoPath!,
+              court: match.videoRequest!.court,
+              sharedBy: match.sharedBy,
+              startDate: match.videoRequest?.startDate
+            ),
           ));
         }
       },
