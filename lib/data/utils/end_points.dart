@@ -18,4 +18,6 @@ abstract class EndPoints {
   static const String notifications = 'player/notifications';
   static const String updateFCMToken = 'player/fcm-token';
   static const String updateDeviceLanguage = 'player/devices';
+  static const String reportVideoReasons = 'player/videos/report/reasons';
+  static const String reportVideo = 'player/videos/report/own';
 }

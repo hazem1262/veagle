@@ -16,4 +16,11 @@ abstract class IMatchesRepository {
   Future<ApiResponse> rejectShareVideo({
     required int matchId,
   });
+
+  Future<ApiResponse> reportVideo({
+    required int matchId,
+    required String reason,
+  });
+
+  Future<ApiResponse> getReportReasons();
 }
