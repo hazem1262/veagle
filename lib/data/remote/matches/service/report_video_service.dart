@@ -27,7 +27,7 @@ class ReportVideoService extends BaseService {
   }) async {
 
     NetworkRequest request = NetworkRequest(
-        url: '$EndPoints.reportVideo',
+        url: EndPoints.reportVideo,
         method: RequestMethod.post,
         data: {
           'video_request_id': matchId,

@@ -141,7 +141,7 @@ class _VideoContentScreenState extends ConsumerState<VideoContentScreen> {
               width: double.infinity,
               title: LocaleKeys.reportVideo.tr(),
               onPressed: () {
-                showReportVideoBottomSheet();
+                showReportVideoBottomSheet(matchId: widget.videoContentArgs.id!);
               },
               backgroundColor: AppColors.onIsland,
               style: dmSansRegular(color: Colors.white, fontSize: 17),

@@ -28,6 +28,7 @@ class SharedWithMeMatchCard extends StatelessWidget {
         if(match.videoRequest?.combinedVideoPath != null) {
           appRouter.navigate(VideoContentRoute(
             videoContentArgs: VideoContentArgs(
+              id: match.videoRequest!.id,
               videoUrl: match.videoRequest!.combinedVideoPath!,
               court: match.videoRequest!.court,
               sharedBy: match.sharedBy,

@@ -13,7 +13,7 @@ import 'package:veagle/utils/theme/app_theme.dart';
 import 'package:veagle/utils/ui/components/veagle_solid_button.dart';
 import 'package:veagle/utils/ui/shared_widgets/bottom_sheet_decorator.dart';
 
-void showReportVideoBottomSheet() {
+void showReportVideoBottomSheet({required int matchId}) {
   final context = appRouter.navigatorKey.currentContext!;
   showModalBottomSheet(
     context: context,
@@ -23,12 +23,13 @@ void showReportVideoBottomSheet() {
     constraints: BoxConstraints(
       maxHeight: MediaQuery.of(context).size.height * 0.6,
     ),
-    builder: (context) => const ReportVideoBottomSheetContent(),
+    builder: (context) => ReportVideoBottomSheetContent(matchId: matchId,),
   );
 }
 
 class ReportVideoBottomSheetContent extends ConsumerStatefulWidget {
-  const ReportVideoBottomSheetContent({super.key});
+  const ReportVideoBottomSheetContent({super.key, required this.matchId});
+  final int matchId;
 
   @override
   ConsumerState<ReportVideoBottomSheetContent> createState() => _ReportVideoBottomSheetContentState();
@@ -60,7 +61,7 @@ class _ReportVideoBottomSheetContentState extends ConsumerState<ReportVideoBotto
         const Divider(color: AppColors.dividerLight,),
         const SizedBox(height: 16,),
         Expanded(
-          child: state.isReportLoading ? const Center(child: CircularProgressIndicator()) :
+          child: state.reasons.isEmpty ? const Center(child: CircularProgressIndicator()) :
               ListView.separated(
                 itemCount: state.reasons.length,
                 itemBuilder: (ctx, index) {
@@ -108,7 +109,7 @@ class _ReportVideoBottomSheetContentState extends ConsumerState<ReportVideoBotto
             width: double.infinity,
             title: LocaleKeys.reportVideo.tr(),
             onPressed: state.selectedReason == null ? null : () {
-              viewModel.reportVideo();
+              viewModel.reportVideo(matchId: widget.matchId);
             },
             isLoading: state.isReportLoading,
             backgroundColor: AppColors.deepCarminePink,

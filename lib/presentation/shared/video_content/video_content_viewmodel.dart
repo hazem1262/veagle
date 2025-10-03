@@ -50,11 +50,11 @@ class VideoContentViewModel extends StateNotifier<VideoContentState> with Respon
     state = state.copyWith(selectedReason: reason);
   }
 
-  void reportVideo() {
+  void reportVideo({required int matchId}) {
     state = state.copyWith(isReportLoading: true);
     safeResponse(
         unSafeCall: () => matchesRepository.reportVideo(
-          matchId: 1,
+          matchId: matchId,
           reason: state.selectedReason!.value??''
         ),
         onSuccess: (apiResponse) {
