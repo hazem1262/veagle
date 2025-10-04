@@ -31,7 +31,7 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
   final SharedPrefsManager sharedPrefsManager;
   late Channel channel;
   init(String friendId) {
-    connectUser(friendId: friendId);
+    openDirectMessageChannel(friendId);
   }
 
   void connectUser({required String friendId, forceRefresh = false}) async {
@@ -52,9 +52,7 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
               connectUser(friendId: friendId, forceRefresh: true);
             }
           }
-
-          channel = await openDirectMessageChannel(friendId);
-          state = state.copyWith(isLoading: false);
+          openDirectMessageChannel(friendId);
         },
         onFailed: (e) {
           appRouter.maybePop();
@@ -62,15 +60,16 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
     );
   }
 
-  Future<Channel> openDirectMessageChannel(String friendId,) async {
+
+  Future<void> openDirectMessageChannel(String friendId,) async {
     try {
       final me = chatClient.state.currentUser?.id;
       if (me == null) {
-        throw StateError('No connected user. Call client.connectUser(...) first.');
+        debugPrint('No connected user. Call client.connectUser(...) first.');
       }
       debugPrint('Opening channel with $friendId');
       // Distinct 1:1 channel: no explicit id + members => Stream dedupes by members.
-      final channel = chatClient.channel(
+      channel = chatClient.channel(
         'messaging',
         extraData: {
           'members': [me, friendId],
@@ -79,10 +78,10 @@ class NewChatViewModel extends StateNotifier<NewChatState> with ResponseHandler 
 
       // `watch()` will create (if absent) and start streaming events.
       await channel.watch();
-      return channel;
+      state = state.copyWith(isLoading: false);
     } catch(e,s) {
       debugPrint('Error opening channel with $friendId: $e\n$s');
-      rethrow;
+      connectUser(friendId: friendId);
     }
   }
 

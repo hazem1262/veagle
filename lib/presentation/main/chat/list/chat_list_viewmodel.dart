@@ -32,7 +32,7 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
   late StreamChannelListController streamChannelListController;
 
   init() {
-    connectUser();
+    initChannelList();
   }
 
   void connectUser({forceRefresh = false}) async {
@@ -53,15 +53,7 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
             connectUser(forceRefresh: true);
           }
         }
-        streamChannelListController = StreamChannelListController(
-          client: chatClient,
-          filter: Filter.and([
-            Filter.equal('type', 'messaging'),
-            Filter.in_('members', [chatClient.state.currentUser!.id]),
-          ]),
-          limit: 20,
-        );
-        state = state.copyWith(isLoading: false);
+        initChannelList();
       },
       onFailed: (e) {
         appRouter.maybePop();
@@ -69,6 +61,22 @@ class ChatListViewModel extends StateNotifier<ChatListState> with ResponseHandle
     );
   }
 
+  void initChannelList() {
+    try {
+      streamChannelListController = StreamChannelListController(
+        client: chatClient,
+        filter: Filter.and([
+          Filter.equal('type', 'messaging'),
+          Filter.in_('members', [chatClient.state.currentUser!.id]),
+        ]),
+        limit: 20,
+      );
+      state = state.copyWith(isLoading: false);
+    } catch (e, s) {
+      debugPrint('Error initializing StreamChannelListController: $e, $s');
+      connectUser();
+    }
+  }
   @override
   void dispose() {
     streamChannelListController.dispose();
