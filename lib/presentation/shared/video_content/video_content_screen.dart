@@ -82,6 +82,13 @@ class _VideoContentScreenState extends ConsumerState<VideoContentScreen> {
               controller: _controller,
               aspectRatio: 16 / 9,
               fill: AppColors.globe,
+              onExitFullscreen: () async {
+                // Lock to portrait only
+                SystemChrome.setPreferredOrientations([
+                  DeviceOrientation.portraitUp,
+                  DeviceOrientation.portraitDown, // optional (for upside-down)
+                ]);
+              },
             ),
           ),
           const SizedBox(height: 16,),
