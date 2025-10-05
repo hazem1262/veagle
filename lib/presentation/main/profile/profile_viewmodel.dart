@@ -6,6 +6,7 @@ import 'package:veagle/data/remote/auth/models/update_profile_request/update_pro
 import 'package:veagle/data/utils/response_handler.dart';
 import 'package:veagle/di/service_locator.dart';
 import 'package:veagle/presentation/main/profile/state/profile_state.dart';
+import 'package:veagle/utils/chat/chat_sdk_contract.dart';
 import 'package:veagle/utils/media/media_utils.dart';
 import 'package:veagle/utils/navigation/app_router/app_router.dart';
 
@@ -13,17 +14,20 @@ final AutoDisposeStateNotifierProvider<ProfileViewModel, ProfileState> profileVi
   return ProfileViewModel(
     authRepository: getIt.get(),
     sharedPrefsManager: getIt.get(),
+    chatSdkContract: getIt.get()
   );
 });
 
 class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler {
   ProfileViewModel({
     required this.authRepository,
-    required this.sharedPrefsManager
+    required this.sharedPrefsManager,
+    required this.chatSdkContract,
   }) : super(const ProfileState());
 
   final IAuthRepository authRepository;
   final SharedPrefsManager sharedPrefsManager;
+  final ChatSdkContract chatSdkContract;
 
   void getProfile() {
     state = state.copyWith(isLoading: true);
@@ -41,12 +45,14 @@ class ProfileViewModel extends StateNotifier<ProfileState> with ResponseHandler 
   void logout() async {
     await authRepository.logout();
     sharedPrefsManager.clear();
+    chatSdkContract.logOut();
     appRouter.replace(const AuthRoute());
   }
 
   void deleteAccount() async {
     await authRepository.deleteAccount();
     sharedPrefsManager.clear();
+    chatSdkContract.logOut();
     appRouter.replace(const AuthRoute());
   }
 
