@@ -11,7 +11,7 @@ class LogoutService extends BaseService {
         method: RequestMethod.post,
         headers: await authenticatedHeaders,
       data: {
-        "device_type": await getDeviceId()
+        "device_id": await getDeviceId()
       }
     );
 
